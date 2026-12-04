@@ -19,7 +19,7 @@ async function check(name, path, init, validate) {
 
 await check("public home", "/", undefined, (r, b) => r.ok && typeof b === "string" && b.includes("AM Safe"));
 await check("public products", "/api/products", undefined, (r, b) => r.ok && Array.isArray(b.products) && b.products.length > 0);
-await check("public categories", "/api/categories", undefined, (r, b) => r.ok && Array.isArray(b.categories) && b.categories.length === 5);
+await check("public categories", "/api/categories", undefined, (r, b) => r.ok && Array.isArray(b.categories) && b.categories.length >= 5);
 await check("public settings", "/api/settings", undefined, (r, b) => r.ok && typeof b.brandName === "string");
 await check("admin products blocked", "/api/admin/products", undefined, (r) => r.status === 401);
 await check("admin settings blocked", "/api/admin/settings", undefined, (r) => r.status === 401);

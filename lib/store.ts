@@ -1,3 +1,4 @@
+import { referenceCategories, referenceProducts } from "./reference-catalog";
 import { storage, StorageUnavailableError } from "./storage";
 import type { Category, Database, Inquiry, Product, ProductInput, SiteSettings } from "./types";
 
@@ -96,7 +97,7 @@ function seed(): Database {
   });
 
   return {
-    categories: defaultCategories,
+    categories: [...defaultCategories, ...referenceCategories],
     settings: defaultSettings,
     inquiries: [],
     products: [
@@ -230,6 +231,7 @@ function seed(): Database {
         false,
         10,
       ),
+      ...referenceProducts,
     ],
   };
 }
