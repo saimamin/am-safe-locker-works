@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Fireproof document safe">
+  <defs>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3c4655"/><stop offset=".5" stop-color="#202936"/><stop offset="1" stop-color="#0e1622"/></linearGradient>
+    <linearGradient id="d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4c5869"/><stop offset="1" stop-color="#161f2c"/></linearGradient>
+    <linearGradient id="h" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffb27d"/><stop offset="1" stop-color="#e8460b"/></linearGradient>
+  </defs>
+  <ellipse cx="300" cy="510" rx="160" ry="18" fill="#0b1424" opacity=".12"/>
+  <rect x="155" y="95" width="290" height="400" rx="18" fill="url(#b)" stroke="#0a121e" stroke-width="6"/>
+  <rect x="172" y="112" width="256" height="366" rx="12" fill="url(#d)" stroke="#5c6a7c" stroke-width="3"/>
+  <rect x="190" y="130" width="220" height="330" rx="8" fill="none" stroke="#8b9aad" stroke-opacity=".4" stroke-width="2"/>
+  <path d="M196 348h208" stroke="#8b9aad" stroke-opacity=".35" stroke-width="3"/>
+  <path d="M196 400h208" stroke="#8b9aad" stroke-opacity=".35" stroke-width="3"/>
+  <rect x="208" y="148" width="104" height="30" rx="5" fill="#101f3d"/>
+  <text x="260" y="169" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#ff7a3d">FIRE SAFE</text>
+  <circle cx="365" cy="280" r="38" fill="#0b1424" stroke="#7d8da1" stroke-width="3"/>
+  <circle cx="365" cy="280" r="12" fill="url(#h)"/>
+  <g stroke="#cbd5e1" stroke-width="3"><path d="M365 246v12M365 302v12M331 280h12M387 280h12"/></g>
+  <rect x="214" y="448" width="172" height="14" rx="7" fill="#0a121e" opacity=".6"/>
+  <path d="M300 84c-18 0-30 12-30 28h60c0-16-12-28-30-28z" fill="url(#h)" opacity=".9"/>
+</svg>
