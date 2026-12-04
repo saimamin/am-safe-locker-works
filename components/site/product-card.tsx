@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { Product } from "@/lib/types";
-import { productReferenceNumber } from "@/lib/product-reference";
 
 export function ProductCard({
   product,
@@ -41,8 +40,11 @@ export function ProductCard({
         {categoryName ? (
           <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-accent-text">{categoryName}</p>
         ) : null}
-        {productReferenceNumber(product) ? (
-          <p className="mt-1.5 font-mono text-[11px] font-semibold text-muted">Reference {productReferenceNumber(product)}</p>
+        {product.modelNumber ? (
+          <p className="mt-1.5 font-mono text-[11px] font-semibold text-muted">Model {product.modelNumber}</p>
+        ) : null}
+        {product.referenceNumber ? (
+          <p className="mt-1.5 font-mono text-[11px] font-semibold text-muted">Reference {product.referenceNumber}</p>
         ) : null}
         <h3 className="mt-2 font-display text-lg font-bold leading-snug text-foreground transition-colors group-hover:text-accent-text">
           {product.name}

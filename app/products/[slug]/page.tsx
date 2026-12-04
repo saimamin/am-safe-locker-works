@@ -11,7 +11,6 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { store } from "@/lib/store";
-import { productReferenceNumber } from "@/lib/product-reference";
 import { SiteShell } from "@/components/site/site-shell";
 import { ProductGallery } from "@/components/site/product-gallery";
 import { ProductCard } from "@/components/site/product-card";
@@ -101,9 +100,14 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               <h1 className="mt-2 font-display text-3xl font-bold leading-[1.1] text-balance text-foreground sm:text-4xl lg:text-5xl">
                 {product.name}
               </h1>
-              {productReferenceNumber(product) ? (
+              {product.modelNumber ? (
                 <p className="mt-3 inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-3 py-1.5 font-mono text-xs font-semibold text-muted">
-                  Reference {productReferenceNumber(product)}
+                  Model {product.modelNumber}
+                </p>
+              ) : null}
+              {product.referenceNumber ? (
+                <p className="mt-2 inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-3 py-1.5 font-mono text-xs font-semibold text-muted">
+                  Reference {product.referenceNumber}
                 </p>
               ) : null}
               <p className="mt-5 text-base leading-relaxed text-foreground/60">{product.shortDescription}</p>
