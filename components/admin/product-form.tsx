@@ -15,6 +15,7 @@ type Draft = {
   slug: string;
   categoryId: string;
   modelNumber: string;
+  referenceNumber: string;
   shortDescription: string;
   description: string;
   price: string;
@@ -45,6 +46,7 @@ function toDraft(product: Product | null, categories: Category[]): Draft {
       slug: "",
       categoryId: categories[0]?.id || "",
       modelNumber: "",
+      referenceNumber: "",
       shortDescription: "",
       description: "",
       price: "",
@@ -63,6 +65,7 @@ function toDraft(product: Product | null, categories: Category[]): Draft {
     slug: product.slug,
     categoryId: product.categoryId,
     modelNumber: product.modelNumber,
+    referenceNumber: product.referenceNumber ?? "",
     shortDescription: product.shortDescription,
     description: product.description,
     price: product.price === null ? "" : String(product.price),
@@ -139,6 +142,7 @@ export function ProductForm({
       slug,
       categoryId: draft.categoryId,
       modelNumber: draft.modelNumber,
+      referenceNumber: draft.referenceNumber,
       shortDescription: draft.shortDescription.trim(),
       description: draft.description.trim(),
       price,
@@ -232,8 +236,11 @@ export function ProductForm({
                 {categories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}
               </select>
             </Field>
-            <Field label="Model number" htmlFor="product-model-number" hint="e.g. HSD # 122 — shown on the public product page.">
+            <Field label="Model number" htmlFor="product-model-number" hint="Manufacturer model, e.g. HSD # 122.">
               <input id="product-model-number" className={inputClass} value={draft.modelNumber} onChange={(event) => set("modelNumber", event.target.value)} placeholder="e.g. HSD # 122" />
+            </Field>
+            <Field label="Reference number" htmlFor="product-reference-number" hint="Your own reference number. Shown on the public product page.">
+              <input id="product-reference-number" className={inputClass} value={draft.referenceNumber} onChange={(event) => set("referenceNumber", event.target.value)} placeholder="e.g. AMS-001" />
             </Field>
             <Field label="Price" htmlFor="product-price" hint="Leave blank to show “Get Quote” on the site.">
               <div className="relative">

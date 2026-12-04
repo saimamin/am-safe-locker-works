@@ -21,7 +21,7 @@ export function SectionHeading({
     <Reveal
       className={`${align === "center" ? "mx-auto max-w-3xl text-center" : "max-w-3xl"} ${className}`}
     >
-      <span className={light ? "eyebrow !text-gold-400" : "eyebrow"}>
+      <span className={light ? "eyebrow !text-accent-text" : "eyebrow"}>
         <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />
         {eyebrow}
       </span>

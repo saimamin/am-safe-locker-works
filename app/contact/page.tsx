@@ -36,12 +36,12 @@ export default async function ContactPage() {
         <div className="pointer-events-none absolute -right-40 -top-40 h-96 w-96 rounded-full bg-gold-500/15 blur-[110px]" aria-hidden="true" />
         <div className="container-x relative py-20 sm:py-24 lg:py-28">
           <Reveal>
-            <span className="eyebrow !text-gold-400">
+            <span className="eyebrow !text-accent-text">
               <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />
               Contact us
             </span>
             <h1 className="mt-5 font-display text-4xl font-bold leading-[1.06] text-balance sm:text-5xl lg:text-6xl">
-              Let&apos;s talk about <span className="text-gold-400">your security.</span>
+              Let&apos;s talk about <span className="text-accent-text">your security.</span>
             </h1>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted/75 sm:text-lg">
               Call us, send a message, or fill in the form. We will discuss your requirements and
@@ -59,7 +59,7 @@ export default async function ContactPage() {
               eyebrow="Reach us directly"
               title={
                 <>
-                  We&apos;re easy to <span className="text-gold-600">find.</span>
+                  We&apos;re easy to <span className="text-accent-text">find.</span>
                 </>
               }
               description="Our workshop and office are in Gujranwala. Use any of the lines below."
@@ -68,7 +68,7 @@ export default async function ContactPage() {
             <Reveal delay={0.06}>
               <div className="mt-9 rounded-3xl border border-border bg-surface p-6 sm:p-8">
                 <h3 className="flex items-center gap-2 font-display text-sm font-bold uppercase tracking-[0.14em] text-foreground">
-                  <Phone className="h-4 w-4 text-gold-600" aria-hidden="true" /> Phone
+                  <Phone className="h-4 w-4 text-accent-text" aria-hidden="true" /> Phone
                 </h3>
                 <div className="mt-4 grid gap-2 sm:grid-cols-2">
                   {settings.phones.map((phone) => (
@@ -78,7 +78,7 @@ export default async function ContactPage() {
                       className="group flex items-center justify-between gap-3 rounded-xl border border-border bg-background/60 px-4 py-3 text-sm font-bold text-foreground transition-all hover:border-gold-500 hover:bg-surface"
                     >
                       {phone}
-                      <ArrowUpRight className="h-4 w-4 text-gold-500 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+                      <ArrowUpRight className="h-4 w-4 text-accent-text transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
                     </a>
                   ))}
                 </div>
@@ -91,7 +91,7 @@ export default async function ContactPage() {
                   href={`mailto:${settings.email}`}
                   className="card-surface flex flex-col gap-3 p-6 transition-all hover:-translate-y-1 hover:shadow-lift"
                 >
-                  <Mail className="h-5 w-5 text-gold-600" aria-hidden="true" />
+                  <Mail className="h-5 w-5 text-accent-text" aria-hidden="true" />
                   <div>
                     <p className="text-xs font-bold uppercase tracking-[0.14em] text-foreground/45">Email</p>
                     <p className="mt-1 break-all text-sm font-bold text-foreground">{settings.email}</p>
@@ -103,7 +103,7 @@ export default async function ContactPage() {
                   rel="noopener noreferrer"
                   className="card-surface flex flex-col gap-3 p-6 transition-all hover:-translate-y-1 hover:shadow-lift"
                 >
-                  <MessageCircle className="h-5 w-5 text-gold-600" aria-hidden="true" />
+                  <MessageCircle className="h-5 w-5 text-accent-text" aria-hidden="true" />
                   <div>
                     <p className="text-xs font-bold uppercase tracking-[0.14em] text-foreground/45">WhatsApp</p>
                     <p className="mt-1 text-sm font-bold text-foreground">Chat with us</p>
@@ -114,7 +114,7 @@ export default async function ContactPage() {
 
             <Reveal delay={0.18}>
               <div className="card-surface mt-4 flex gap-3 p-6">
-                <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-gold-600" aria-hidden="true" />
+                <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-accent-text" aria-hidden="true" />
                 <div>
                   <p className="text-xs font-bold uppercase tracking-[0.14em] text-foreground/45">Address</p>
                   <p className="mt-1 text-sm leading-relaxed text-foreground/75">{settings.address}</p>
@@ -125,7 +125,7 @@ export default async function ContactPage() {
             <Reveal delay={0.24}>
               <div className="mt-4 flex flex-col gap-3 rounded-3xl border border-border bg-surface p-6 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-start gap-3">
-                  <Clock3 className="mt-0.5 h-5 w-5 shrink-0 text-gold-600" aria-hidden="true" />
+                  <Clock3 className="mt-0.5 h-5 w-5 shrink-0 text-accent-text" aria-hidden="true" />
                   <p className="text-sm leading-relaxed text-foreground/65">
                     For site visits, repairs and quotations, please call ahead to confirm availability.
                   </p>
@@ -134,7 +134,7 @@ export default async function ContactPage() {
                   href={settings.facebook}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex shrink-0 items-center gap-2 text-sm font-bold text-foreground hover:text-gold-600"
+                  className="inline-flex shrink-0 items-center gap-2 text-sm font-bold text-foreground hover:text-accent-text"
                 >
                   <Facebook className="h-4 w-4" aria-hidden="true" /> Facebook
                 </a>

@@ -94,7 +94,7 @@ export function ContactForm({
 
       {productName ? (
         <div className="mb-6 flex items-center justify-between gap-4 rounded-xl border border-gold-500/25 bg-gold-500/5 px-4 py-3">
-          <span className="text-xs font-bold uppercase tracking-[0.12em] text-gold-700">Product inquiry</span>
+          <span className="text-xs font-bold uppercase tracking-[0.12em] text-accent-text">Product inquiry</span>
           <span className="text-right text-sm font-bold text-foreground">{productName}</span>
         </div>
       ) : null}

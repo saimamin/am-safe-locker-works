@@ -47,11 +47,11 @@ export function HeroVisual() {
       </motion.div>
 
       <div className="pointer-events-none absolute left-4 top-4 z-20 rounded-2xl border border-border/15 bg-surface/90 px-4 py-3 shadow-xl backdrop-blur sm:left-6">
-        <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-gold-400">Certification</p>
+        <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-accent-text">Certification</p>
         <p className="mt-1 text-sm font-bold text-foreground">ISO 9001:2008</p>
       </div>
       <div className="pointer-events-none absolute bottom-4 right-4 z-20 rounded-2xl border border-border/15 bg-surface/90 px-4 py-3 shadow-xl backdrop-blur sm:bottom-6 sm:right-6">
-        <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-gold-400">Workshop</p>
+        <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-accent-text">Workshop</p>
         <p className="mt-1 text-sm font-bold text-foreground">Gujranwala</p>
       </div>
 

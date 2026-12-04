@@ -11,6 +11,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { store } from "@/lib/store";
+import { productReferenceNumber } from "@/lib/product-reference";
 import { SiteShell } from "@/components/site/site-shell";
 import { ProductGallery } from "@/components/site/product-gallery";
 import { ProductCard } from "@/components/site/product-card";
@@ -65,13 +66,13 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     <SiteShell settings={db.settings}>
       <div className="container-x py-8 sm:py-10">
         <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-foreground/50">
-          <Link href="/" className="hover:text-gold-600">Home</Link>
+          <Link href="/" className="hover:text-accent-text">Home</Link>
           <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-          <Link href="/shop" className="hover:text-gold-600">Shop</Link>
+          <Link href="/shop" className="hover:text-accent-text">Shop</Link>
           {category ? (
             <>
               <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-              <Link href={`/shop?category=${encodeURIComponent(category.slug)}`} className="hover:text-gold-600">
+              <Link href={`/shop?category=${encodeURIComponent(category.slug)}`} className="hover:text-accent-text">
                 {category.name}
               </Link>
             </>
@@ -88,7 +89,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <Reveal delay={0.1}>
             <div>
               {product.badge ? (
-                <span className="inline-flex rounded-full bg-gold-500/10 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-gold-600">
+                <span className="inline-flex rounded-full bg-gold-500/10 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-accent-text">
                   {product.badge}
                 </span>
               ) : null}
@@ -100,9 +101,9 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               <h1 className="mt-2 font-display text-3xl font-bold leading-[1.1] text-balance text-foreground sm:text-4xl lg:text-5xl">
                 {product.name}
               </h1>
-              {product.modelNumber ? (
+              {productReferenceNumber(product) ? (
                 <p className="mt-3 inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-3 py-1.5 font-mono text-xs font-semibold text-muted">
-                  Model {product.modelNumber}
+                  Reference {productReferenceNumber(product)}
                 </p>
               ) : null}
               <p className="mt-5 text-base leading-relaxed text-foreground/60">{product.shortDescription}</p>
@@ -133,7 +134,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                   <ul className="mt-4 grid gap-3 sm:grid-cols-2">
                     {product.features.map((feature) => (
                       <li key={feature} className="flex items-start gap-2.5 text-sm text-foreground/65">
-                        <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-gold-500/10 text-gold-600">
+                        <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-gold-500/10 text-accent-text">
                           <Check className="h-3 w-3" aria-hidden="true" />
                         </span>
                         {feature}
@@ -168,7 +169,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             <h2 className="mt-3 font-display text-2xl font-bold text-foreground">Description</h2>
             <p className="mt-4 text-base leading-relaxed text-foreground/60">{product.description}</p>
             <div className="mt-7 flex items-start gap-3 rounded-2xl bg-surface p-5">
-              <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-gold-600" aria-hidden="true" />
+              <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-accent-text" aria-hidden="true" />
               <p className="text-sm leading-relaxed text-foreground/65">
                 Manufactured in our own workshop in Gujranwala to customer specifications.
                 Contact us for sizing, locking options and current pricing.
@@ -185,7 +186,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             eyebrow="Get a quote"
             title={
               <>
-                Interested in the <span className="text-gold-600">{product.name}?</span>
+                Interested in the <span className="text-accent-text">{product.name}?</span>
               </>
             }
             description="Tell us your requirements and we will get back to you with options and pricing."
@@ -208,11 +209,11 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 eyebrow="More from the range"
                 title={
                   <>
-                    You may also <span className="text-gold-600">need.</span>
+                    You may also <span className="text-accent-text">need.</span>
                   </>
                 }
               />
-              <Link href="/shop" className="inline-flex items-center gap-2 text-sm font-bold text-foreground hover:text-gold-600">
+              <Link href="/shop" className="inline-flex items-center gap-2 text-sm font-bold text-foreground hover:text-accent-text">
                 View all <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
@@ -225,7 +226,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 />
               ))}
             </div>
-            <Link href="/shop" className="mt-10 inline-flex items-center gap-2 text-sm font-bold text-foreground/65 hover:text-gold-600">
+            <Link href="/shop" className="mt-10 inline-flex items-center gap-2 text-sm font-bold text-foreground/65 hover:text-accent-text">
               <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Back to the shop
             </Link>
           </div>

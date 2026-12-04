@@ -99,7 +99,7 @@ export function SiteHeader({ brandName }: { brandName: string }) {
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
                 className={`flex items-center justify-between border-b border-border/70 py-3 font-display text-lg font-semibold ${
-                  isActive(link.href) ? "text-gold-600" : "text-foreground"
+                  isActive(link.href) ? "text-accent-text" : "text-foreground"
                 }`}
               >
                 {link.label}

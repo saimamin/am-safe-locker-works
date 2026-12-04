@@ -27,6 +27,7 @@ export async function POST(request: Request) {
       slug: input.slug.trim(),
       categoryId: input.categoryId,
       modelNumber: typeof input.modelNumber === "string" ? input.modelNumber : "",
+      referenceNumber: typeof input.referenceNumber === "string" ? input.referenceNumber : "",
       shortDescription: input.shortDescription || "",
       description: input.description || "",
       price: typeof input.price === "number" ? input.price : null,

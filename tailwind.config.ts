@@ -42,6 +42,7 @@ const config: Config = {
         muted: "rgb(var(--muted) / <alpha-value>)",
         border: "rgb(var(--border) / <alpha-value>)",
         accent: "rgb(var(--accent) / <alpha-value>)",
+        "accent-text": "rgb(var(--accent-text) / <alpha-value>)",
       },
       fontFamily: {
         sans: ["var(--font-body)", "Inter", "system-ui", "sans-serif"],

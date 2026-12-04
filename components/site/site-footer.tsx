@@ -41,14 +41,14 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
               href={whatsappHref(settings.whatsapp)}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-gold-400 transition-colors hover:text-gold-500"
+              className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-accent-text transition-colors hover:text-accent-text"
             >
               Chat on WhatsApp <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>
 
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-[0.22em] text-gold-400">Explore</h3>
+            <h3 className="text-xs font-bold uppercase tracking-[0.22em] text-accent-text">Explore</h3>
             <ul className="mt-5 space-y-3">
               {quickLinks.map((link) => (
                 <li key={link.href}>
@@ -61,7 +61,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
           </div>
 
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-[0.22em] text-gold-400">Products</h3>
+            <h3 className="text-xs font-bold uppercase tracking-[0.22em] text-accent-text">Products</h3>
             <ul className="mt-5 space-y-3">
               {categoryLinks.map((link) => (
                 <li key={link.href}>
@@ -74,24 +74,24 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
           </div>
 
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-[0.22em] text-gold-400">Get in touch</h3>
+            <h3 className="text-xs font-bold uppercase tracking-[0.22em] text-accent-text">Get in touch</h3>
             <ul className="mt-5 space-y-4">
               <li>
                 <a
                   href={`mailto:${settings.email}`}
                   className="flex items-start gap-3 text-sm text-muted/80 transition-colors hover:text-foreground"
                 >
-                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-gold-500" aria-hidden="true" />
+                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-accent-text" aria-hidden="true" />
                   <span className="break-all">{settings.email}</span>
                 </a>
               </li>
               <li className="flex items-start gap-3 text-sm text-muted/80">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-500" aria-hidden="true" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent-text" aria-hidden="true" />
                 <span>{settings.address}</span>
               </li>
               <li>
                 <div className="flex items-start gap-3">
-                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-gold-500" aria-hidden="true" />
+                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-accent-text" aria-hidden="true" />
                   <div className="flex flex-col gap-1.5">
                     {settings.phones.map((phone) => (
                       <a

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { Product } from "@/lib/types";
+import { productReferenceNumber } from "@/lib/product-reference";
 
 export function ProductCard({
   product,
@@ -16,7 +17,7 @@ export function ProductCard({
       href={`/products/${product.slug}`}
       className={`group card-surface flex h-full flex-col overflow-hidden p-3 transition-all duration-500 hover:-translate-y-1.5 hover:shadow-lift ${className}`}
     >
-      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-gradient-to-br from-surface to-surface">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-surface">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={product.image || "/assets/product-safe.svg"}
@@ -38,12 +39,12 @@ export function ProductCard({
 
       <div className="flex flex-1 flex-col px-2 pb-2 pt-5">
         {categoryName ? (
-          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-gold-600">{categoryName}</p>
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-accent-text">{categoryName}</p>
         ) : null}
-        {product.modelNumber ? (
-          <p className="mt-1.5 font-mono text-[11px] font-semibold text-muted">Model {product.modelNumber}</p>
+        {productReferenceNumber(product) ? (
+          <p className="mt-1.5 font-mono text-[11px] font-semibold text-muted">Reference {productReferenceNumber(product)}</p>
         ) : null}
-        <h3 className="mt-2 font-display text-lg font-bold leading-snug text-foreground transition-colors group-hover:text-gold-600">
+        <h3 className="mt-2 font-display text-lg font-bold leading-snug text-foreground transition-colors group-hover:text-accent-text">
           {product.name}
         </h3>
         <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-foreground/55">

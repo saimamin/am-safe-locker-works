@@ -12,6 +12,7 @@
   --border: 217 222 233;
   --accent: 184 134 11;
   --accent-strong: 143 95 13;
+  --accent-text: 143 95 13;
 }
 
 .dark {
@@ -22,6 +23,7 @@
   --border: 155 177 212;
   --accent: 240 180 41;
   --accent-strong: 217 154 28;
+  --accent-text: 240 180 41;
 }
 
 @layer base {
@@ -57,6 +59,7 @@
   --border: 217 222 233;
   --accent: 184 134 11;
   --accent-strong: 143 95 13;
+  --accent-text: 143 95 13;
 }
 
 @layer components {
@@ -67,7 +70,7 @@
     @apply py-20 sm:py-24 lg:py-32;
   }
   .eyebrow {
-    @apply inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.24em] text-accent;
+    @apply inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.24em] text-accent-text;
   }
   .btn-primary {
     @apply inline-flex items-center justify-center gap-2 rounded-full bg-accent px-7 py-3.5 text-sm font-bold text-[#08132a] shadow-glow transition-all duration-300 hover:-translate-y-0.5 hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;

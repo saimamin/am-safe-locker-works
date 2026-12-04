@@ -24,7 +24,7 @@ export function CategoryCard({ category, index }: { category: Category; index: n
         <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted/70">
           {category.description}
         </p>
-        <span className="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-gold-400">
+        <span className="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-accent-text">
           Explore range
           <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" aria-hidden="true" />
         </span>

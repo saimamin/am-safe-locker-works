@@ -12,6 +12,7 @@ export type Product = {
   slug: string;
   categoryId: string;
   modelNumber: string;
+  referenceNumber?: string;
   shortDescription: string;
   description: string;
   price: number | null;

@@ -115,14 +115,14 @@ export default async function HomePage() {
         <div className="container-x relative grid gap-14 py-20 sm:py-24 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-14 lg:py-28">
           <div>
             <Reveal>
-              <span className="eyebrow !text-gold-400">
+              <span className="eyebrow !text-accent-text">
                 <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />
                 {settings.heroEyebrow}
               </span>
             </Reveal>
             <Reveal delay={0.08}>
               <h1 className="mt-6 font-display text-5xl font-bold leading-[1.03] tracking-tight text-balance sm:text-6xl lg:text-[4.6rem] xl:text-[5.2rem]">
-                {settings.heroTitle} <span className="text-gold-500">{settings.heroAccent}</span>
+                {settings.heroTitle} <span className="text-accent-text">{settings.heroAccent}</span>
               </h1>
             </Reveal>
             <Reveal delay={0.16}>
@@ -175,14 +175,14 @@ export default async function HomePage() {
               eyebrow="What we make"
               title={
                 <>
-                  Security equipment for <span className="text-gold-600">every need.</span>
+                  Security equipment for <span className="text-accent-text">every need.</span>
                 </>
               }
               description="From bank-grade locker systems to everyday steel storage — five ranges, manufactured under one roof."
             />
             <Link
               href="/shop"
-              className="inline-flex shrink-0 items-center gap-2 text-sm font-bold text-foreground transition-colors hover:text-gold-600"
+              className="inline-flex shrink-0 items-center gap-2 text-sm font-bold text-foreground transition-colors hover:text-accent-text"
             >
               View all products <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
@@ -204,7 +204,7 @@ export default async function HomePage() {
             eyebrow="Selected products"
             title={
               <>
-                Built to protect. <span className="text-gold-600">Made to last.</span>
+                Built to protect. <span className="text-accent-text">Made to last.</span>
               </>
             }
             description="A selection from our manufacturing range. Every product can be adapted to your specifications."
@@ -223,7 +223,7 @@ export default async function HomePage() {
             eyebrow="Why AM Safe"
             title={
               <>
-                The difference is in <span className="text-gold-600">how we build.</span>
+                The difference is in <span className="text-accent-text">how we build.</span>
               </>
             }
             description="A Gujranwala manufacturer with its own workshop, machinery and lock shop — working directly with customers since the beginning."
@@ -234,7 +234,7 @@ export default async function HomePage() {
             {features.map(({ title, body, Icon }, index) => (
               <Reveal key={title} delay={(index % 3) * 0.07}>
                 <div className="group card-surface h-full p-7 transition-all duration-500 hover:-translate-y-1.5 hover:border-gold-500/30 hover:shadow-lift">
-                  <span className="grid h-12 w-12 place-items-center rounded-2xl bg-background text-gold-400 transition-colors duration-300 group-hover:bg-gold-500 group-hover:text-foreground">
+                  <span className="grid h-12 w-12 place-items-center rounded-2xl bg-background text-accent-text transition-colors duration-300 group-hover:bg-gold-500 group-hover:text-foreground">
                     <Icon className="h-6 w-6" aria-hidden="true" />
                   </span>
                   <h3 className="mt-6 font-display text-lg font-bold text-foreground">{title}</h3>
@@ -254,7 +254,7 @@ export default async function HomePage() {
             eyebrow="How we work"
             title={
               <>
-                From first call to <span className="text-gold-400">final handover.</span>
+                From first call to <span className="text-accent-text">final handover.</span>
               </>
             }
             description="A straightforward process built around your requirements."
@@ -265,7 +265,7 @@ export default async function HomePage() {
             {process.map((item, index) => (
               <Reveal key={item.step} delay={index * 0.08}>
                 <div className="relative">
-                  <span className="relative z-10 grid h-12 w-12 place-items-center rounded-full border border-gold-500/60 bg-background font-display text-sm font-bold text-gold-400">
+                  <span className="relative z-10 grid h-12 w-12 place-items-center rounded-full border border-gold-500/60 bg-background font-display text-sm font-bold text-accent-text">
                     {item.step}
                   </span>
                   <h3 className="mt-6 font-display text-lg font-bold">{item.title}</h3>
@@ -330,7 +330,7 @@ export default async function HomePage() {
             eyebrow="FAQ"
             title={
               <>
-                Questions? <span className="text-gold-600">Answered.</span>
+                Questions? <span className="text-accent-text">Answered.</span>
               </>
             }
             description="A few things customers often ask us. Need something specific? Just get in touch."
@@ -344,9 +344,9 @@ export default async function HomePage() {
         <div className="pointer-events-none absolute left-1/2 top-1/2 h-72 w-[46rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold-500/10 blur-[90px]" aria-hidden="true" />
         <div className="container-x relative">
           <Reveal className="mx-auto max-w-3xl text-center">
-            <span className="eyebrow !text-gold-400">Let&apos;s talk security</span>
+            <span className="eyebrow !text-accent-text">Let&apos;s talk security</span>
             <h2 className="mt-5 font-display text-4xl font-bold leading-[1.08] text-balance sm:text-5xl lg:text-6xl">
-              Tell us what you need to <span className="text-gold-400">protect.</span>
+              Tell us what you need to <span className="text-accent-text">protect.</span>
             </h2>
             <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-muted/75 sm:text-lg">
               Share your requirements and we will come back with a practical solution and a quote.

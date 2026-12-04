@@ -166,7 +166,7 @@ export function ShopBrowser({
           <button
             type="button"
             onClick={clearFilters}
-            className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-gold-600 hover:text-gold-700"
+            className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-accent-text hover:text-accent-text"
           >
             <X className="h-3.5 w-3.5" aria-hidden="true" /> Clear filters
           </button>

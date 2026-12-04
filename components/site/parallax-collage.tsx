@@ -32,13 +32,13 @@ export function ParallaxCollage() {
 
         <div className="container-x relative flex h-full items-center">
           <div className="max-w-2xl">
-            <span className="eyebrow !text-gold-400">
+            <span className="eyebrow !text-accent-text">
               <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />
               Our manufacturing range
             </span>
             <h2 className="mt-5 font-display text-4xl font-bold leading-[1.05] text-foreground text-balance sm:text-5xl lg:text-6xl">
               Made in our workshop.{" "}
-              <span className="text-gold-400">Built for yours.</span>
+              <span className="text-accent-text">Built for yours.</span>
             </h2>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-foreground/80 sm:text-lg">
               From bank locker cabinets and cash safes to strong room doors, fireproof safes

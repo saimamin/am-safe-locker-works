@@ -30,12 +30,12 @@ export default async function ShopPage({
         <div className="pointer-events-none absolute -right-32 -top-40 h-96 w-96 rounded-full bg-gold-500/15 blur-[100px]" aria-hidden="true" />
         <div className="container-x relative py-16 sm:py-20 lg:py-24">
           <Reveal>
-            <span className="eyebrow !text-gold-400">
+            <span className="eyebrow !text-accent-text">
               <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />
               The collection
             </span>
             <h1 className="mt-5 font-display text-4xl font-bold leading-[1.06] text-balance sm:text-5xl lg:text-6xl">
-              Security equipment, <span className="text-gold-400">built for purpose.</span>
+              Security equipment, <span className="text-accent-text">built for purpose.</span>
             </h1>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted/75 sm:text-lg">
               Explore our manufacturing range. Every product is made in our own workshop and can
@@ -43,9 +43,9 @@ export default async function ShopPage({
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-2 text-sm text-muted/60">
               <span>Made in Gujranwala</span>
-              <ArrowRight className="h-3.5 w-3.5 text-gold-400" aria-hidden="true" />
+              <ArrowRight className="h-3.5 w-3.5 text-accent-text" aria-hidden="true" />
               <span>Custom options available</span>
-              <ArrowRight className="h-3.5 w-3.5 text-gold-400" aria-hidden="true" />
+              <ArrowRight className="h-3.5 w-3.5 text-accent-text" aria-hidden="true" />
               <span>Quote on request</span>
             </div>
           </Reveal>
