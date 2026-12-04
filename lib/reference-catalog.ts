@@ -380,7 +380,7 @@ export const referenceProducts: Product[] = [
     createdAt: "2026-01-01T00:00:00.000Z", updatedAt: "2026-01-01T00:00:00.000Z",
   },
   {
-    id: "ref-heavy-duty-industrial-warehouse-racks-8211-boltless-pallet-shelving", slug: "ref-heavy-duty-industrial-warehouse-racks-8211-boltless-pallet-shelving", name: "Heavy Duty Industrial Warehouse Racks &#8211; Boltless Pallet Shelving",
+    id: "ref-heavy-duty-industrial-warehouse-racks-8211-boltless-pallet-shelving", slug: "ref-heavy-duty-industrial-warehouse-racks-8211-boltless-pallet-shelving", name: "Heavy Duty Industrial Warehouse Racks – Boltless Pallet Shelving",
     categoryId: "ref-steel-shelf-rack", image: "https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-heavy-duty-steel-warehouse-rack-industrial-pallet-storage-shelf-warehouse-metal-racking-system-heavy-duty-1-boltless-shelving.webp", gallery: ["https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-heavy-duty-steel-warehouse-rack-industrial-pallet-storage-shelf-warehouse-metal-racking-system-heavy-duty-1-boltless-shelving.webp"],
     modelNumber: "",
     shortDescription: "Reference listing in the Steel Shelf Rack range. Verify specifications before quoting.",
@@ -435,7 +435,7 @@ export const referenceProducts: Product[] = [
     createdAt: "2026-01-01T00:00:00.000Z", updatedAt: "2026-01-01T00:00:00.000Z",
   },
   {
-    id: "ref-safe-deposit-locker-locker-for-banks-8211-hussain-safe", slug: "ref-safe-deposit-locker-locker-for-banks-8211-hussain-safe", name: "Safe Deposit Locker, Locker For Banks &#8211; Hussain Safe",
+    id: "ref-safe-deposit-locker-locker-for-banks-8211-hussain-safe", slug: "ref-safe-deposit-locker-locker-for-banks-8211-hussain-safe", name: "Safe Deposit Locker, Locker For Banks – AM Safe & Locker Works",
     categoryId: "ref-bank-range", image: "/assets/product-locker.svg", gallery: ["/assets/product-locker.svg"],
     modelNumber: "",
     shortDescription: "Reference listing in the Heavy Duty Bank Lockers range. Verify specifications before quoting.",
@@ -512,7 +512,7 @@ export const referenceProducts: Product[] = [
     createdAt: "2026-01-01T00:00:00.000Z", updatedAt: "2026-01-01T00:00:00.000Z",
   },
   {
-    id: "ref-digital-locker-from-the-house-of-hussain-safe", slug: "ref-digital-locker-from-the-house-of-hussain-safe", name: "Digital locker From The House Of Hussain Safe",
+    id: "ref-digital-locker-from-the-house-of-hussain-safe", slug: "ref-digital-locker-from-the-house-of-hussain-safe", name: "Digital locker From The House Of AM Safe & Locker Works",
     categoryId: "ref-electronic-lockers", image: "/assets/product-locker.svg", gallery: ["/assets/product-locker.svg"],
     modelNumber: "",
     shortDescription: "Reference listing in the Electronic Lockers range. Verify specifications before quoting.",
@@ -853,7 +853,7 @@ export const referenceProducts: Product[] = [
     createdAt: "2026-01-01T00:00:00.000Z", updatedAt: "2026-01-01T00:00:00.000Z",
   },
   {
-    id: "ref-bankers-safe-series-by-hussain-safe", slug: "ref-bankers-safe-series-by-hussain-safe", name: "Bankers Safe Series by Hussain Safe",
+    id: "ref-bankers-safe-series-by-hussain-safe", slug: "ref-bankers-safe-series-by-hussain-safe", name: "Bankers Safe Series by AM Safe & Locker Works",
     categoryId: "ref-bank-range", image: "/assets/product-locker.svg", gallery: ["/assets/product-locker.svg"],
     modelNumber: "",
     shortDescription: "Reference listing in the Heavy Duty Bank Lockers range. Verify specifications before quoting.",
