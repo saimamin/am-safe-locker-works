@@ -6,6 +6,7 @@ const body = Manrope({ subsets: ["latin"], variable: "--font-body", display: "sw
 const display = Sora({ subsets: ["latin"], variable: "--font-display", display: "swap" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
   title: {
     default: "AM Safe & Locker Works — Bank Security Equipment Manufacturer",
     template: "%s | AM Safe & Locker Works",
