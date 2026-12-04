@@ -29,7 +29,6 @@ export function ParallaxCollage() {
           className="absolute -top-[10%] left-0 h-[120%] w-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-navy-950/90 via-navy-950/60 to-navy-950/20" aria-hidden="true" />
-        <div className="pointer-events-none absolute inset-0 grid-lines opacity-40" aria-hidden="true" />
 
         <div className="container-x relative flex h-full items-center">
           <div className="max-w-2xl">

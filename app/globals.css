@@ -51,10 +51,6 @@
   .card-surface {
     @apply rounded-3xl border border-navy-100 bg-white shadow-[0_10px_40px_-28px_rgba(8,19,42,0.45)];
   }
-  .grid-lines {
-    background-image: linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px);
-    background-size: 64px 64px;
-  }
   .text-balance {
     text-wrap: balance;
   }

@@ -33,7 +33,6 @@ export default async function ContactPage() {
     <SiteShell settings={settings}>
       {/* Hero */}
       <section className="relative overflow-hidden bg-navy-950 text-white">
-        <div className="pointer-events-none absolute inset-0 grid-lines" aria-hidden="true" />
         <div className="pointer-events-none absolute -right-40 -top-40 h-96 w-96 rounded-full bg-ember-500/15 blur-[110px]" aria-hidden="true" />
         <div className="container-x relative py-20 sm:py-24 lg:py-28">
           <Reveal>
@@ -157,7 +156,6 @@ export default async function ContactPage() {
         <div className="container-x">
           <Reveal>
             <div className="relative overflow-hidden rounded-3xl border border-navy-100 bg-navy-950">
-              <div className="pointer-events-none absolute inset-0 grid-lines opacity-90" aria-hidden="true" />
               <div className="pointer-events-none absolute left-1/2 top-1/2 h-64 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ember-500/10 blur-[80px]" aria-hidden="true" />
               <div className="relative flex min-h-[300px] flex-col items-center justify-center px-6 py-16 text-center text-white">
                 <span className="grid h-14 w-14 place-items-center rounded-2xl bg-ember-500 text-white shadow-glow">

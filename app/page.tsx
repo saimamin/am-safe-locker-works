@@ -109,7 +109,6 @@ export default async function HomePage() {
     <SiteShell settings={settings}>
       {/* Hero */}
       <section className="relative overflow-hidden bg-navy-950 text-white">
-        <div className="pointer-events-none absolute inset-0 grid-lines" aria-hidden="true" />
         <div className="pointer-events-none absolute -left-48 -top-52 h-[34rem] w-[34rem] rounded-full bg-ember-500/15 blur-[110px]" aria-hidden="true" />
         <div className="pointer-events-none absolute -bottom-64 -right-40 h-[40rem] w-[40rem] rounded-full bg-navy-600/30 blur-[110px]" aria-hidden="true" />
 
@@ -342,7 +341,6 @@ export default async function HomePage() {
 
       {/* Contact CTA */}
       <section className="relative overflow-hidden bg-navy-950 py-20 text-white sm:py-28">
-        <div className="pointer-events-none absolute inset-0 grid-lines opacity-70" aria-hidden="true" />
         <div className="pointer-events-none absolute left-1/2 top-1/2 h-72 w-[46rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-ember-500/10 blur-[90px]" aria-hidden="true" />
         <div className="container-x relative">
           <Reveal className="mx-auto max-w-3xl text-center">

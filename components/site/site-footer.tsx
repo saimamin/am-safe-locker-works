@@ -21,7 +21,6 @@ const categoryLinks = [
 export function SiteFooter({ settings }: { settings: SiteSettings }) {
   return (
     <footer className="relative overflow-hidden bg-navy-950 text-white">
-      <div className="pointer-events-none absolute inset-0 grid-lines opacity-60" aria-hidden="true" />
       <div className="pointer-events-none absolute -bottom-40 left-1/2 h-80 w-[42rem] -translate-x-1/2 rounded-full bg-ember-500/10 blur-3xl" aria-hidden="true" />
 
       <div className="container-x relative py-16 sm:py-20">

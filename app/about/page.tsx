@@ -62,7 +62,6 @@ export default async function AboutPage() {
     <SiteShell settings={settings}>
       {/* Hero */}
       <section className="relative overflow-hidden bg-navy-950 text-white">
-        <div className="pointer-events-none absolute inset-0 grid-lines" aria-hidden="true" />
         <div className="pointer-events-none absolute -left-40 bottom-[-12rem] h-[36rem] w-[36rem] rounded-full bg-ember-500/12 blur-[110px]" aria-hidden="true" />
         <div className="container-x relative py-20 sm:py-24 lg:py-28">
           <Reveal>
@@ -141,7 +140,6 @@ export default async function AboutPage() {
 
       {/* Security and cost effectiveness */}
       <section className="section-y relative overflow-hidden bg-navy-950 text-white">
-        <div className="pointer-events-none absolute inset-0 grid-lines opacity-60" aria-hidden="true" />
         <div className="container-x relative grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
             <SectionHeading
@@ -277,7 +275,6 @@ export default async function AboutPage() {
 
       {/* CTA */}
       <section className="relative overflow-hidden bg-navy-950 py-20 text-white sm:py-24">
-        <div className="pointer-events-none absolute inset-0 grid-lines opacity-70" aria-hidden="true" />
         <div className="container-x relative">
           <Reveal className="mx-auto max-w-3xl text-center">
             <span className="eyebrow !text-ember-400">Work with us</span>

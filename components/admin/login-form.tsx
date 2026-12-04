@@ -46,7 +46,6 @@ export function LoginForm({ hint }: { hint?: string }) {
       className="grid w-full max-w-4xl overflow-hidden rounded-[28px] border border-navy-100 bg-white shadow-lift md:grid-cols-[0.9fr_1.1fr]"
     >
       <div className="relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-navy-900 via-navy-950 to-[#050b18] p-9 text-white md:flex">
-        <div className="grid-lines pointer-events-none absolute inset-0" aria-hidden />
         <div className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-ember-500/20 blur-3xl" aria-hidden />
         <div className="relative">
           <div className="inline-flex items-center gap-3 rounded-2xl bg-white p-2.5">

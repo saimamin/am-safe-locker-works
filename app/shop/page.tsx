@@ -27,7 +27,6 @@ export default async function ShopPage({
   return (
     <SiteShell settings={db.settings}>
       <section className="relative overflow-hidden bg-navy-950 text-white">
-        <div className="pointer-events-none absolute inset-0 grid-lines" aria-hidden="true" />
         <div className="pointer-events-none absolute -right-32 -top-40 h-96 w-96 rounded-full bg-ember-500/15 blur-[100px]" aria-hidden="true" />
         <div className="container-x relative py-16 sm:py-20 lg:py-24">
           <Reveal>
