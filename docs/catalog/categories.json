@@ -1,0 +1,58 @@
+{
+  "categories": [
+    {
+      "id": 695,
+      "name": "Doors",
+      "slug": "doors",
+      "count": 6
+    },
+    {
+      "id": 700,
+      "name": "Electronic Lockers",
+      "slug": "electronic-lockers",
+      "count": 12
+    },
+    {
+      "id": 692,
+      "name": "Fireproof Steel Lockers Range",
+      "slug": "steel-locker-fire-proof",
+      "count": 28
+    },
+    {
+      "id": 969,
+      "name": "Floor & Drop Safe",
+      "slug": "floor-drop-safe",
+      "count": 2
+    },
+    {
+      "id": 686,
+      "name": "Heavy Duty Bank Lockers",
+      "slug": "bank-range",
+      "count": 6
+    },
+    {
+      "id": 688,
+      "name": "Jewellery Lockers",
+      "slug": "jewellery-lockers",
+      "count": 2
+    },
+    {
+      "id": 687,
+      "name": "Office Range",
+      "slug": "office-range",
+      "count": 8
+    },
+    {
+      "id": 761,
+      "name": "Safe Locks",
+      "slug": "safe-locks",
+      "count": 3
+    },
+    {
+      "id": 800,
+      "name": "Steel Shelf Rack",
+      "slug": "steel-shelf-rack",
+      "count": 7
+    }
+  ]
+}
