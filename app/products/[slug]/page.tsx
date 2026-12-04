@@ -64,20 +64,20 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   return (
     <SiteShell settings={db.settings}>
       <div className="container-x py-8 sm:py-10">
-        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-navy-950/50">
-          <Link href="/" className="hover:text-ember-600">Home</Link>
+        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-foreground/50">
+          <Link href="/" className="hover:text-gold-600">Home</Link>
           <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-          <Link href="/shop" className="hover:text-ember-600">Shop</Link>
+          <Link href="/shop" className="hover:text-gold-600">Shop</Link>
           {category ? (
             <>
               <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-              <Link href={`/shop?category=${encodeURIComponent(category.slug)}`} className="hover:text-ember-600">
+              <Link href={`/shop?category=${encodeURIComponent(category.slug)}`} className="hover:text-gold-600">
                 {category.name}
               </Link>
             </>
           ) : null}
           <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-          <span className="text-navy-950">{product.name}</span>
+          <span className="text-foreground">{product.name}</span>
         </nav>
 
         <div className="mt-8 grid gap-12 lg:grid-cols-2 lg:gap-16">
@@ -88,26 +88,31 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <Reveal delay={0.1}>
             <div>
               {product.badge ? (
-                <span className="inline-flex rounded-full bg-ember-500/10 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-ember-600">
+                <span className="inline-flex rounded-full bg-gold-500/10 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-gold-600">
                   {product.badge}
                 </span>
               ) : null}
               {category ? (
-                <p className="mt-4 text-xs font-bold uppercase tracking-[0.18em] text-navy-950/45">
+                <p className="mt-4 text-xs font-bold uppercase tracking-[0.18em] text-foreground/45">
                   {category.name}
                 </p>
               ) : null}
-              <h1 className="mt-2 font-display text-3xl font-bold leading-[1.1] text-balance text-navy-950 sm:text-4xl lg:text-5xl">
+              <h1 className="mt-2 font-display text-3xl font-bold leading-[1.1] text-balance text-foreground sm:text-4xl lg:text-5xl">
                 {product.name}
               </h1>
-              <p className="mt-5 text-base leading-relaxed text-navy-950/60">{product.shortDescription}</p>
+              {product.modelNumber ? (
+                <p className="mt-3 inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-3 py-1.5 font-mono text-xs font-semibold text-muted">
+                  Model {product.modelNumber}
+                </p>
+              ) : null}
+              <p className="mt-5 text-base leading-relaxed text-foreground/60">{product.shortDescription}</p>
 
               <div className="mt-8 flex flex-wrap gap-3">
                 <a href="#quote" className="btn-primary">
                   Request a Quote
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </a>
-                <a href={telHref(db.settings.phones[0] ?? "03071724246")} className="btn-ghost !border-navy-200 !text-navy-950 hover:!border-navy-950">
+                <a href={telHref(db.settings.phones[0] ?? "03071724246")} className="btn-ghost !border-border !text-foreground hover:!border-border">
                   <Phone className="h-4 w-4" aria-hidden="true" />
                   Call us
                 </a>
@@ -115,7 +120,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                   href={whatsappHref(db.settings.whatsapp)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-navy-200 px-6 py-3.5 text-sm font-bold text-navy-950 transition-all hover:border-navy-950 hover:bg-navy-50"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-border px-6 py-3.5 text-sm font-bold text-foreground transition-all hover:border-border hover:bg-surface"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   WhatsApp
@@ -124,11 +129,11 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
               {product.features.length ? (
                 <div className="mt-10">
-                  <h2 className="font-display text-lg font-bold text-navy-950">Key features</h2>
+                  <h2 className="font-display text-lg font-bold text-foreground">Key features</h2>
                   <ul className="mt-4 grid gap-3 sm:grid-cols-2">
                     {product.features.map((feature) => (
-                      <li key={feature} className="flex items-start gap-2.5 text-sm text-navy-950/65">
-                        <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-ember-500/10 text-ember-600">
+                      <li key={feature} className="flex items-start gap-2.5 text-sm text-foreground/65">
+                        <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-gold-500/10 text-gold-600">
                           <Check className="h-3 w-3" aria-hidden="true" />
                         </span>
                         {feature}
@@ -139,15 +144,15 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               ) : null}
 
               {specifications.length ? (
-                <div className="mt-10 overflow-hidden rounded-2xl border border-navy-100">
-                  <h2 className="border-b border-navy-100 bg-navy-50/60 px-5 py-4 font-display text-sm font-bold uppercase tracking-[0.12em] text-navy-950">
+                <div className="mt-10 overflow-hidden rounded-2xl border border-border">
+                  <h2 className="border-b border-border bg-surface/60 px-5 py-4 font-display text-sm font-bold uppercase tracking-[0.12em] text-foreground">
                     Specifications
                   </h2>
-                  <dl className="divide-y divide-navy-100">
+                  <dl className="divide-y divide-border">
                     {specifications.map(([key, value]) => (
                       <div key={key} className="flex flex-col gap-1 px-5 py-3.5 sm:flex-row sm:justify-between">
-                        <dt className="text-sm font-semibold text-navy-950/55">{key}</dt>
-                        <dd className="text-sm font-bold text-navy-950">{value}</dd>
+                        <dt className="text-sm font-semibold text-foreground/55">{key}</dt>
+                        <dd className="text-sm font-bold text-foreground">{value}</dd>
                       </div>
                     ))}
                   </dl>
@@ -158,13 +163,13 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         </div>
 
         <Reveal>
-          <div className="mt-14 max-w-4xl rounded-3xl border border-navy-100 bg-white p-7 sm:p-10">
+          <div className="mt-14 max-w-4xl rounded-3xl border border-border bg-surface p-7 sm:p-10">
             <span className="eyebrow">Product overview</span>
-            <h2 className="mt-3 font-display text-2xl font-bold text-navy-950">Description</h2>
-            <p className="mt-4 text-base leading-relaxed text-navy-950/60">{product.description}</p>
-            <div className="mt-7 flex items-start gap-3 rounded-2xl bg-navy-50 p-5">
-              <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-ember-600" aria-hidden="true" />
-              <p className="text-sm leading-relaxed text-navy-950/65">
+            <h2 className="mt-3 font-display text-2xl font-bold text-foreground">Description</h2>
+            <p className="mt-4 text-base leading-relaxed text-foreground/60">{product.description}</p>
+            <div className="mt-7 flex items-start gap-3 rounded-2xl bg-surface p-5">
+              <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-gold-600" aria-hidden="true" />
+              <p className="text-sm leading-relaxed text-foreground/65">
                 Manufactured in our own workshop in Gujranwala to customer specifications.
                 Contact us for sizing, locking options and current pricing.
               </p>
@@ -174,13 +179,13 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       </div>
 
       {/* Quote form */}
-      <section id="quote" className="section-y bg-white/60">
+      <section id="quote" className="section-y bg-surface/60">
         <div className="container-x grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
           <SectionHeading
             eyebrow="Get a quote"
             title={
               <>
-                Interested in the <span className="text-ember-600">{product.name}?</span>
+                Interested in the <span className="text-gold-600">{product.name}?</span>
               </>
             }
             description="Tell us your requirements and we will get back to you with options and pricing."
@@ -203,11 +208,11 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 eyebrow="More from the range"
                 title={
                   <>
-                    You may also <span className="text-ember-600">need.</span>
+                    You may also <span className="text-gold-600">need.</span>
                   </>
                 }
               />
-              <Link href="/shop" className="inline-flex items-center gap-2 text-sm font-bold text-navy-950 hover:text-ember-600">
+              <Link href="/shop" className="inline-flex items-center gap-2 text-sm font-bold text-foreground hover:text-gold-600">
                 View all <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
@@ -220,7 +225,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 />
               ))}
             </div>
-            <Link href="/shop" className="mt-10 inline-flex items-center gap-2 text-sm font-bold text-navy-950/65 hover:text-ember-600">
+            <Link href="/shop" className="mt-10 inline-flex items-center gap-2 text-sm font-bold text-foreground/65 hover:text-gold-600">
               <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Back to the shop
             </Link>
           </div>

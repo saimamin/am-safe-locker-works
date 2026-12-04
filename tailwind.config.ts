@@ -1,6 +1,7 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
+  darkMode: ["class"],
   content: [
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -27,7 +28,20 @@ const config: Config = {
           600: "#e8460b",
           700: "#b83809",
         },
+        gold: {
+          300: "#f6cd5f",
+          400: "#eeb93e",
+          500: "#e09f1d",
+          600: "#b87c12",
+          700: "#8f5f0d",
+        },
         paper: "#f6f5f2",
+        background: "rgb(var(--bg) / <alpha-value>)",
+        foreground: "rgb(var(--foreground) / <alpha-value>)",
+        surface: "rgb(var(--surface) / <alpha-value>)",
+        muted: "rgb(var(--muted) / <alpha-value>)",
+        border: "rgb(var(--border) / <alpha-value>)",
+        accent: "rgb(var(--accent) / <alpha-value>)",
       },
       fontFamily: {
         sans: ["var(--font-body)", "Inter", "system-ui", "sans-serif"],
@@ -35,7 +49,7 @@ const config: Config = {
       },
       boxShadow: {
         lift: "0 24px 60px -24px rgba(8, 19, 42, 0.35)",
-        glow: "0 0 0 1px rgba(255,91,31,0.35), 0 18px 50px -20px rgba(255,91,31,0.45)",
+        glow: "0 0 0 1px rgba(224,159,29,0.4), 0 18px 50px -20px rgba(224,159,29,0.5)",
       },
       keyframes: {
         marquee: {

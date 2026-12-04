@@ -30,11 +30,11 @@ export function Counter({
 
   return (
     <div ref={ref} className="text-center">
-      <div className="font-display text-5xl font-bold text-white sm:text-6xl">
+      <div className="font-display text-5xl font-bold text-foreground sm:text-6xl">
         {reduce ? value : <motion.span>{rounded}</motion.span>}
-        <span className="text-ember-400">{suffix}</span>
+        <span className="text-gold-400">{suffix}</span>
       </div>
-      <p className="mt-3 text-xs font-bold uppercase tracking-[0.18em] text-navy-200/70">{label}</p>
+      <p className="mt-3 text-xs font-bold uppercase tracking-[0.18em] text-muted/70">{label}</p>
     </div>
   );
 }

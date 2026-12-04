@@ -18,7 +18,8 @@ export const referenceCategories: Category[] = [
 export const referenceProducts: Product[] = [
   {
     id: "ref-cash-safe-heavy-duty-with-fingerprint-locks-system", slug: "ref-cash-safe-heavy-duty-with-fingerprint-locks-system", name: "CASH SAFE HEAVY DUTY WITH FINGERPRINT LOCKS SYSTEM",
-    categoryId: "ref-floor-drop-safe", image: "/assets/product-safe.svg", gallery: ["/assets/product-safe.svg"],
+    categoryId: "ref-floor-drop-safe", image: "https://hussainsafe.com/wp-content/uploads/2026/10/35-FOR-WEB.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2026/10/35-FOR-WEB.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Floor & Drop Safe range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 100,
@@ -28,7 +29,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-heavy-duty-fire-proof-gun-safe-with-smart-fingerprint-lock-system", slug: "ref-heavy-duty-fire-proof-gun-safe-with-smart-fingerprint-lock-system", name: "HEAVY DUTY FIRE PROOF GUN SAFE WITH SMART FINGERPRINT LOCK SYSTEM",
-    categoryId: "ref-bank-range", image: "/assets/product-locker.svg", gallery: ["/assets/product-locker.svg"],
+    categoryId: "ref-bank-range", image: "https://hussainsafe.com/wp-content/uploads/2026/10/34-FOR-WEB-01.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2026/10/34-FOR-WEB-01.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the security equipment range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 101,
@@ -38,7 +40,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-double-door-safe-with-dual-options-model-hsd-122", slug: "ref-double-door-safe-with-dual-options-model-hsd-122", name: "DOUBLE DOOR SAFE With Dual Options  Model HSD # 122",
-    categoryId: "ref-steel-locker-fire-proof", image: "/assets/product-fireproof.svg", gallery: ["/assets/product-fireproof.svg"],
+    categoryId: "ref-steel-locker-fire-proof", image: "https://hussainsafe.com/wp-content/uploads/2026/10/30-FOR-WEB-01.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2026/10/30-FOR-WEB-01.jpg"],
+    modelNumber: "HSD #122",
     shortDescription: "Reference listing in the Fireproof Steel Lockers Range range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 102,
@@ -48,7 +51,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-digital-safe-with-digital-locking-system", slug: "ref-digital-safe-with-digital-locking-system", name: "DIGITAL SAFE With Digital Locking System",
-    categoryId: "ref-electronic-lockers", image: "/assets/product-locker.svg", gallery: ["/assets/product-locker.svg"],
+    categoryId: "ref-electronic-lockers", image: "https://hussainsafe.com/wp-content/uploads/2026/10/29-FOR-WEB-01.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2026/10/29-FOR-WEB-01.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Electronic Lockers range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 103,
@@ -58,7 +62,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-biometric-strong-safe-shf-135", slug: "ref-biometric-strong-safe-shf-135", name: "BIOMETRIC STRONG SAFE SHF # 135",
-    categoryId: "ref-electronic-lockers", image: "/assets/product-locker.svg", gallery: ["/assets/product-locker.svg"],
+    categoryId: "ref-electronic-lockers", image: "https://hussainsafe.com/wp-content/uploads/2026/10/27-FOR-WEB-01.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2026/10/27-FOR-WEB-01.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Electronic Lockers range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 104,
@@ -68,7 +73,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-digital-steel-locker-hf-800", slug: "ref-digital-steel-locker-hf-800", name: "DIGITAL STEEL LOCKER HF 800",
-    categoryId: "ref-electronic-lockers", image: "/assets/product-locker.svg", gallery: ["/assets/product-locker.svg"],
+    categoryId: "ref-electronic-lockers", image: "https://hussainsafe.com/wp-content/uploads/2026/10/26-FOR-WEB-01.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2026/10/26-FOR-WEB-01.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Electronic Lockers range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 105,
@@ -78,7 +84,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-digital-steel-locker-with-dual-strong-security", slug: "ref-digital-steel-locker-with-dual-strong-security", name: "DIGITAL STEEL LOCKER With Dual Strong Security",
-    categoryId: "ref-bank-range", image: "/assets/product-locker.svg", gallery: ["/assets/product-locker.svg"],
+    categoryId: "ref-bank-range", image: "https://hussainsafe.com/wp-content/uploads/2026/10/24-FOR-WEB-01.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2026/10/24-FOR-WEB-01.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the security equipment range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 106,
@@ -88,7 +95,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-digital-safe-with-imported-touch-screen-panel-and-computerized-emergency-exit-key", slug: "ref-digital-safe-with-imported-touch-screen-panel-and-computerized-emergency-exit-key", name: "DIGITAL SAFE WITH IMPORTED TOUCH SCREEN PANEL AND COMPUTERIZED EMERGENCY EXIT KEY",
-    categoryId: "ref-doors", image: "/assets/product-door.svg", gallery: ["/assets/product-door.svg"],
+    categoryId: "ref-doors", image: "https://hussainsafe.com/wp-content/uploads/2026/10/23-FOR-WEB-01.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2026/10/23-FOR-WEB-01.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Doors range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 107,
@@ -98,7 +106,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-heavy-duty-cash-vault-with-smart-fingerprint-lock", slug: "ref-heavy-duty-cash-vault-with-smart-fingerprint-lock", name: "HEAVY DUTY CASH VAULT WITH SMART FINGERPRINT LOCK",
-    categoryId: "ref-electronic-lockers", image: "/assets/product-locker.svg", gallery: ["/assets/product-locker.svg"],
+    categoryId: "ref-electronic-lockers", image: "https://hussainsafe.com/wp-content/uploads/2026/10/22-FOR-WEB-03.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2026/10/22-FOR-WEB-03.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Electronic Lockers range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 108,
@@ -108,7 +117,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-steel-storage-shelve-rack", slug: "ref-steel-storage-shelve-rack", name: "STEEL STORAGE SHELVE RACK",
-    categoryId: "ref-steel-shelf-rack", image: "/assets/product-furniture.svg", gallery: ["/assets/product-furniture.svg"],
+    categoryId: "ref-steel-shelf-rack", image: "https://hussainsafe.com/wp-content/uploads/2026/10/19-FOR-WEB-01.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2026/10/19-FOR-WEB-01.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Steel Shelf Rack range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 109,
@@ -118,7 +128,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-safe-deposit-bank-lockers", slug: "ref-safe-deposit-bank-lockers", name: "SAFE DEPOSIT BANK LOCKERS",
-    categoryId: "ref-bank-range", image: "/assets/product-locker.svg", gallery: ["/assets/product-locker.svg"],
+    categoryId: "ref-bank-range", image: "https://hussainsafe.com/wp-content/uploads/2026/10/10-FOR-WEB-02.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2026/10/10-FOR-WEB-02.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Heavy Duty Bank Lockers range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 110,
@@ -128,7 +139,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-digital-steel-locker", slug: "ref-digital-steel-locker", name: "DIGITAL STEEL LOCKER",
-    categoryId: "ref-steel-locker-fire-proof", image: "/assets/product-fireproof.svg", gallery: ["/assets/product-fireproof.svg"],
+    categoryId: "ref-steel-locker-fire-proof", image: "https://hussainsafe.com/wp-content/uploads/2026/10/9-FOR-WEB-01.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2026/10/9-FOR-WEB-01.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Fireproof Steel Lockers Range range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 111,
@@ -138,7 +150,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-strong-safe-high-profile-digital-lock-with-emergency-key-lock-system-model-ss-024", slug: "ref-strong-safe-high-profile-digital-lock-with-emergency-key-lock-system-model-ss-024", name: "STRONG SAFE HIGH PROFILE DIGITAL LOCK WITH EMERGENCY KEY LOCK SYSTEM  MODEL SS # 024",
-    categoryId: "ref-bank-range", image: "/assets/product-locker.svg", gallery: ["/assets/product-locker.svg"],
+    categoryId: "ref-bank-range", image: "https://hussainsafe.com/wp-content/uploads/2026/10/7-FOR-WEB-01.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2026/10/7-FOR-WEB-01.jpg"],
+    modelNumber: "SS #024",
     shortDescription: "Reference listing in the security equipment range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 112,
@@ -148,7 +161,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-staff-locker-with-9-bins-have-each-cabinet", slug: "ref-staff-locker-with-9-bins-have-each-cabinet", name: "STAFF LOCKER WITH 9 BINS HAVE EACH CABINET",
-    categoryId: "ref-office-range", image: "/assets/product-furniture.svg", gallery: ["/assets/product-furniture.svg"],
+    categoryId: "ref-office-range", image: "https://hussainsafe.com/wp-content/uploads/2026/10/7-A-FOR-WEB-01.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2026/10/7-A-FOR-WEB-01.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Office Range range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 113,
@@ -158,7 +172,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-strong-safe-with-key-model-ss-024", slug: "ref-strong-safe-with-key-model-ss-024", name: "STRONG SAFE With Key  Model SS # 024",
-    categoryId: "ref-floor-drop-safe", image: "/assets/product-safe.svg", gallery: ["/assets/product-safe.svg"],
+    categoryId: "ref-floor-drop-safe", image: "https://hussainsafe.com/wp-content/uploads/2026/10/6-FOR-WEB-01.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2026/10/6-FOR-WEB-01.jpg"],
+    modelNumber: "SS #024",
     shortDescription: "Reference listing in the Floor & Drop Safe range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 114,
@@ -168,7 +183,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-strong-safe-high-profile-digital-lock-with-emergency-key-system-model-ss-024", slug: "ref-strong-safe-high-profile-digital-lock-with-emergency-key-system-model-ss-024", name: "STRONG SAFE High Profile Digital Lock with Emergency Key System  Model SS # 024",
-    categoryId: "ref-electronic-lockers", image: "/assets/product-locker.svg", gallery: ["/assets/product-locker.svg"],
+    categoryId: "ref-electronic-lockers", image: "https://hussainsafe.com/wp-content/uploads/2026/10/5-FOR-WEB-01.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2026/10/5-FOR-WEB-01.jpg"],
+    modelNumber: "SS #024",
     shortDescription: "Reference listing in the Electronic Lockers range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 115,
@@ -178,7 +194,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-staff-lockers-with-12-bins-have-each-cabinet", slug: "ref-staff-lockers-with-12-bins-have-each-cabinet", name: "STAFF LOCKERS WITH 12 BINS HAVE EACH CABINET",
-    categoryId: "ref-steel-locker-fire-proof", image: "/assets/product-fireproof.svg", gallery: ["/assets/product-fireproof.svg"],
+    categoryId: "ref-steel-locker-fire-proof", image: "https://hussainsafe.com/wp-content/uploads/2026/10/05-A-FOR-WEB-01.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2026/10/05-A-FOR-WEB-01.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Fireproof Steel Lockers Range range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 116,
@@ -188,7 +205,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-heavy-duty-fireproof-file-cabinet", slug: "ref-heavy-duty-fireproof-file-cabinet", name: "HEAVY DUTY FIREPROOF FILE CABINET",
-    categoryId: "ref-office-range", image: "/assets/product-furniture.svg", gallery: ["/assets/product-furniture.svg"],
+    categoryId: "ref-office-range", image: "https://hussainsafe.com/wp-content/uploads/2026/10/04-A-FOR-WEB-01.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2026/10/04-A-FOR-WEB-01.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Office Range range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 117,
@@ -198,7 +216,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-biometric-locker-model-sf-031", slug: "ref-biometric-locker-model-sf-031", name: "BIOMETRIC LOCKER  MODEL SF # 031",
-    categoryId: "ref-bank-range", image: "/assets/product-locker.svg", gallery: ["/assets/product-locker.svg"],
+    categoryId: "ref-bank-range", image: "https://hussainsafe.com/wp-content/uploads/2026/10/3-FOR-WEB-01.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2026/10/3-FOR-WEB-01.jpg"],
+    modelNumber: "SF #031",
     shortDescription: "Reference listing in the security equipment range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 118,
@@ -208,7 +227,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-emergency-exit-door", slug: "ref-emergency-exit-door", name: "EMERGENCY EXIT DOOR",
-    categoryId: "ref-doors", image: "/assets/product-door.svg", gallery: ["/assets/product-door.svg"],
+    categoryId: "ref-doors", image: "https://hussainsafe.com/wp-content/uploads/2026/10/03-A-FOR-WEB-01.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2026/10/03-A-FOR-WEB-01.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Doors range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 119,
@@ -218,7 +238,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-high-profile-key-and-digital-lock-system-model-ss-032", slug: "ref-high-profile-key-and-digital-lock-system-model-ss-032", name: "HIGH PROFILE KEY AND DIGITAL LOCK SYSTEM MODEL SS # 032",
-    categoryId: "ref-bank-range", image: "/assets/product-locker.svg", gallery: ["/assets/product-locker.svg"],
+    categoryId: "ref-bank-range", image: "https://hussainsafe.com/wp-content/uploads/2026/10/2-FOR-WEB-01.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2026/10/2-FOR-WEB-01.jpg"],
+    modelNumber: "SS #032",
     shortDescription: "Reference listing in the security equipment range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 120,
@@ -228,7 +249,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-fire-resistance-steel-almirah", slug: "ref-fire-resistance-steel-almirah", name: "FIRE RESISTANCE STEEL ALMIRAH",
-    categoryId: "ref-office-range", image: "/assets/product-furniture.svg", gallery: ["/assets/product-furniture.svg"],
+    categoryId: "ref-office-range", image: "https://hussainsafe.com/wp-content/uploads/2026/10/02-A-FOR-WEB-02.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2026/10/02-A-FOR-WEB-02.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Office Range range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 121,
@@ -238,7 +260,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-heavy-duty-strong-safe-model-ak-45", slug: "ref-heavy-duty-strong-safe-model-ak-45", name: "HEAVY DUTY STRONG SAFE  MODEL AK#45",
-    categoryId: "ref-floor-drop-safe", image: "/assets/product-safe.svg", gallery: ["/assets/product-safe.svg"],
+    categoryId: "ref-floor-drop-safe", image: "https://hussainsafe.com/wp-content/uploads/2026/10/1-FOR-WEB-02.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2026/10/1-FOR-WEB-02.jpg"],
+    modelNumber: "AK #45",
     shortDescription: "Reference listing in the Floor & Drop Safe range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 122,
@@ -248,7 +271,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-heavy-duty-strong-room-door-with-grill", slug: "ref-heavy-duty-strong-room-door-with-grill", name: "HEAVY DUTY STRONG ROOM DOOR WITH GRILL",
-    categoryId: "ref-doors", image: "/assets/product-door.svg", gallery: ["/assets/product-door.svg"],
+    categoryId: "ref-doors", image: "https://hussainsafe.com/wp-content/uploads/2026/10/01-A-FOR-WEB-07.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2026/10/01-A-FOR-WEB-07.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Doors range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 123,
@@ -258,7 +282,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-mpl-100-premium-heavy-duty-fireproof-locker-with-advanced-fingerprint-technology", slug: "ref-mpl-100-premium-heavy-duty-fireproof-locker-with-advanced-fingerprint-technology", name: "MPL 100 Premium Heavy-Duty Fireproof Locker with Advanced Fingerprint Technology",
-    categoryId: "ref-electronic-lockers", image: "/assets/product-locker.svg", gallery: ["/assets/product-locker.svg"],
+    categoryId: "ref-electronic-lockers", image: "https://hussainsafe.com/wp-content/uploads/2026/06/HS-ADD-10_11zon-scaled.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2026/06/HS-ADD-10_11zon-scaled.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Electronic Lockers range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 124,
@@ -268,7 +293,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-premium-digital-security-safe-with-dual-lock-system", slug: "ref-premium-digital-security-safe-with-dual-lock-system", name: "Premium Digital Security Safe with Dual Lock System",
-    categoryId: "ref-electronic-lockers", image: "/assets/product-locker.svg", gallery: ["/assets/product-locker.svg"],
+    categoryId: "ref-electronic-lockers", image: "https://hussainsafe.com/wp-content/uploads/2026/06/HS-ADD-9-01_11zon-scaled.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2026/06/HS-ADD-9-01_11zon-scaled.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Electronic Lockers range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 125,
@@ -278,7 +304,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-premium-heavy-duty-gun-safe-038-tactical-firearm-vault", slug: "ref-premium-heavy-duty-gun-safe-038-tactical-firearm-vault", name: "Premium Heavy-Duty Gun Safe &#038; Tactical Firearm Vault",
-    categoryId: "ref-steel-locker-fire-proof", image: "/assets/product-fireproof.svg", gallery: ["/assets/product-fireproof.svg"],
+    categoryId: "ref-steel-locker-fire-proof", image: "https://hussainsafe.com/wp-content/uploads/2026/06/HS-ADD-8_11zon-scaled.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2026/06/HS-ADD-8_11zon-scaled.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Fireproof Steel Lockers Range range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 126,
@@ -288,7 +315,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-premium-digital-electronic-security-safe-sf-031", slug: "ref-premium-digital-electronic-security-safe-sf-031", name: "Premium Digital Electronic Security Safe SF 031",
-    categoryId: "ref-electronic-lockers", image: "/assets/product-locker.svg", gallery: ["/assets/product-locker.svg"],
+    categoryId: "ref-electronic-lockers", image: "https://hussainsafe.com/wp-content/uploads/2026/06/HS-ADD-3_11zon-scaled.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2026/06/HS-ADD-3_11zon-scaled.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Electronic Lockers range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 127,
@@ -298,7 +326,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-premium-digital-security-locker", slug: "ref-premium-digital-security-locker", name: "Premium Digital Security Locker",
-    categoryId: "ref-electronic-lockers", image: "/assets/product-locker.svg", gallery: ["/assets/product-locker.svg"],
+    categoryId: "ref-electronic-lockers", image: "https://hussainsafe.com/wp-content/uploads/2026/06/HS-ADD-2_11zon-scaled.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2026/06/HS-ADD-2_11zon-scaled.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Electronic Lockers range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 128,
@@ -308,7 +337,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-premium-heavy-duty-strong-safe-for-home-038-office-ak-45", slug: "ref-premium-heavy-duty-strong-safe-for-home-038-office-ak-45", name: "Premium Heavy Duty Strong Safe for Home &#038; Office AK#45",
-    categoryId: "ref-steel-locker-fire-proof", image: "/assets/product-fireproof.svg", gallery: ["/assets/product-fireproof.svg"],
+    categoryId: "ref-steel-locker-fire-proof", image: "https://hussainsafe.com/wp-content/uploads/2026/06/HS-ADD-1_11zon-scaled.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2026/06/HS-ADD-1_11zon-scaled.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Fireproof Steel Lockers Range range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 129,
@@ -318,7 +348,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-heavy-duty-credit-card-locker-secure-corporate-safe-hdl-903", slug: "ref-heavy-duty-credit-card-locker-secure-corporate-safe-hdl-903", name: "Heavy Duty Credit Card Locker | Secure Corporate Safe HDL 903",
-    categoryId: "ref-steel-locker-fire-proof", image: "/assets/product-fireproof.svg", gallery: ["/assets/product-fireproof.svg"],
+    categoryId: "ref-steel-locker-fire-proof", image: "https://hussainsafe.com/wp-content/uploads/2026/06/credit-card-locker-scaled.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2026/06/credit-card-locker-scaled.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Fireproof Steel Lockers Range range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 130,
@@ -328,7 +359,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-heavy-duty-gun-safe-with-smart-fingerprint-lock-system", slug: "ref-heavy-duty-gun-safe-with-smart-fingerprint-lock-system", name: "HEAVY DUTY GUN SAFE WITH SMART FINGERPRINT LOCK SYSTEM",
-    categoryId: "ref-steel-locker-fire-proof", image: "/assets/product-fireproof.svg", gallery: ["/assets/product-fireproof.svg"],
+    categoryId: "ref-steel-locker-fire-proof", image: "https://hussainsafe.com/wp-content/uploads/2026/06/gun-safe-scaled.webp", gallery: ["https://hussainsafe.com/wp-content/uploads/2026/06/gun-safe-scaled.webp"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Fireproof Steel Lockers Range range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 131,
@@ -338,7 +370,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-mobile-racking-system-038-mechanical-compactor-storage-msr-001", slug: "ref-mobile-racking-system-038-mechanical-compactor-storage-msr-001", name: "Mobile Racking System &#038; Mechanical Compactor Storage MSR-001",
-    categoryId: "ref-steel-shelf-rack", image: "/assets/product-furniture.svg", gallery: ["/assets/product-furniture.svg"],
+    categoryId: "ref-steel-shelf-rack", image: "https://hussainsafe.com/wp-content/uploads/2026/06/mobile-racking-system-scaled.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2026/06/mobile-racking-system-scaled.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Steel Shelf Rack range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 132,
@@ -348,7 +381,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-heavy-duty-industrial-warehouse-racks-8211-boltless-pallet-shelving", slug: "ref-heavy-duty-industrial-warehouse-racks-8211-boltless-pallet-shelving", name: "Heavy Duty Industrial Warehouse Racks &#8211; Boltless Pallet Shelving",
-    categoryId: "ref-steel-shelf-rack", image: "/assets/product-furniture.svg", gallery: ["/assets/product-furniture.svg"],
+    categoryId: "ref-steel-shelf-rack", image: "https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-heavy-duty-steel-warehouse-rack-industrial-pallet-storage-shelf-warehouse-metal-racking-system-heavy-duty-1-boltless-shelving.webp", gallery: ["https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-heavy-duty-steel-warehouse-rack-industrial-pallet-storage-shelf-warehouse-metal-racking-system-heavy-duty-1-boltless-shelving.webp"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Steel Shelf Rack range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 133,
@@ -358,7 +392,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-angle-rack-with-multi-shelf-shelving-for-multipurpose-usage", slug: "ref-angle-rack-with-multi-shelf-shelving-for-multipurpose-usage", name: "Angle Rack With Multi Shelf Shelving For Multipurpose Usage",
-    categoryId: "ref-steel-shelf-rack", image: "/assets/product-furniture.svg", gallery: ["/assets/product-furniture.svg"],
+    categoryId: "ref-steel-shelf-rack", image: "https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-angle-rack-with-multi-shelf-shelving-for-multipurpose-usage-2.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-angle-rack-with-multi-shelf-shelving-for-multipurpose-usage-2.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Steel Shelf Rack range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 134,
@@ -368,7 +403,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-gondola-shelving-system-for-maximum-retail-efficiency", slug: "ref-gondola-shelving-system-for-maximum-retail-efficiency", name: "Gondola Shelving System for Maximum Retail Efficiency",
-    categoryId: "ref-steel-shelf-rack", image: "/assets/product-furniture.svg", gallery: ["/assets/product-furniture.svg"],
+    categoryId: "ref-steel-shelf-rack", image: "https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-gondola-shelving-system-for-maximum-retail-efficiency.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-gondola-shelving-system-for-maximum-retail-efficiency.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Steel Shelf Rack range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 135,
@@ -378,7 +414,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-supermarket-display-solutions-supermarket-shelves-gondola-shelving-and-display-racks", slug: "ref-supermarket-display-solutions-supermarket-shelves-gondola-shelving-and-display-racks", name: "Supermarket Display Solutions – Supermarket Shelves, Gondola Shelving, and Display Racks",
-    categoryId: "ref-steel-shelf-rack", image: "/assets/product-furniture.svg", gallery: ["/assets/product-furniture.svg"],
+    categoryId: "ref-steel-shelf-rack", image: "https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-supermarket-display-solutions-shelves-gondola-shelving-and-display-racks.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-supermarket-display-solutions-shelves-gondola-shelving-and-display-racks.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Steel Shelf Rack range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 136,
@@ -388,7 +425,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-heavy-duty-fireproof-safe-with-high-profile-dual-key-locks-model-hsk-091", slug: "ref-heavy-duty-fireproof-safe-with-high-profile-dual-key-locks-model-hsk-091", name: "Heavy Duty Fireproof Safe With High Profile Dual Key Locks Model HSK 091",
-    categoryId: "ref-steel-locker-fire-proof", image: "/assets/product-fireproof.svg", gallery: ["/assets/product-fireproof.svg"],
+    categoryId: "ref-steel-locker-fire-proof", image: "https://hussainsafe.com/wp-content/uploads/2024/04/heavy-duty-fireproof-safe-model-hsk-091-2.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2024/04/heavy-duty-fireproof-safe-model-hsk-091-2.jpg"],
+    modelNumber: "HSK #091",
     shortDescription: "Reference listing in the Fireproof Steel Lockers Range range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 137,
@@ -399,6 +437,7 @@ export const referenceProducts: Product[] = [
   {
     id: "ref-safe-deposit-locker-locker-for-banks-8211-hussain-safe", slug: "ref-safe-deposit-locker-locker-for-banks-8211-hussain-safe", name: "Safe Deposit Locker, Locker For Banks &#8211; Hussain Safe",
     categoryId: "ref-bank-range", image: "/assets/product-locker.svg", gallery: ["/assets/product-locker.svg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Heavy Duty Bank Lockers range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 138,
@@ -408,7 +447,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-steel-staff-locker-cabinet", slug: "ref-steel-staff-locker-cabinet", name: "Steel Staff Locker Cabinet",
-    categoryId: "ref-steel-locker-fire-proof", image: "/assets/product-fireproof.svg", gallery: ["/assets/product-fireproof.svg"],
+    categoryId: "ref-steel-locker-fire-proof", image: "https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-steel-staff-locker-cabinet-01.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-steel-staff-locker-cabinet-01.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Fireproof Steel Lockers Range range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 139,
@@ -418,7 +458,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-t9000-heavy-duty-burglary-safe-with-imported-smart-fingerprint-lock-system", slug: "ref-t9000-heavy-duty-burglary-safe-with-imported-smart-fingerprint-lock-system", name: "T9000 Heavy Duty Burglary Safe With Imported Smart Fingerprint Lock System",
-    categoryId: "ref-steel-locker-fire-proof", image: "/assets/product-fireproof.svg", gallery: ["/assets/product-fireproof.svg"],
+    categoryId: "ref-steel-locker-fire-proof", image: "https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-burglary-safe-t9000-heavy-duty-with-imported-smart-fingerprint-lock-system-3.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-burglary-safe-t9000-heavy-duty-with-imported-smart-fingerprint-lock-system-3.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Fireproof Steel Lockers Range range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 140,
@@ -428,7 +469,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-fire-resistance-heavy-duty-double-door-high-profile-steel-almirah-with-dual-key-locks-system", slug: "ref-fire-resistance-heavy-duty-double-door-high-profile-steel-almirah-with-dual-key-locks-system", name: "Fire Resistance, Heavy Duty, Double Door, High Profile Steel Almirah With Dual Key Locks System",
-    categoryId: "ref-steel-locker-fire-proof", image: "/assets/product-fireproof.svg", gallery: ["/assets/product-fireproof.svg"],
+    categoryId: "ref-steel-locker-fire-proof", image: "https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-fireproof-heavy-duty-double-door-high-profile-steel-almirah-with-dual-key-locks-system-1.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-fireproof-heavy-duty-double-door-high-profile-steel-almirah-with-dual-key-locks-system-1.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Fireproof Steel Lockers Range range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 141,
@@ -438,7 +480,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-fireproof-cash-safe-with-dual-key-lock-banker-system", slug: "ref-fireproof-cash-safe-with-dual-key-lock-banker-system", name: "Fireproof Cash Safe With Dual Key Lock Banker System",
-    categoryId: "ref-steel-locker-fire-proof", image: "/assets/product-fireproof.svg", gallery: ["/assets/product-fireproof.svg"],
+    categoryId: "ref-steel-locker-fire-proof", image: "https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-fireproof-cash-safe-with-dual-key-lock-banker-system-1.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-fireproof-cash-safe-with-dual-key-lock-banker-system-1.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Fireproof Steel Lockers Range range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 142,
@@ -448,7 +491,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-fireproof-locker-with-dual-key-locks-model-hs112", slug: "ref-fireproof-locker-with-dual-key-locks-model-hs112", name: "Fireproof Locker With Dual Key Locks Model HS112",
-    categoryId: "ref-steel-locker-fire-proof", image: "/assets/product-fireproof.svg", gallery: ["/assets/product-fireproof.svg"],
+    categoryId: "ref-steel-locker-fire-proof", image: "https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-fireproof-locker-fireproof-locker-with-dual-key-locks-model-hs112-1.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-fireproof-locker-fireproof-locker-with-dual-key-locks-model-hs112-1.jpg"],
+    modelNumber: "HS #112",
     shortDescription: "Reference listing in the Fireproof Steel Lockers Range range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 143,
@@ -458,7 +502,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-digital-locker-with-imported-lock-system", slug: "ref-digital-locker-with-imported-lock-system", name: "Digital Locker With Imported Lock System",
-    categoryId: "ref-electronic-lockers", image: "/assets/product-locker.svg", gallery: ["/assets/product-locker.svg"],
+    categoryId: "ref-electronic-lockers", image: "https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-digital-locker-with-imported-lock-system-1.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-digital-locker-with-imported-lock-system-1.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Electronic Lockers range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 144,
@@ -469,6 +514,7 @@ export const referenceProducts: Product[] = [
   {
     id: "ref-digital-locker-from-the-house-of-hussain-safe", slug: "ref-digital-locker-from-the-house-of-hussain-safe", name: "Digital locker From The House Of Hussain Safe",
     categoryId: "ref-electronic-lockers", image: "/assets/product-locker.svg", gallery: ["/assets/product-locker.svg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Electronic Lockers range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 145,
@@ -478,7 +524,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-fireproof-steel-cash-safe-model-hs-080", slug: "ref-fireproof-steel-cash-safe-model-hs-080", name: "Fireproof Steel Cash Safe Model HS-080",
-    categoryId: "ref-steel-locker-fire-proof", image: "/assets/product-fireproof.svg", gallery: ["/assets/product-fireproof.svg"],
+    categoryId: "ref-steel-locker-fire-proof", image: "https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-fireproof-steel-cash-safe-model-hs080-1.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-fireproof-steel-cash-safe-model-hs080-1.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Fireproof Steel Lockers Range range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 146,
@@ -488,7 +535,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-fire-exit-door-with-panic-bar-single-emergency-exit-door", slug: "ref-fire-exit-door-with-panic-bar-single-emergency-exit-door", name: "Fire Exit Door With Panic Bar (Single) Emergency Exit Door",
-    categoryId: "ref-doors", image: "/assets/product-door.svg", gallery: ["/assets/product-door.svg"],
+    categoryId: "ref-doors", image: "https://hussainsafe.com/wp-content/uploads/2024/03/HS-ADD-13_11zon-scaled.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2024/03/HS-ADD-13_11zon-scaled.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Doors range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 147,
@@ -498,7 +546,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-emergency-exit-door-double-door-panic-bars", slug: "ref-emergency-exit-door-double-door-panic-bars", name: "Emergency Exit Door (Double Door) Panic Bars",
-    categoryId: "ref-doors", image: "/assets/product-door.svg", gallery: ["/assets/product-door.svg"],
+    categoryId: "ref-doors", image: "https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-emergency-exit-door-double-door-panic-bars-3.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-emergency-exit-door-double-door-panic-bars-3.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Doors range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 148,
@@ -508,7 +557,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-steel-cash-box", slug: "ref-steel-cash-box", name: "Steel Cash Box",
-    categoryId: "ref-steel-locker-fire-proof", image: "/assets/product-fireproof.svg", gallery: ["/assets/product-fireproof.svg"],
+    categoryId: "ref-steel-locker-fire-proof", image: "https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-steel-cash-box.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-steel-cash-box.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Fireproof Steel Lockers Range range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 149,
@@ -518,7 +568,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-heavy-duty-fireproof-gun-safe-in-pakistan", slug: "ref-heavy-duty-fireproof-gun-safe-in-pakistan", name: "Heavy Duty Fireproof Gun Safe in Pakistan",
-    categoryId: "ref-steel-locker-fire-proof", image: "/assets/product-fireproof.svg", gallery: ["/assets/product-fireproof.svg"],
+    categoryId: "ref-steel-locker-fire-proof", image: "https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-guns-safe-heavy-duty-fire-proof-1.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-guns-safe-heavy-duty-fire-proof-1.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Fireproof Steel Lockers Range range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 150,
@@ -528,7 +579,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-fire-resistance-digital-file-cabinet-4-d", slug: "ref-fire-resistance-digital-file-cabinet-4-d", name: "Fire Resistance Digital File cabinet 4.D",
-    categoryId: "ref-electronic-lockers", image: "/assets/product-locker.svg", gallery: ["/assets/product-locker.svg"],
+    categoryId: "ref-electronic-lockers", image: "https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-fire-resistance-digital-file-cabinet-4d-2.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-fire-resistance-digital-file-cabinet-4d-2.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Electronic Lockers range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 151,
@@ -538,7 +590,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-fire-resistance-3-d-file-cabinet-with-digital-lock-system", slug: "ref-fire-resistance-3-d-file-cabinet-with-digital-lock-system", name: "Fire Resistance 3.D File Cabinet With Digital Lock System",
-    categoryId: "ref-electronic-lockers", image: "/assets/product-locker.svg", gallery: ["/assets/product-locker.svg"],
+    categoryId: "ref-electronic-lockers", image: "https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-fire-resistance-3d-file-cabinet-with-digital-lock-system-1.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-fire-resistance-3d-file-cabinet-with-digital-lock-system-1.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Electronic Lockers range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 152,
@@ -548,7 +601,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-fire-resistance-file-cabinet-2-d-with-digital-lock-system", slug: "ref-fire-resistance-file-cabinet-2-d-with-digital-lock-system", name: "Fire Resistance File Cabinet 2.D With Digital Lock System",
-    categoryId: "ref-electronic-lockers", image: "/assets/product-locker.svg", gallery: ["/assets/product-locker.svg"],
+    categoryId: "ref-electronic-lockers", image: "https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-fire-resistance-file-cabinet-2d-with-digital-system-1.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-fire-resistance-file-cabinet-2d-with-digital-system-1.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Electronic Lockers range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 153,
@@ -558,7 +612,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-fireproof-steel-almirah", slug: "ref-fireproof-steel-almirah", name: "Fireproof Steel Almirah",
-    categoryId: "ref-steel-locker-fire-proof", image: "/assets/product-fireproof.svg", gallery: ["/assets/product-fireproof.svg"],
+    categoryId: "ref-steel-locker-fire-proof", image: "https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-fireproof-steel-almirah-1.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-fireproof-steel-almirah-1.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Fireproof Steel Lockers Range range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 154,
@@ -568,7 +623,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-steel-storage-rack-4-shelves", slug: "ref-steel-storage-rack-4-shelves", name: "Steel Storage Rack 4 Shelves",
-    categoryId: "ref-steel-shelf-rack", image: "/assets/product-furniture.svg", gallery: ["/assets/product-furniture.svg"],
+    categoryId: "ref-steel-shelf-rack", image: "https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-steel-storage-rack-4-shelves.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-steel-storage-rack-4-shelves.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Steel Shelf Rack range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 155,
@@ -578,7 +634,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-biometric-fingerprint-lock-system", slug: "ref-biometric-fingerprint-lock-system", name: "Biometric Fingerprint Lock System",
-    categoryId: "ref-safe-locks", image: "/assets/product-safe.svg", gallery: ["/assets/product-safe.svg"],
+    categoryId: "ref-safe-locks", image: "https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-biometric-fingerprint-lock-system.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-biometric-fingerprint-lock-system.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Safe Locks range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 156,
@@ -588,7 +645,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-electronic-combination-safe-lock", slug: "ref-electronic-combination-safe-lock", name: "Electronic Combination Safe Lock",
-    categoryId: "ref-safe-locks", image: "/assets/product-safe.svg", gallery: ["/assets/product-safe.svg"],
+    categoryId: "ref-safe-locks", image: "https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-electronic-combination-safe-lock.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-electronic-combination-safe-lock.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Safe Locks range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 157,
@@ -598,7 +656,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-mechanical-combination-safe-lock", slug: "ref-mechanical-combination-safe-lock", name: "Mechanical Combination Safe Lock",
-    categoryId: "ref-safe-locks", image: "/assets/product-safe.svg", gallery: ["/assets/product-safe.svg"],
+    categoryId: "ref-safe-locks", image: "https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-mechanical-combination-safe-lock.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-mechanical-combination-safe-lock.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Safe Locks range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 158,
@@ -608,7 +667,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-emergency-fire-exit-door", slug: "ref-emergency-fire-exit-door", name: "Emergency Fire Exit Door",
-    categoryId: "ref-doors", image: "/assets/product-door.svg", gallery: ["/assets/product-door.svg"],
+    categoryId: "ref-doors", image: "https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-emergency-fire-exit-door.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-emergency-fire-exit-door.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Doors range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 159,
@@ -618,7 +678,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-steel-staff-locker", slug: "ref-steel-staff-locker", name: "Steel Staff Locker.",
-    categoryId: "ref-office-range", image: "/assets/product-furniture.svg", gallery: ["/assets/product-furniture.svg"],
+    categoryId: "ref-office-range", image: "https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-steel-staff-locker-1.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-steel-staff-locker-1.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Office Range range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 160,
@@ -628,7 +689,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-steel-file-cabinet-4-drawer-with-automatic-push-lock-system", slug: "ref-steel-file-cabinet-4-drawer-with-automatic-push-lock-system", name: "Steel File Cabinet 4 Drawer With Automatic Push Lock System",
-    categoryId: "ref-office-range", image: "/assets/product-furniture.svg", gallery: ["/assets/product-furniture.svg"],
+    categoryId: "ref-office-range", image: "https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-drawer-steel-file-cabnit-with-auto-push-lock-1.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-drawer-steel-file-cabnit-with-auto-push-lock-1.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Office Range range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 161,
@@ -638,7 +700,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-steel-jewellery-counter", slug: "ref-steel-jewellery-counter", name: "Steel Jewellery Counter",
-    categoryId: "ref-jewellery-lockers", image: "/assets/product-locker.svg", gallery: ["/assets/product-locker.svg"],
+    categoryId: "ref-jewellery-lockers", image: "https://hussainsafe.com/wp-content/uploads/2024/03/HS-JCS-scaled.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2024/03/HS-JCS-scaled.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Jewellery Lockers range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 162,
@@ -648,7 +711,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-fire-proof-cash-safe", slug: "ref-fire-proof-cash-safe", name: "Fire Proof Cash Safe",
-    categoryId: "ref-steel-locker-fire-proof", image: "/assets/product-fireproof.svg", gallery: ["/assets/product-fireproof.svg"],
+    categoryId: "ref-steel-locker-fire-proof", image: "https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-fireproof-cash-safe-1.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-fireproof-cash-safe-1.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Fireproof Steel Lockers Range range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 163,
@@ -658,7 +722,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-fireproof-cash-safe-with-digital-lock-system", slug: "ref-fireproof-cash-safe-with-digital-lock-system", name: "Fireproof Cash Safe With Digital Lock System",
-    categoryId: "ref-electronic-lockers", image: "/assets/product-locker.svg", gallery: ["/assets/product-locker.svg"],
+    categoryId: "ref-electronic-lockers", image: "https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-fireproof-cash-safe-with-digital-lock-system-2.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-fireproof-cash-safe-with-digital-lock-system-2.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Electronic Lockers range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 164,
@@ -668,7 +733,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-fire-resistant-file-cabinet-4-d-with-dual-key-lock", slug: "ref-fire-resistant-file-cabinet-4-d-with-dual-key-lock", name: "Fire Resistant File Cabinet 4-D With Dual key Lock",
-    categoryId: "ref-office-range", image: "/assets/product-furniture.svg", gallery: ["/assets/product-furniture.svg"],
+    categoryId: "ref-office-range", image: "https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-fire-resistant-file-cabinet-4d-dual-key-lock-1.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-fire-resistant-file-cabinet-4d-dual-key-lock-1.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Office Range range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 165,
@@ -678,7 +744,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-steel-file-cabinet-4-d-with-auto-push-lock", slug: "ref-steel-file-cabinet-4-d-with-auto-push-lock", name: "Steel File Cabinet 4-D With Auto Push Lock",
-    categoryId: "ref-office-range", image: "/assets/product-furniture.svg", gallery: ["/assets/product-furniture.svg"],
+    categoryId: "ref-office-range", image: "https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-steel-file-cabinet-4d-with-auto-push-lock-3.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-steel-file-cabinet-4d-with-auto-push-lock-3.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Office Range range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 166,
@@ -688,7 +755,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-fire-proof-cash-safe-gun-safe-dual-doors", slug: "ref-fire-proof-cash-safe-gun-safe-dual-doors", name: "Fire Proof Cash Safe / Gun Safe Dual Doors",
-    categoryId: "ref-steel-locker-fire-proof", image: "/assets/product-fireproof.svg", gallery: ["/assets/product-fireproof.svg"],
+    categoryId: "ref-steel-locker-fire-proof", image: "https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-fireproof-cash-safe-gun-safe-dual-doors-1.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-fireproof-cash-safe-gun-safe-dual-doors-1.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Fireproof Steel Lockers Range range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 167,
@@ -698,7 +766,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-heavy-duty-strong-room-door-with-folding-grill", slug: "ref-heavy-duty-strong-room-door-with-folding-grill", name: "Heavy Duty Strong Room Door With Folding Grill",
-    categoryId: "ref-doors", image: "/assets/product-door.svg", gallery: ["/assets/product-door.svg"],
+    categoryId: "ref-doors", image: "https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-heavy-duty-strong-room-door-with-folding-grill-1.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-heavy-duty-strong-room-door-with-folding-grill-1.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Doors range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 168,
@@ -708,7 +777,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-fireproof-cash-safe-with-dual-key-locks", slug: "ref-fireproof-cash-safe-with-dual-key-locks", name: "Fireproof Cash Safe With Dual Key Locks",
-    categoryId: "ref-steel-locker-fire-proof", image: "/assets/product-fireproof.svg", gallery: ["/assets/product-fireproof.svg"],
+    categoryId: "ref-steel-locker-fire-proof", image: "https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-fireproof-cash-safe-with-dual-key-locks-2.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-fireproof-cash-safe-with-dual-key-locks-2.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Fireproof Steel Lockers Range range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 169,
@@ -718,7 +788,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-fireproof-safe-with-dual-key-locks", slug: "ref-fireproof-safe-with-dual-key-locks", name: "Fireproof Safe With Dual Key Locks",
-    categoryId: "ref-steel-locker-fire-proof", image: "/assets/product-fireproof.svg", gallery: ["/assets/product-fireproof.svg"],
+    categoryId: "ref-steel-locker-fire-proof", image: "https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-fireproof-safe-with-dual-key-locks-1.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-fireproof-safe-with-dual-key-locks-1.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Fireproof Steel Lockers Range range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 170,
@@ -728,7 +799,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-heavy-duty-fireproof-cash-safe-with-dual-key-lock", slug: "ref-heavy-duty-fireproof-cash-safe-with-dual-key-lock", name: "Heavy Duty Fireproof Cash Safe with Dual key Lock",
-    categoryId: "ref-steel-locker-fire-proof", image: "/assets/product-fireproof.svg", gallery: ["/assets/product-fireproof.svg"],
+    categoryId: "ref-steel-locker-fire-proof", image: "https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-heavy-duty-fireproof-cash-safe-with-dual-key-lock-3.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-heavy-duty-fireproof-cash-safe-with-dual-key-lock-3.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Fireproof Steel Lockers Range range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 171,
@@ -738,7 +810,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-fire-proof-cash-safe-with-floor-bolt-fixing-option", slug: "ref-fire-proof-cash-safe-with-floor-bolt-fixing-option", name: "Fire Proof Cash Safe With Floor Bolt Fixing Option",
-    categoryId: "ref-steel-locker-fire-proof", image: "/assets/product-fireproof.svg", gallery: ["/assets/product-fireproof.svg"],
+    categoryId: "ref-steel-locker-fire-proof", image: "https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-fireproof-cash-safe-with-floor-bolt-fixing-option-1.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-fireproof-cash-safe-with-floor-bolt-fixing-option-1.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Fireproof Steel Lockers Range range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 172,
@@ -748,7 +821,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-fireproof-heavy-duty-strong-room-door-with-grill", slug: "ref-fireproof-heavy-duty-strong-room-door-with-grill", name: "Fireproof Heavy Duty Strong Room Door with Grill",
-    categoryId: "ref-doors", image: "/assets/product-door.svg", gallery: ["/assets/product-door.svg"],
+    categoryId: "ref-doors", image: "https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-fireproof-heavy-duty-strong-room-door-with-grill-3.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-fireproof-heavy-duty-strong-room-door-with-grill-3.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Doors range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 173,
@@ -758,7 +832,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-heavy-duty-double-door-cash-safe", slug: "ref-heavy-duty-double-door-cash-safe", name: "Heavy Duty Double Door Cash Safe",
-    categoryId: "ref-steel-locker-fire-proof", image: "/assets/product-fireproof.svg", gallery: ["/assets/product-fireproof.svg"],
+    categoryId: "ref-steel-locker-fire-proof", image: "https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-heavy-duty-double-door-cash-safe-2.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-heavy-duty-double-door-cash-safe-2.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Fireproof Steel Lockers Range range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 174,
@@ -768,7 +843,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-jewellery-safe", slug: "ref-jewellery-safe", name: "Jewellery Safe",
-    categoryId: "ref-jewellery-lockers", image: "/assets/product-locker.svg", gallery: ["/assets/product-locker.svg"],
+    categoryId: "ref-jewellery-lockers", image: "https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-jewellery-safe-1.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-jewellery-safe-1.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Jewellery Lockers range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 175,
@@ -779,6 +855,7 @@ export const referenceProducts: Product[] = [
   {
     id: "ref-bankers-safe-series-by-hussain-safe", slug: "ref-bankers-safe-series-by-hussain-safe", name: "Bankers Safe Series by Hussain Safe",
     categoryId: "ref-bank-range", image: "/assets/product-locker.svg", gallery: ["/assets/product-locker.svg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Heavy Duty Bank Lockers range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 176,
@@ -788,7 +865,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-office-filing-cabinets-manufacturer-in-pakistan", slug: "ref-office-filing-cabinets-manufacturer-in-pakistan", name: "Office Filing Cabinets Manufacturer in Pakistan",
-    categoryId: "ref-office-range", image: "/assets/product-furniture.svg", gallery: ["/assets/product-furniture.svg"],
+    categoryId: "ref-office-range", image: "https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-fireproof-file-cabinet-for-office-2.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-fireproof-file-cabinet-for-office-2.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Office Range range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 177,
@@ -798,7 +876,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-steel-covered-locker-cabinet", slug: "ref-steel-covered-locker-cabinet", name: "Steel Covered Locker Cabinet",
-    categoryId: "ref-bank-range", image: "/assets/product-locker.svg", gallery: ["/assets/product-locker.svg"],
+    categoryId: "ref-bank-range", image: "https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-steel-covered-locker-cabnit.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-steel-covered-locker-cabnit.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Heavy Duty Bank Lockers range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 178,
@@ -808,7 +887,8 @@ export const referenceProducts: Product[] = [
   },
   {
     id: "ref-ss-card-box", slug: "ref-ss-card-box", name: "SS CARD BOX",
-    categoryId: "ref-bank-range", image: "/assets/product-locker.svg", gallery: ["/assets/product-locker.svg"],
+    categoryId: "ref-bank-range", image: "https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-ss-card-box.jpg", gallery: ["https://hussainsafe.com/wp-content/uploads/2024/04/hussainsafe-product-ss-card-box.jpg"],
+    modelNumber: "",
     shortDescription: "Reference listing in the Heavy Duty Bank Lockers range. Verify specifications before quoting.",
     description: "Catalogue reference imported from a public product list. Confirm the exact name, specifications, availability and imagery with AM Safe & Locker Works before publishing or quoting.",
     price: null, badge: "Reference", featured: false, active: true, sortOrder: 179,

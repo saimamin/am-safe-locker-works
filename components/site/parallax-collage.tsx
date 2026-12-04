@@ -28,19 +28,19 @@ export function ParallaxCollage() {
           style={{ y: imageY, scale: imageScale }}
           className="absolute -top-[10%] left-0 h-[120%] w-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-navy-950/90 via-navy-950/60 to-navy-950/20" aria-hidden="true" />
+        <div className="absolute inset-0 bg-gradient-to-r from-surface/90 via-navy-950/60 to-navy-950/20" aria-hidden="true" />
 
         <div className="container-x relative flex h-full items-center">
           <div className="max-w-2xl">
-            <span className="eyebrow !text-ember-400">
+            <span className="eyebrow !text-gold-400">
               <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />
               Our manufacturing range
             </span>
-            <h2 className="mt-5 font-display text-4xl font-bold leading-[1.05] text-white text-balance sm:text-5xl lg:text-6xl">
+            <h2 className="mt-5 font-display text-4xl font-bold leading-[1.05] text-foreground text-balance sm:text-5xl lg:text-6xl">
               Made in our workshop.{" "}
-              <span className="text-ember-400">Built for yours.</span>
+              <span className="text-gold-400">Built for yours.</span>
             </h2>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-foreground/80 sm:text-lg">
               From bank locker cabinets and cash safes to strong room doors, fireproof safes
               and steel furniture — every product is manufactured to customer specifications
               with our own machinery and in-house lock shop.
@@ -57,7 +57,7 @@ export function ParallaxCollage() {
           </div>
         </div>
 
-        <div className="absolute bottom-0 left-0 right-0 h-1 bg-ember-500" aria-hidden="true" />
+        <div className="absolute bottom-0 left-0 right-0 h-1 bg-gold-500" aria-hidden="true" />
       </div>
     </section>
   );

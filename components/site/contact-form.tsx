@@ -15,8 +15,8 @@ type FormState = {
 const emptyForm: FormState = { name: "", phone: "", email: "", message: "" };
 
 const fieldClass =
-  "w-full rounded-xl border border-navy-200 bg-white px-4 py-3.5 text-sm text-navy-950 outline-none transition focus:border-ember-500 focus:ring-2 focus:ring-ember-500/20 placeholder:text-navy-950/35";
-const labelClass = "mb-2 block text-xs font-bold uppercase tracking-[0.14em] text-navy-950/70";
+  "w-full rounded-xl border border-border bg-surface px-4 py-3.5 text-sm text-foreground outline-none transition focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 placeholder:text-foreground/35";
+const labelClass = "mb-2 block text-xs font-bold uppercase tracking-[0.14em] text-foreground/70";
 
 export function ContactForm({
   productId,
@@ -61,17 +61,17 @@ export function ContactForm({
   if (status === "success") {
     return (
       <div className="card-surface flex min-h-[420px] flex-col items-center justify-center p-10 text-center">
-        <span className="grid h-16 w-16 place-items-center rounded-full bg-ember-500 text-white shadow-glow">
+        <span className="grid h-16 w-16 place-items-center rounded-full bg-gold-500 text-navy-950 shadow-glow">
           <Check className="h-8 w-8" aria-hidden="true" />
         </span>
-        <h3 className="mt-6 font-display text-2xl font-bold text-navy-950">Inquiry received</h3>
-        <p className="mt-3 max-w-sm text-sm leading-relaxed text-navy-950/60">
+        <h3 className="mt-6 font-display text-2xl font-bold text-foreground">Inquiry received</h3>
+        <p className="mt-3 max-w-sm text-sm leading-relaxed text-foreground/60">
           Thank you. Our team will contact you to discuss your requirements and share a quote.
         </p>
         <button
           type="button"
           onClick={() => setStatus("idle")}
-          className="mt-7 rounded-full border border-navy-950/20 px-6 py-3 text-sm font-bold text-navy-950 transition-colors hover:border-navy-950 hover:bg-navy-50"
+          className="mt-7 rounded-full border border-border/20 px-6 py-3 text-sm font-bold text-foreground transition-colors hover:border-border hover:bg-surface"
         >
           Send another inquiry
         </button>
@@ -84,18 +84,18 @@ export function ContactForm({
       {heading || subheading ? (
         <div className="mb-7">
           {heading ? (
-            <h3 className="font-display text-2xl font-bold text-navy-950">{heading}</h3>
+            <h3 className="font-display text-2xl font-bold text-foreground">{heading}</h3>
           ) : null}
           {subheading ? (
-            <p className="mt-2 text-sm leading-relaxed text-navy-950/60">{subheading}</p>
+            <p className="mt-2 text-sm leading-relaxed text-foreground/60">{subheading}</p>
           ) : null}
         </div>
       ) : null}
 
       {productName ? (
-        <div className="mb-6 flex items-center justify-between gap-4 rounded-xl border border-ember-500/25 bg-ember-500/5 px-4 py-3">
-          <span className="text-xs font-bold uppercase tracking-[0.12em] text-ember-700">Product inquiry</span>
-          <span className="text-right text-sm font-bold text-navy-950">{productName}</span>
+        <div className="mb-6 flex items-center justify-between gap-4 rounded-xl border border-gold-500/25 bg-gold-500/5 px-4 py-3">
+          <span className="text-xs font-bold uppercase tracking-[0.12em] text-gold-700">Product inquiry</span>
+          <span className="text-right text-sm font-bold text-foreground">{productName}</span>
         </div>
       ) : null}
 
@@ -182,7 +182,7 @@ export function ContactForm({
           </>
         )}
       </button>
-      <p className="mt-4 text-center text-xs text-navy-950/45">
+      <p className="mt-4 text-center text-xs text-foreground/45">
         No obligation — we will confirm details and pricing with you directly.
       </p>
     </form>

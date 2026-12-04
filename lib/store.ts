@@ -81,6 +81,7 @@ function seed(): Database {
     name,
     slug: id,
     categoryId,
+    modelNumber: "",
     shortDescription,
     description,
     price,

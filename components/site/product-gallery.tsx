@@ -15,7 +15,7 @@ export function ProductGallery({ images, name }: { images: string[]; name: strin
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-80px" }}
         transition={{ duration: 0.55, ease: "easeOut" }}
-        className="relative aspect-square overflow-hidden rounded-3xl border border-navy-100 bg-gradient-to-br from-navy-50 via-white to-navy-100"
+        className="relative aspect-square overflow-hidden rounded-3xl border border-border bg-gradient-to-br from-surface via-white to-surface"
       >
         <motion.img
           key={safeGallery[active] ?? safeGallery[0]}
@@ -28,7 +28,7 @@ export function ProductGallery({ images, name }: { images: string[]; name: strin
           transition={{ duration: 0.45, ease: "easeOut" }}
           className="h-full w-full object-contain p-6 sm:p-10"
         />
-        <span className="absolute left-5 top-5 rounded-full bg-white/80 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-navy-950/70 backdrop-blur">
+        <span className="absolute left-5 top-5 rounded-full bg-surface/80 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-foreground/70 backdrop-blur">
           Product view {active + 1} / {safeGallery.length}
         </span>
       </motion.div>
@@ -42,10 +42,10 @@ export function ProductGallery({ images, name }: { images: string[]; name: strin
               whileTap={{ scale: 0.96 }}
               aria-label={`View product image ${index + 1}`}
               aria-current={active === index}
-              className={`h-20 w-20 shrink-0 overflow-hidden rounded-2xl border-2 bg-navy-50 transition-all sm:h-24 sm:w-24 ${
+              className={`h-20 w-20 shrink-0 overflow-hidden rounded-2xl border-2 bg-surface transition-all sm:h-24 sm:w-24 ${
                 active === index
-                  ? "border-ember-500 shadow-glow"
-                  : "border-navy-100 hover:border-navy-300"
+                  ? "border-gold-500 shadow-glow"
+                  : "border-border hover:border-navy-300"
               }`}
             >
               <img src={image} alt="" width={80} height={80} className="h-full w-full object-contain p-2" />

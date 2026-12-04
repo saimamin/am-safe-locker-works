@@ -11,7 +11,7 @@ export function Faq({ items }: { items: FaqItem[] }) {
   const reduce = useReducedMotion();
 
   return (
-    <div className="divide-y divide-navy-950/10 overflow-hidden rounded-3xl border border-navy-100 bg-white">
+    <div className="divide-y divide-border/10 overflow-hidden rounded-3xl border border-border bg-surface">
       {items.map((item, index) => {
         const expanded = open === index;
         return (
@@ -21,14 +21,14 @@ export function Faq({ items }: { items: FaqItem[] }) {
                 type="button"
                 onClick={() => setOpen(expanded ? null : index)}
                 aria-expanded={expanded}
-                className="flex w-full items-center justify-between gap-5 px-6 py-5 text-left transition-colors hover:bg-navy-50/60 sm:px-8"
+                className="flex w-full items-center justify-between gap-5 px-6 py-5 text-left transition-colors hover:bg-surface/60 sm:px-8"
               >
-                <span className="font-display text-base font-bold text-navy-950 sm:text-lg">
+                <span className="font-display text-base font-bold text-foreground sm:text-lg">
                   {item.question}
                 </span>
                 <span
                   className={`grid h-8 w-8 shrink-0 place-items-center rounded-full transition-all duration-300 ${
-                    expanded ? "rotate-45 bg-ember-500 text-white" : "bg-navy-50 text-navy-950"
+                    expanded ? "rotate-45 bg-gold-500 text-navy-950" : "bg-surface text-foreground"
                   }`}
                 >
                   <Plus className="h-4 w-4" aria-hidden="true" />
@@ -45,7 +45,7 @@ export function Faq({ items }: { items: FaqItem[] }) {
                   transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] as const }}
                   className="overflow-hidden"
                 >
-                  <p className="px-6 pb-6 text-sm leading-relaxed text-navy-950/60 sm:px-8 sm:text-base">
+                  <p className="px-6 pb-6 text-sm leading-relaxed text-foreground/60 sm:px-8 sm:text-base">
                     {item.answer}
                   </p>
                 </motion.div>
