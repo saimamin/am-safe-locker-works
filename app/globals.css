@@ -8,7 +8,7 @@
   --bg: 246 245 242;
   --surface: 255 255 255;
   --foreground: 8 19 42;
-  --muted: 69 83 107;
+  --muted-color: 69 83 107;
   --border: 217 222 233;
   --accent: 184 134 11;
   --accent-strong: 143 95 13;
@@ -19,7 +19,7 @@
   --bg: 8 19 42;
   --surface: 16 31 61;
   --foreground: 238 243 251;
-  --muted: 155 177 212;
+  --muted-color: 155 177 212;
   --border: 155 177 212;
   --accent: 240 180 41;
   --accent-strong: 217 154 28;
@@ -55,7 +55,7 @@
   --bg: 246 245 242;
   --surface: 255 255 255;
   --foreground: 8 19 42;
-  --muted: 69 83 107;
+  --muted-color: 69 83 107;
   --border: 217 222 233;
   --accent: 184 134 11;
   --accent-strong: 143 95 13;

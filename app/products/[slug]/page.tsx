@@ -64,7 +64,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   return (
     <SiteShell settings={db.settings}>
       <div className="container-x py-8 sm:py-10">
-        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-foreground/50">
+        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-muted">
           <Link href="/" className="hover:text-accent-text">Home</Link>
           <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
           <Link href="/shop" className="hover:text-accent-text">Shop</Link>
@@ -93,7 +93,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 </span>
               ) : null}
               {category ? (
-                <p className="mt-4 text-xs font-bold uppercase tracking-[0.18em] text-foreground/45">
+                <p className="mt-4 text-xs font-bold uppercase tracking-[0.18em] text-muted">
                   {category.name}
                 </p>
               ) : null}
@@ -110,7 +110,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                   Reference {product.referenceNumber}
                 </p>
               ) : null}
-              <p className="mt-5 text-base leading-relaxed text-foreground/60">{product.shortDescription}</p>
+              <p className="mt-5 text-base leading-relaxed text-muted">{product.shortDescription}</p>
 
               <div className="mt-8 flex flex-wrap gap-3">
                 <a href="#quote" className="btn-primary">
@@ -137,7 +137,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                   <h2 className="font-display text-lg font-bold text-foreground">Key features</h2>
                   <ul className="mt-4 grid gap-3 sm:grid-cols-2">
                     {product.features.map((feature) => (
-                      <li key={feature} className="flex items-start gap-2.5 text-sm text-foreground/65">
+                      <li key={feature} className="flex items-start gap-2.5 text-sm text-muted">
                         <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-gold-500/10 text-accent-text">
                           <Check className="h-3 w-3" aria-hidden="true" />
                         </span>
@@ -156,7 +156,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                   <dl className="divide-y divide-border">
                     {specifications.map(([key, value]) => (
                       <div key={key} className="flex flex-col gap-1 px-5 py-3.5 sm:flex-row sm:justify-between">
-                        <dt className="text-sm font-semibold text-foreground/55">{key}</dt>
+                        <dt className="text-sm font-semibold text-muted">{key}</dt>
                         <dd className="text-sm font-bold text-foreground">{value}</dd>
                       </div>
                     ))}
@@ -171,10 +171,10 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <div className="mt-14 max-w-4xl rounded-3xl border border-border bg-surface p-7 sm:p-10">
             <span className="eyebrow">Product overview</span>
             <h2 className="mt-3 font-display text-2xl font-bold text-foreground">Description</h2>
-            <p className="mt-4 text-base leading-relaxed text-foreground/60">{product.description}</p>
+            <p className="mt-4 text-base leading-relaxed text-muted">{product.description}</p>
             <div className="mt-7 flex items-start gap-3 rounded-2xl bg-surface p-5">
               <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-accent-text" aria-hidden="true" />
-              <p className="text-sm leading-relaxed text-foreground/65">
+              <p className="text-sm leading-relaxed text-muted">
                 Manufactured in our own workshop in Gujranwala to customer specifications.
                 Contact us for sizing, locking options and current pricing.
               </p>
@@ -230,7 +230,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 />
               ))}
             </div>
-            <Link href="/shop" className="mt-10 inline-flex items-center gap-2 text-sm font-bold text-foreground/65 hover:text-accent-text">
+            <Link href="/shop" className="mt-10 inline-flex items-center gap-2 text-sm font-bold text-muted hover:text-accent-text">
               <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Back to the shop
             </Link>
           </div>

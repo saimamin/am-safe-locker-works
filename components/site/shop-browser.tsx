@@ -91,7 +91,7 @@ export function ShopBrowser({
       <div className="flex flex-col gap-5 rounded-3xl border border-border bg-surface p-5 sm:p-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="relative flex-1">
-            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground/40" aria-hidden="true" />
+            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" aria-hidden="true" />
             <input
               type="search"
               value={query}
@@ -105,15 +105,15 @@ export function ShopBrowser({
                 type="button"
                 onClick={() => setQuery("")}
                 aria-label="Clear search"
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-foreground/40 hover:text-foreground"
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-muted hover:text-foreground"
               >
                 <X className="h-4 w-4" />
               </button>
             ) : null}
           </div>
           <div className="flex items-center gap-3">
-            <SlidersHorizontal className="h-4 w-4 shrink-0 text-foreground/45" aria-hidden="true" />
-            <label htmlFor="shop-sort" className="whitespace-nowrap text-xs font-bold uppercase tracking-[0.14em] text-foreground/60">
+            <SlidersHorizontal className="h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
+            <label htmlFor="shop-sort" className="whitespace-nowrap text-xs font-bold uppercase tracking-[0.14em] text-muted">
               Sort by
             </label>
             <select
@@ -136,7 +136,7 @@ export function ShopBrowser({
             className={`rounded-full px-4 py-2 text-xs font-bold uppercase tracking-[0.1em] transition-all ${
               category === "all"
                 ? "bg-background text-foreground"
-                : "border border-border text-foreground/60 hover:border-border hover:text-foreground"
+                : "border border-border text-muted hover:border-border hover:text-foreground"
             }`}
           >
             All
@@ -149,7 +149,7 @@ export function ShopBrowser({
               className={`rounded-full px-4 py-2 text-xs font-bold uppercase tracking-[0.1em] transition-all ${
                 category === item.id || category === item.slug
                   ? "bg-gold-500 text-navy-950 shadow-glow"
-                  : "border border-border text-foreground/60 hover:border-border hover:text-foreground"
+                  : "border border-border text-muted hover:border-border hover:text-foreground"
               }`}
             >
               {item.name}
@@ -159,7 +159,7 @@ export function ShopBrowser({
       </div>
 
       <div className="mt-8 flex items-center justify-between gap-4">
-        <p className="text-sm text-foreground/55" aria-live="polite">
+        <p className="text-sm text-muted" aria-live="polite">
           {loading ? "Updating results..." : `${visible.length} product${visible.length === 1 ? "" : "s"}`}
         </p>
         {category !== "all" || query || sort !== "featured" ? (
@@ -198,8 +198,8 @@ export function ShopBrowser({
         </div>
       ) : (
         <div className="mt-6 rounded-3xl border border-dashed border-border bg-surface/60 px-6 py-20 text-center">
-          <h3 className="font-display text-xl font-bold text-foreground">No products found</h3>
-          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-foreground/55">
+          <h2 className="font-display text-xl font-bold text-foreground">No products found</h2>
+          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted">
             Try a different search or category. We also manufacture custom security equipment to
             your specifications.
           </p>

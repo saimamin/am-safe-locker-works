@@ -45,7 +45,7 @@ export function Faq({ items }: { items: FaqItem[] }) {
                   transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] as const }}
                   className="overflow-hidden"
                 >
-                  <p className="px-6 pb-6 text-sm leading-relaxed text-foreground/60 sm:px-8 sm:text-base">
+                  <p className="px-6 pb-6 text-sm leading-relaxed text-muted sm:px-8 sm:text-base">
                     {item.answer}
                   </p>
                 </motion.div>

@@ -28,7 +28,7 @@ export function ProductGallery({ images, name }: { images: string[]; name: strin
           transition={{ duration: 0.45, ease: "easeOut" }}
           className="h-full w-full object-contain p-6 sm:p-10"
         />
-        <span className="absolute left-5 top-5 rounded-full bg-surface/80 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-foreground/70 backdrop-blur">
+        <span className="absolute left-5 top-5 rounded-full bg-surface/80 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-muted backdrop-blur">
           Product view {active + 1} / {safeGallery.length}
         </span>
       </motion.div>

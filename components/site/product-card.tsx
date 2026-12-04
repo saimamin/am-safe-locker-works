@@ -46,17 +46,17 @@ export function ProductCard({
         {product.referenceNumber ? (
           <p className="mt-1.5 font-mono text-[11px] font-semibold text-muted">Reference {product.referenceNumber}</p>
         ) : null}
-        <h3 className="mt-2 font-display text-lg font-bold leading-snug text-foreground transition-colors group-hover:text-accent-text">
+        <h2 className="mt-2 font-display text-lg font-bold leading-snug text-foreground transition-colors group-hover:text-accent-text">
           {product.name}
-        </h3>
-        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-foreground/55">
+        </h2>
+        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">
           {product.shortDescription}
         </p>
         <div className="mt-auto flex items-center justify-between gap-3 pt-5">
           <span className="font-display text-sm font-bold text-foreground">
             {product.price ? `PKR ${product.price.toLocaleString()}` : "Get Quote"}
           </span>
-          <span className="text-xs font-semibold text-foreground/50">View details</span>
+          <span className="text-xs font-semibold text-muted">View details</span>
         </div>
       </div>
     </Link>

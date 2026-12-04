@@ -15,8 +15,8 @@ type FormState = {
 const emptyForm: FormState = { name: "", phone: "", email: "", message: "" };
 
 const fieldClass =
-  "w-full rounded-xl border border-border bg-surface px-4 py-3.5 text-sm text-foreground outline-none transition focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 placeholder:text-foreground/35";
-const labelClass = "mb-2 block text-xs font-bold uppercase tracking-[0.14em] text-foreground/70";
+  "w-full rounded-xl border border-border bg-surface px-4 py-3.5 text-sm text-foreground outline-none transition focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 placeholder:text-muted";
+const labelClass = "mb-2 block text-xs font-bold uppercase tracking-[0.14em] text-muted";
 
 export function ContactForm({
   productId,
@@ -65,7 +65,7 @@ export function ContactForm({
           <Check className="h-8 w-8" aria-hidden="true" />
         </span>
         <h3 className="mt-6 font-display text-2xl font-bold text-foreground">Inquiry received</h3>
-        <p className="mt-3 max-w-sm text-sm leading-relaxed text-foreground/60">
+        <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted">
           Thank you. Our team will contact you to discuss your requirements and share a quote.
         </p>
         <button
@@ -87,7 +87,7 @@ export function ContactForm({
             <h3 className="font-display text-2xl font-bold text-foreground">{heading}</h3>
           ) : null}
           {subheading ? (
-            <p className="mt-2 text-sm leading-relaxed text-foreground/60">{subheading}</p>
+            <p className="mt-2 text-sm leading-relaxed text-muted">{subheading}</p>
           ) : null}
         </div>
       ) : null}
@@ -182,7 +182,7 @@ export function ContactForm({
           </>
         )}
       </button>
-      <p className="mt-4 text-center text-xs text-foreground/45">
+      <p className="mt-4 text-center text-xs text-muted">
         No obligation — we will confirm details and pricing with you directly.
       </p>
     </form>

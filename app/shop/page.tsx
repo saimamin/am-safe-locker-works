@@ -37,11 +37,11 @@ export default async function ShopPage({
             <h1 className="mt-5 font-display text-4xl font-bold leading-[1.06] text-balance sm:text-5xl lg:text-6xl">
               Security equipment, <span className="text-accent-text">built for purpose.</span>
             </h1>
-            <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted/75 sm:text-lg">
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
               Explore our manufacturing range. Every product is made in our own workshop and can
               be adapted to your specifications.
             </p>
-            <div className="mt-7 flex flex-wrap items-center gap-2 text-sm text-muted/60">
+            <div className="mt-7 flex flex-wrap items-center gap-2 text-sm text-muted">
               <span>Made in Gujranwala</span>
               <ArrowRight className="h-3.5 w-3.5 text-accent-text" aria-hidden="true" />
               <span>Custom options available</span>

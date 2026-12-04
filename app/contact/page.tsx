@@ -43,7 +43,7 @@ export default async function ContactPage() {
             <h1 className="mt-5 font-display text-4xl font-bold leading-[1.06] text-balance sm:text-5xl lg:text-6xl">
               Let&apos;s talk about <span className="text-accent-text">your security.</span>
             </h1>
-            <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted/75 sm:text-lg">
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
               Call us, send a message, or fill in the form. We will discuss your requirements and
               share a quote — no obligation.
             </p>
@@ -93,7 +93,7 @@ export default async function ContactPage() {
                 >
                   <Mail className="h-5 w-5 text-accent-text" aria-hidden="true" />
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-[0.14em] text-foreground/45">Email</p>
+                    <p className="text-xs font-bold uppercase tracking-[0.14em] text-muted">Email</p>
                     <p className="mt-1 break-all text-sm font-bold text-foreground">{settings.email}</p>
                   </div>
                 </a>
@@ -105,7 +105,7 @@ export default async function ContactPage() {
                 >
                   <MessageCircle className="h-5 w-5 text-accent-text" aria-hidden="true" />
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-[0.14em] text-foreground/45">WhatsApp</p>
+                    <p className="text-xs font-bold uppercase tracking-[0.14em] text-muted">WhatsApp</p>
                     <p className="mt-1 text-sm font-bold text-foreground">Chat with us</p>
                   </div>
                 </a>
@@ -116,8 +116,8 @@ export default async function ContactPage() {
               <div className="card-surface mt-4 flex gap-3 p-6">
                 <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-accent-text" aria-hidden="true" />
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-foreground/45">Address</p>
-                  <p className="mt-1 text-sm leading-relaxed text-foreground/75">{settings.address}</p>
+                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-muted">Address</p>
+                  <p className="mt-1 text-sm leading-relaxed text-muted">{settings.address}</p>
                 </div>
               </div>
             </Reveal>
@@ -126,7 +126,7 @@ export default async function ContactPage() {
               <div className="mt-4 flex flex-col gap-3 rounded-3xl border border-border bg-surface p-6 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-start gap-3">
                   <Clock3 className="mt-0.5 h-5 w-5 shrink-0 text-accent-text" aria-hidden="true" />
-                  <p className="text-sm leading-relaxed text-foreground/65">
+                  <p className="text-sm leading-relaxed text-muted">
                     For site visits, repairs and quotations, please call ahead to confirm availability.
                   </p>
                 </div>
@@ -162,7 +162,7 @@ export default async function ContactPage() {
                   <MapPin className="h-7 w-7" aria-hidden="true" />
                 </span>
                 <h2 className="mt-6 font-display text-2xl font-bold sm:text-3xl">Visit our workshop</h2>
-                <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted/75 sm:text-base">
+                <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted sm:text-base">
                   {settings.address}
                 </p>
                 <div className="mt-7 flex flex-wrap justify-center gap-3">

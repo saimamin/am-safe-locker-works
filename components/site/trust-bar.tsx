@@ -14,7 +14,7 @@ export function TrustBar({ credentials }: { credentials: string[] }) {
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-surface text-accent-text">
                 <Icon className="h-5 w-5" aria-hidden="true" />
               </span>
-              <span className="text-xs font-bold uppercase leading-snug tracking-[0.1em] text-foreground/75 sm:text-sm">
+              <span className="text-xs font-bold uppercase leading-snug tracking-[0.1em] text-muted sm:text-sm">
                 {credential}
               </span>
             </div>

@@ -35,7 +35,7 @@ export function SectionHeading({
       {description ? (
         <p
           className={`mt-5 text-base leading-relaxed sm:text-lg ${
-            light ? "text-muted" : "text-foreground/60"
+            light ? "text-muted" : "text-muted"
           }`}
         >
           {description}

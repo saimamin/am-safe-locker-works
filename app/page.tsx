@@ -126,7 +126,7 @@ export default async function HomePage() {
               </h1>
             </Reveal>
             <Reveal delay={0.16}>
-              <p className="mt-7 max-w-xl text-base leading-relaxed text-muted/80 sm:text-lg">
+              <p className="mt-7 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
                 {settings.heroDescription}
               </p>
             </Reveal>
@@ -143,7 +143,7 @@ export default async function HomePage() {
               </div>
             </Reveal>
             <Reveal delay={0.32}>
-              <div className="mt-11 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-border/10 pt-6 text-xs font-semibold uppercase tracking-[0.14em] text-foreground/60">
+              <div className="mt-11 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-border/10 pt-6 text-xs font-semibold uppercase tracking-[0.14em] text-muted">
                 <span className="flex items-center gap-2">
                   <span className="h-1.5 w-1.5 rounded-full bg-gold-500" aria-hidden="true" />
                   {settings.tagline}
@@ -238,7 +238,7 @@ export default async function HomePage() {
                     <Icon className="h-6 w-6" aria-hidden="true" />
                   </span>
                   <h3 className="mt-6 font-display text-lg font-bold text-foreground">{title}</h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-foreground/55">{body}</p>
+                  <p className="mt-2.5 text-sm leading-relaxed text-muted">{body}</p>
                 </div>
               </Reveal>
             ))}
@@ -269,7 +269,7 @@ export default async function HomePage() {
                     {item.step}
                   </span>
                   <h3 className="mt-6 font-display text-lg font-bold">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted/65">{item.body}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">{item.body}</p>
                 </div>
               </Reveal>
             ))}
@@ -307,8 +307,8 @@ export default async function HomePage() {
           <div>
             <SectionHeading eyebrow="About us" title={settings.aboutTitle} />
             <Reveal delay={0.08}>
-              <p className="mt-6 text-base leading-relaxed text-foreground/60">{settings.aboutBody}</p>
-              <p className="mt-4 text-sm leading-relaxed text-foreground/55">
+              <p className="mt-6 text-base leading-relaxed text-muted">{settings.aboutBody}</p>
+              <p className="mt-4 text-sm leading-relaxed text-muted">
                 The business is a sole proprietorship led by owner Mr. Ahmad Raza Mehmood, serving
                 banks, businesses and commercial customers from Gujranwala.
               </p>
@@ -348,7 +348,7 @@ export default async function HomePage() {
             <h2 className="mt-5 font-display text-4xl font-bold leading-[1.08] text-balance sm:text-5xl lg:text-6xl">
               Tell us what you need to <span className="text-accent-text">protect.</span>
             </h2>
-            <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-muted/75 sm:text-lg">
+            <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
               Share your requirements and we will come back with a practical solution and a quote.
             </p>
             <div className="mt-9 flex flex-wrap justify-center gap-3">

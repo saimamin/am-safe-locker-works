@@ -37,7 +37,7 @@ export function FeaturedProducts({
             className={`rounded-full px-5 py-2.5 text-xs font-bold uppercase tracking-[0.1em] transition-all ${
               active === "all"
                 ? "bg-background text-foreground shadow-lg"
-                : "border border-border text-foreground/60 hover:border-border hover:text-foreground"
+                : "border border-border text-muted hover:border-border hover:text-foreground"
             }`}
           >
             All products
@@ -50,7 +50,7 @@ export function FeaturedProducts({
               className={`rounded-full px-5 py-2.5 text-xs font-bold uppercase tracking-[0.1em] transition-all ${
                 active === category.id
                   ? "bg-gold-500 text-navy-950 shadow-glow"
-                  : "border border-border text-foreground/60 hover:border-border hover:text-foreground"
+                  : "border border-border text-muted hover:border-border hover:text-foreground"
               }`}
             >
               {category.name}
@@ -68,7 +68,7 @@ export function FeaturedProducts({
           ))}
         </div>
       ) : (
-        <div className="mt-10 rounded-3xl border border-dashed border-border bg-surface/60 p-12 text-center text-sm text-foreground/60">
+        <div className="mt-10 rounded-3xl border border-dashed border-border bg-surface/60 p-12 text-center text-sm text-muted">
           No products in this category yet. Please contact us for a custom build.
         </div>
       )}

@@ -72,7 +72,7 @@ export default async function AboutPage() {
             <h1 className="mt-5 max-w-4xl font-display text-4xl font-bold leading-[1.06] text-balance sm:text-5xl lg:text-6xl">
               Security made with <span className="text-accent-text">our own hands.</span>
             </h1>
-            <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted/75 sm:text-lg">
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
               {settings.tagline} — from our manufacturing workshop in Gujranwala, Pakistan.
             </p>
           </Reveal>
@@ -94,13 +94,13 @@ export default async function AboutPage() {
           <div>
             <SectionHeading eyebrow="Our story" title={settings.aboutTitle} />
             <Reveal delay={0.08}>
-              <p className="mt-6 text-base leading-relaxed text-foreground/65">{settings.aboutBody}</p>
-              <p className="mt-4 text-base leading-relaxed text-foreground/65">
+              <p className="mt-6 text-base leading-relaxed text-muted">{settings.aboutBody}</p>
+              <p className="mt-4 text-base leading-relaxed text-muted">
                 Our range covers cash safes, strong room doors, locker cabinets, fireproof safes
                 and office steel furniture. Alongside manufacturing, we repair and shift security
                 equipment and provide total protection solutions for our customers.
               </p>
-              <p className="mt-4 text-sm leading-relaxed text-foreground/55">
+              <p className="mt-4 text-sm leading-relaxed text-muted">
                 AM Safe &amp; Locker Works is a sole proprietorship owned by Mr. Ahmad Raza Mehmood,
                 operating from Gujranwala and serving banks, businesses and commercial customers.
               </p>
@@ -130,7 +130,7 @@ export default async function AboutPage() {
                     <Icon className="h-6 w-6" aria-hidden="true" />
                   </span>
                   <h3 className="mt-6 font-display text-lg font-bold text-foreground">{title}</h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-foreground/55">{body}</p>
+                  <p className="mt-2.5 text-sm leading-relaxed text-muted">{body}</p>
                 </div>
               </Reveal>
             ))}
@@ -160,7 +160,7 @@ export default async function AboutPage() {
                   "Repairing, shifting and upgrading existing equipment",
                   "Professional guidance from consultation to delivery",
                 ].map((point) => (
-                  <li key={point} className="flex items-start gap-3 text-sm leading-relaxed text-muted/80">
+                  <li key={point} className="flex items-start gap-3 text-sm leading-relaxed text-muted">
                     <span className="mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-gold-500/15 text-accent-text">
                       <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />
                     </span>
@@ -176,7 +176,7 @@ export default async function AboutPage() {
               <p className="mt-7 font-display text-2xl font-bold leading-snug">
                 Precision locks, made and maintained in-house.
               </p>
-              <p className="mt-4 text-sm leading-relaxed text-muted/70">
+              <p className="mt-4 text-sm leading-relaxed text-muted">
                 Our in-house lock shop is central to how we build and service bank lockers,
                 cash safes and strong room doors. It keeps components matched to the equipment
                 they protect.
@@ -239,7 +239,7 @@ export default async function AboutPage() {
                   <div className="card-surface h-full p-6">
                     <Icon className="h-5 w-5 text-accent-text" aria-hidden="true" />
                     <h3 className="mt-4 font-display text-base font-bold text-foreground">{title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-foreground/55">{body}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-muted">{body}</p>
                   </div>
                 </Reveal>
               ))}
@@ -264,7 +264,7 @@ export default async function AboutPage() {
             {process.map((step, index) => (
               <Reveal key={step} delay={index * 0.07}>
                 <div className="card-surface h-full p-6">
-                  <span className="font-display text-3xl font-bold text-accent-text/30">0{index + 1}</span>
+                  <span className="font-display text-3xl font-bold text-accent-text">0{index + 1}</span>
                   <h3 className="mt-3 font-display text-base font-bold text-foreground">{step}</h3>
                 </div>
               </Reveal>
@@ -281,7 +281,7 @@ export default async function AboutPage() {
             <h2 className="mt-5 font-display text-4xl font-bold text-balance sm:text-5xl">
               Let&apos;s build something <span className="text-accent-text">secure.</span>
             </h2>
-            <p className="mt-5 text-base leading-relaxed text-muted/75">
+            <p className="mt-5 text-base leading-relaxed text-muted">
               Tell us what you need and we will take it from consultation to delivery.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">

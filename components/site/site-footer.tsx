@@ -30,10 +30,10 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/assets/logo.svg" alt={settings.brandName} className="h-10 w-auto" />
             </span>
-            <p className="mt-5 max-w-xs font-display text-lg font-semibold text-foreground/90">
+            <p className="mt-5 max-w-xs font-display text-lg font-semibold text-muted">
               {settings.tagline}
             </p>
-            <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted/70">
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted">
               Manufacturer of bank security equipment, built with our own machinery and
               workmanship in Gujranwala, Pakistan.
             </p>
@@ -52,7 +52,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
             <ul className="mt-5 space-y-3">
               {quickLinks.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-sm text-muted/80 transition-colors hover:text-foreground">
+                  <Link href={link.href} className="text-sm text-muted transition-colors hover:text-foreground">
                     {link.label}
                   </Link>
                 </li>
@@ -65,7 +65,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
             <ul className="mt-5 space-y-3">
               {categoryLinks.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-sm text-muted/80 transition-colors hover:text-foreground">
+                  <Link href={link.href} className="text-sm text-muted transition-colors hover:text-foreground">
                     {link.label}
                   </Link>
                 </li>
@@ -79,13 +79,13 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
               <li>
                 <a
                   href={`mailto:${settings.email}`}
-                  className="flex items-start gap-3 text-sm text-muted/80 transition-colors hover:text-foreground"
+                  className="flex items-start gap-3 text-sm text-muted transition-colors hover:text-foreground"
                 >
                   <Mail className="mt-0.5 h-4 w-4 shrink-0 text-accent-text" aria-hidden="true" />
                   <span className="break-all">{settings.email}</span>
                 </a>
               </li>
-              <li className="flex items-start gap-3 text-sm text-muted/80">
+              <li className="flex items-start gap-3 text-sm text-muted">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent-text" aria-hidden="true" />
                 <span>{settings.address}</span>
               </li>
@@ -97,7 +97,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
                       <a
                         key={phone}
                         href={telHref(phone)}
-                        className="text-sm text-muted/80 transition-colors hover:text-foreground"
+                        className="text-sm text-muted transition-colors hover:text-foreground"
                       >
                         {phone}
                       </a>
@@ -109,7 +109,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-4 border-t border-border/10 pt-6 text-xs text-muted/60 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-14 flex flex-col gap-4 border-t border-border/10 pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} {settings.brandName}. All rights reserved.</p>
           <div className="flex items-center gap-5">
             <a

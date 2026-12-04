@@ -39,7 +39,7 @@ const config: Config = {
         background: "rgb(var(--bg) / <alpha-value>)",
         foreground: "rgb(var(--foreground) / <alpha-value>)",
         surface: "rgb(var(--surface) / <alpha-value>)",
-        muted: "rgb(var(--muted) / <alpha-value>)",
+        muted: "rgb(var(--muted-color) / <alpha-value>)",
         border: "rgb(var(--border) / <alpha-value>)",
         accent: "rgb(var(--accent) / <alpha-value>)",
         "accent-text": "rgb(var(--accent-text) / <alpha-value>)",

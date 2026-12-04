@@ -40,7 +40,7 @@ export function ParallaxCollage() {
               Made in our workshop.{" "}
               <span className="text-accent-text">Built for yours.</span>
             </h2>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-foreground/80 sm:text-lg">
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
               From bank locker cabinets and cash safes to strong room doors, fireproof safes
               and steel furniture — every product is manufactured to customer specifications
               with our own machinery and in-house lock shop.

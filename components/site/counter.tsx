@@ -34,7 +34,7 @@ export function Counter({
         {reduce ? value : <motion.span>{rounded}</motion.span>}
         <span className="text-accent-text">{suffix}</span>
       </div>
-      <p className="mt-3 text-xs font-bold uppercase tracking-[0.18em] text-muted/70">{label}</p>
+      <p className="mt-3 text-xs font-bold uppercase tracking-[0.18em] text-muted">{label}</p>
     </div>
   );
 }

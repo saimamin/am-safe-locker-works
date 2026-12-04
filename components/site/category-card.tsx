@@ -15,13 +15,13 @@ export function CategoryCard({ category, index }: { category: Category; index: n
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={category.image || "/assets/collage.jpg"} alt="" aria-hidden="true" width={48} height={48} className="h-full w-full object-contain p-2" />
         </span>
-        <span className="font-display text-3xl font-bold text-foreground/15">
+        <span className="font-display text-3xl font-bold text-muted">
           0{index + 1}
         </span>
       </div>
       <div className="relative mt-10">
         <h3 className="font-display text-xl font-bold leading-tight text-balance">{category.name}</h3>
-        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted/70">
+        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">
           {category.description}
         </p>
         <span className="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-accent-text">

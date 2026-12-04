@@ -56,7 +56,7 @@ export function SiteHeader({ brandName }: { brandName: string }) {
               className={`relative rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
                 isActive(link.href)
                   ? "text-foreground"
-                  : "text-foreground/55 hover:text-foreground"
+                  : "text-muted hover:text-foreground"
               }`}
             >
               {link.label}

@@ -18,7 +18,7 @@ export function Marquee({ items, dark = false }: MarqueeProps) {
               <span
                 key={`${group}-${item}-${index}`}
                 className={`flex items-center gap-6 px-6 font-display text-sm font-bold uppercase tracking-[0.22em] sm:gap-10 sm:px-10 ${
-                  dark ? "text-foreground/85" : "text-foreground"
+                  dark ? "text-muted" : "text-navy-950"
                 }`}
               >
                 <span
