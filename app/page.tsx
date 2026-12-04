@@ -20,6 +20,7 @@ import { FeaturedProducts } from "@/components/site/featured-products";
 import { ParallaxCollage } from "@/components/site/parallax-collage";
 import { Counter } from "@/components/site/counter";
 import { Faq, type FaqItem } from "@/components/site/faq";
+import { HeroVisual } from "@/components/site/hero-visual";
 import Reveal from "@/components/site/reveal";
 
 export const dynamic = "force-dynamic";
@@ -157,21 +158,7 @@ export default async function HomePage() {
           </div>
 
           <Reveal delay={0.2} className="relative">
-            <div className="relative mx-auto max-w-md animate-float">
-              <div className="absolute inset-6 rounded-[2.5rem] bg-ember-500/25 blur-3xl" aria-hidden="true" />
-              <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-br from-white/10 to-white/[0.02] p-5 shadow-[0_40px_100px_-40px_rgba(0,0,0,0.9)] backdrop-blur-sm">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/assets/product-safe.svg" alt="Steel cash safe manufactured by AM Safe & Locker Works" className="w-full" />
-              </div>
-            </div>
-            <div className="absolute -left-2 bottom-6 rounded-2xl border border-white/10 bg-navy-900/90 px-4 py-3 shadow-xl backdrop-blur sm:-left-6">
-              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-ember-400">Certification</p>
-              <p className="mt-1 text-sm font-bold text-white">{settings.credentials[0] ?? "ISO 9001:2008 Certified"}</p>
-            </div>
-            <div className="absolute -right-1 top-8 rounded-2xl border border-white/10 bg-navy-900/90 px-4 py-3 shadow-xl backdrop-blur sm:-right-4">
-              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-ember-400">Workshop</p>
-              <p className="mt-1 text-sm font-bold text-white">Gujranwala, Pakistan</p>
-            </div>
+            <HeroVisual />
           </Reveal>
         </div>
         <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-ember-500/70 to-transparent" aria-hidden="true" />

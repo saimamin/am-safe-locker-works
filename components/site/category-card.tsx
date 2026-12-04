@@ -1,26 +1,8 @@
 import Link from "next/link";
-import {
-  Archive,
-  ArrowUpRight,
-  Boxes,
-  DoorClosed,
-  Flame,
-  LockKeyhole,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import type { Category } from "@/lib/types";
 
-const icons: Record<string, LucideIcon> = {
-  "bank-lockers": LockKeyhole,
-  "cash-safes": Boxes,
-  "fireproof-safes": Flame,
-  "strong-room-doors": DoorClosed,
-  "steel-furniture": Archive,
-};
-
 export function CategoryCard({ category, index }: { category: Category; index: number }) {
-  const Icon = icons[category.slug] ?? Boxes;
-
   return (
     <Link
       href={`/shop?category=${encodeURIComponent(category.slug)}`}
@@ -28,9 +10,11 @@ export function CategoryCard({ category, index }: { category: Category; index: n
     >
       <div className="pointer-events-none absolute inset-0 grid-lines opacity-70" aria-hidden="true" />
       <div className="pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full bg-ember-500/15 blur-2xl transition-opacity duration-500 group-hover:bg-ember-500/30" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-navy-950/80 via-navy-900/40 to-navy-950/10" aria-hidden="true" />
       <div className="relative flex items-start justify-between">
-        <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white/10 ring-1 ring-white/15 transition-colors duration-300 group-hover:bg-ember-500">
-          <Icon className="h-6 w-6" aria-hidden="true" />
+        <span className="relative grid h-12 w-12 place-items-center overflow-hidden rounded-2xl bg-white/10 ring-1 ring-white/15 transition-colors duration-300 group-hover:bg-ember-500">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={category.image || "/assets/collage.jpg"} alt="" aria-hidden="true" width={48} height={48} className="h-full w-full object-contain p-2" />
         </span>
         <span className="font-display text-3xl font-bold text-white/15">
           0{index + 1}
