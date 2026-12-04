@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+data/auth.json
+data/admin-access.txt
+data/inquiries.json
+data/db.json
+public/uploads/*
+!public/uploads/.gitkeep
+.env*
+!.env.example
+*.tsbuildinfo

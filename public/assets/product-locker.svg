@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Bank locker cabinet">
+  <defs>
+    <linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d7dde5"/><stop offset=".5" stop-color="#a8b4c2"/><stop offset="1" stop-color="#64748b"/></linearGradient>
+    <linearGradient id="cell" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfd8e3"/><stop offset="1" stop-color="#97a5b6"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9b45a"/><stop offset="1" stop-color="#8d6b21"/></linearGradient>
+  </defs>
+  <ellipse cx="300" cy="540" rx="205" ry="20" fill="#0b1424" opacity=".12"/>
+  <rect x="95" y="55" width="410" height="470" rx="12" fill="url(#c)" stroke="#34435a" stroke-width="7"/>
+  <rect x="112" y="72" width="376" height="436" rx="6" fill="#2b3849"/>
+  <g>
+    <rect x="126" y="86" width="348" height="204" rx="3" fill="#3b4b61"/>
+    <rect x="126" y="298" width="348" height="198" rx="3" fill="#3b4b61"/>
+  </g>
+  <g id="lockers">
+    <g transform="translate(132,92)">
+      <rect width="52" height="62" rx="2" fill="url(#cell)" stroke="#5b6b80" stroke-width="1.5"/>
+      <circle cx="26" cy="31" r="7" fill="url(#gold)" stroke="#6b4f16" stroke-width="1"/>
+    </g>
+    <g transform="translate(188,92)"><rect width="52" height="62" rx="2" fill="url(#cell)" stroke="#5b6b80" stroke-width="1.5"/><circle cx="26" cy="31" r="7" fill="url(#gold)" stroke="#6b4f16" stroke-width="1"/></g>
+    <g transform="translate(244,92)"><rect width="52" height="62" rx="2" fill="url(#cell)" stroke="#5b6b80" stroke-width="1.5"/><circle cx="26" cy="31" r="7" fill="url(#gold)" stroke="#6b4f16" stroke-width="1"/></g>
+    <g transform="translate(300,92)"><rect width="52" height="62" rx="2" fill="url(#cell)" stroke="#5b6b80" stroke-width="1.5"/><circle cx="26" cy="31" r="7" fill="url(#gold)" stroke="#6b4f16" stroke-width="1"/></g>
+    <g transform="translate(356,92)"><rect width="52" height="62" rx="2" fill="url(#cell)" stroke="#5b6b80" stroke-width="1.5"/><circle cx="26" cy="31" r="7" fill="url(#gold)" stroke="#6b4f16" stroke-width="1"/></g>
+    <g transform="translate(412,92)"><rect width="52" height="62" rx="2" fill="url(#cell)" stroke="#5b6b80" stroke-width="1.5"/><circle cx="26" cy="31" r="7" fill="url(#gold)" stroke="#6b4f16" stroke-width="1"/></g>
+    <g transform="translate(132,158)"><rect width="52" height="62" rx="2" fill="url(#cell)" stroke="#5b6b80" stroke-width="1.5"/><circle cx="26" cy="31" r="7" fill="url(#gold)" stroke="#6b4f16" stroke-width="1"/></g>
+    <g transform="translate(188,158)"><rect width="52" height="62" rx="2" fill="url(#cell)" stroke="#5b6b80" stroke-width="1.5"/><circle cx="26" cy="31" r="7" fill="url(#gold)" stroke="#6b4f16" stroke-width="1"/></g>
+    <g transform="translate(244,158)"><rect width="52" height="62" rx="2" fill="url(#cell)" stroke="#5b6b80" stroke-width="1.5"/><circle cx="26" cy="31" r="7" fill="url(#gold)" stroke="#6b4f16" stroke-width="1"/></g>
+    <g transform="translate(300,158)"><rect width="52" height="62" rx="2" fill="url(#cell)" stroke="#5b6b80" stroke-width="1.5"/><circle cx="26" cy="31" r="7" fill="url(#gold)" stroke="#6b4f16" stroke-width="1"/></g>
+    <g transform="translate(356,158)"><rect width="52" height="62" rx="2" fill="url(#cell)" stroke="#5b6b80" stroke-width="1.5"/><circle cx="26" cy="31" r="7" fill="url(#gold)" stroke="#6b4f16" stroke-width="1"/></g>
+    <g transform="translate(412,158)"><rect width="52" height="62" rx="2" fill="url(#cell)" stroke="#5b6b80" stroke-width="1.5"/><circle cx="26" cy="31" r="7" fill="url(#gold)" stroke="#6b4f16" stroke-width="1"/></g>
+    <g transform="translate(132,304)"><rect width="52" height="62" rx="2" fill="url(#cell)" stroke="#5b6b80" stroke-width="1.5"/><circle cx="26" cy="31" r="7" fill="url(#gold)" stroke="#6b4f16" stroke-width="1"/></g>
+    <g transform="translate(188,304)"><rect width="52" height="62" rx="2" fill="url(#cell)" stroke="#5b6b80" stroke-width="1.5"/><circle cx="26" cy="31" r="7" fill="url(#gold)" stroke="#6b4f16" stroke-width="1"/></g>
+    <g transform="translate(244,304)"><rect width="52" height="62" rx="2" fill="url(#cell)" stroke="#5b6b80" stroke-width="1.5"/><circle cx="26" cy="31" r="7" fill="url(#gold)" stroke="#6b4f16" stroke-width="1"/></g>
+    <g transform="translate(300,304)"><rect width="52" height="62" rx="2" fill="url(#cell)" stroke="#5b6b80" stroke-width="1.5"/><circle cx="26" cy="31" r="7" fill="url(#gold)" stroke="#6b4f16" stroke-width="1"/></g>
+    <g transform="translate(356,304)"><rect width="52" height="62" rx="2" fill="url(#cell)" stroke="#5b6b80" stroke-width="1.5"/><circle cx="26" cy="31" r="7" fill="url(#gold)" stroke="#6b4f16" stroke-width="1"/></g>
+    <g transform="translate(412,304)"><rect width="52" height="62" rx="2" fill="url(#cell)" stroke="#5b6b80" stroke-width="1.5"/><circle cx="26" cy="31" r="7" fill="url(#gold)" stroke="#6b4f16" stroke-width="1"/></g>
+    <g transform="translate(132,370)"><rect width="52" height="62" rx="2" fill="url(#cell)" stroke="#5b6b80" stroke-width="1.5"/><circle cx="26" cy="31" r="7" fill="url(#gold)" stroke="#6b4f16" stroke-width="1"/></g>
+    <g transform="translate(188,370)"><rect width="52" height="62" rx="2" fill="url(#cell)" stroke="#5b6b80" stroke-width="1.5"/><circle cx="26" cy="31" r="7" fill="url(#gold)" stroke="#6b4f16" stroke-width="1"/></g>
+    <g transform="translate(244,370)"><rect width="52" height="62" rx="2" fill="url(#cell)" stroke="#5b6b80" stroke-width="1.5"/><circle cx="26" cy="31" r="7" fill="url(#gold)" stroke="#6b4f16" stroke-width="1"/></g>
+    <g transform="translate(300,370)"><rect width="52" height="62" rx="2" fill="url(#cell)" stroke="#5b6b80" stroke-width="1.5"/><circle cx="26" cy="31" r="7" fill="url(#gold)" stroke="#6b4f16" stroke-width="1"/></g>
+    <g transform="translate(356,370)"><rect width="52" height="62" rx="2" fill="url(#cell)" stroke="#5b6b80" stroke-width="1.5"/><circle cx="26" cy="31" r="7" fill="url(#gold)" stroke="#6b4f16" stroke-width="1"/></g>
+    <g transform="translate(412,370)"><rect width="52" height="62" rx="2" fill="url(#cell)" stroke="#5b6b80" stroke-width="1.5"/><circle cx="26" cy="31" r="7" fill="url(#gold)" stroke="#6b4f16" stroke-width="1"/></g>
+  </g>
+</svg>
