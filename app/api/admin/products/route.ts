@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { isAdminRequest } from "@/lib/auth";
+import { apiError } from "@/lib/api-error";
 import { store } from "@/lib/store";
 import type { ProductInput } from "@/lib/types";
 
@@ -38,7 +39,7 @@ export async function POST(request: Request) {
       sortOrder: Number(input.sortOrder) || 0,
     });
     return NextResponse.json({ product }, { status: 201 });
-  } catch {
-    return NextResponse.json({ error: "Invalid product data." }, { status: 400 });
+  } catch (error) {
+    return apiError(error, "Invalid product data.");
   }
 }

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createSession, sessionCookieOptions, SESSION_COOKIE, verifyPassword } from "@/lib/auth";
+import { apiError } from "@/lib/api-error";
 
 export const dynamic = "force-dynamic";
 
@@ -13,7 +14,7 @@ export async function POST(request: Request) {
     const response = NextResponse.json({ ok: true });
     response.cookies.set(SESSION_COOKIE, token, sessionCookieOptions());
     return response;
-  } catch {
-    return NextResponse.json({ error: "Invalid request." }, { status: 400 });
+  } catch (error) {
+    return apiError(error, "Invalid request.");
   }
 }

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { apiError } from "@/lib/api-error";
 import { store } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
@@ -23,7 +24,7 @@ export async function POST(request: Request) {
       productId: String(body.productId || "").slice(0, 80),
     });
     return NextResponse.json({ ok: true, inquiry });
-  } catch {
-    return NextResponse.json({ error: "Invalid request." }, { status: 400 });
+  } catch (error) {
+    return apiError(error, "Invalid request.");
   }
 }

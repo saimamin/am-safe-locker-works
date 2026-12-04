@@ -8,7 +8,7 @@ import type { FormEvent } from "react";
 import { apiRequest } from "./api";
 import { InlineNotice, Spinner } from "./ui";
 
-export function LoginForm() {
+export function LoginForm({ hint }: { hint?: string }) {
   const router = useRouter();
   const [password, setPassword] = useState("");
   const [visible, setVisible] = useState(false);
@@ -111,10 +111,7 @@ export function LoginForm() {
         </form>
 
         <div className="mt-8 rounded-xl border border-navy-100 bg-navy-50/70 px-4 py-3.5">
-          <p className="text-xs leading-relaxed text-navy-600">
-            <strong className="font-bold text-navy-800">First-time access:</strong> the initial password is generated locally on the server and stored in{" "}
-            <code className="rounded bg-white px-1 py-0.5 font-mono text-[11px] text-navy-800">data/admin-access.txt</code> on the first login attempt. It is never read or displayed in the browser. Change it from Admin → Change Password.
-          </p>
+          <p className="text-xs leading-relaxed text-navy-600">{hint}</p>
         </div>
       </div>
     </motion.div>

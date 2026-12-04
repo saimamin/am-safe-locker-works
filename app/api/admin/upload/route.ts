@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { promises as fs } from "node:fs";
-import path from "node:path";
 import { isAdminRequest } from "@/lib/auth";
+import { apiError } from "@/lib/api-error";
+import { storage } from "@/lib/storage";
 
 export const dynamic = "force-dynamic";
 
@@ -17,11 +17,9 @@ export async function POST(request: Request) {
     if (file.size > 5 * 1024 * 1024) return NextResponse.json({ error: "Image must be under 5 MB." }, { status: 400 });
     const extension = file.type.split("/")[1].replace("svg+xml", "svg");
     const name = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${extension}`;
-    const directory = path.join(process.cwd(), "public", "uploads");
-    await fs.mkdir(directory, { recursive: true });
-    await fs.writeFile(path.join(directory, name), Buffer.from(await file.arrayBuffer()));
-    return NextResponse.json({ url: `/uploads/${name}` }, { status: 201 });
-  } catch {
-    return NextResponse.json({ error: "Upload failed." }, { status: 400 });
+    const url = await storage.writeBinary(`uploads/${name}`, Buffer.from(await file.arrayBuffer()), file.type);
+    return NextResponse.json({ url }, { status: 201 });
+  } catch (error) {
+    return apiError(error, "Upload failed.");
   }
 }

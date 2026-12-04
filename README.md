@@ -37,6 +37,21 @@ On the **first login attempt**, the server generates a random admin password and
 
 To reset to seed data, stop the server and delete `data/db.json`.
 
+## Deploying to Vercel
+
+Import the GitHub repository with **Root Directory** set to the repository root (leave it blank if Vercel asks) and the framework detected as **Next.js**. Vercel builds the default `main` branch.
+
+Set these environment variables in the Vercel project (**Settings → Environment Variables**) and redeploy:
+
+| Variable | Why |
+| --- | --- |
+| `ADMIN_PASSWORD` | The admin login password. Required on Vercel; the app will not write a generated password there. |
+| `SESSION_SECRET` | Long random string used to sign session cookies. Keeps sessions valid across deployments. |
+| `BLOB_READ_WRITE_TOKEN` | Token from **Storage → Blob → Create Database**. Enables persistent product/content edits and image uploads. Without it the public site still works, but admin writes return a clear setup error. |
+| `NEXT_PUBLIC_SITE_URL` | Your production URL, e.g. `https://your-project.vercel.app`, for social metadata. |
+
+Local development needs none of these: it uses `data/*.json` and `public/uploads/` as before.
+
 ## Verification
 
 ```bash

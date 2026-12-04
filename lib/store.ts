@@ -1,9 +1,7 @@
-import { promises as fs } from "node:fs";
-import path from "node:path";
+import { storage, StorageUnavailableError } from "./storage";
 import type { Category, Database, Inquiry, Product, ProductInput, SiteSettings } from "./types";
 
-const DATA_DIR = path.join(process.cwd(), "data");
-const DB_FILE = path.join(DATA_DIR, "db.json");
+const DB_KEY = "data/db.json";
 let writeChain: Promise<unknown> = Promise.resolve();
 
 export const defaultCategories: Category[] = [
@@ -236,19 +234,19 @@ function seed(): Database {
   };
 }
 
-async function ensureDb(): Promise<void> {
-  try {
-    await fs.access(DB_FILE);
-  } catch {
-    await fs.mkdir(DATA_DIR, { recursive: true });
-    await fs.writeFile(DB_FILE, JSON.stringify(seed(), null, 2), "utf8");
-  }
-}
-
 export async function readDb(): Promise<Database> {
-  await ensureDb();
+  const raw = await storage.readText(DB_KEY);
+  if (!raw) {
+    const fresh = seed();
+    try {
+      await storage.writeText(DB_KEY, JSON.stringify(fresh, null, 2));
+    } catch (error) {
+      // On Vercel without Blob storage the public site still works from seed data.
+      if (!(error instanceof StorageUnavailableError)) throw error;
+    }
+    return fresh;
+  }
   try {
-    const raw = await fs.readFile(DB_FILE, "utf8");
     const db = JSON.parse(raw) as Partial<Database>;
     return {
       products: Array.isArray(db.products) ? db.products : [],
@@ -258,16 +256,17 @@ export async function readDb(): Promise<Database> {
     };
   } catch {
     const fresh = seed();
-    await writeDb(fresh);
+    try {
+      await writeDb(fresh);
+    } catch (error) {
+      if (!(error instanceof StorageUnavailableError)) throw error;
+    }
     return fresh;
   }
 }
 
 async function writeDb(db: Database): Promise<void> {
-  await fs.mkdir(DATA_DIR, { recursive: true });
-  const tmp = `${DB_FILE}.${process.pid}.tmp`;
-  await fs.writeFile(tmp, JSON.stringify(db, null, 2), "utf8");
-  await fs.rename(tmp, DB_FILE);
+  await storage.writeText(DB_KEY, JSON.stringify(db, null, 2));
 }
 
 function mutate(fn: (db: Database) => void): Promise<Database> {
