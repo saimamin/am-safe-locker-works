@@ -5,25 +5,11 @@
 :root {
   --font-body: "Manrope", system-ui, sans-serif;
   --font-display: "Sora", "Manrope", system-ui, sans-serif;
-  --bg: 246 245 242;
-  --surface: 255 255 255;
-  --foreground: 8 19 42;
-  --muted-color: 69 83 107;
-  --border: 217 222 233;
-  --accent: 184 134 11;
-  --accent-strong: 143 95 13;
-  --accent-text: 143 95 13;
+  color-scheme: light;
 }
 
-.dark {
-  --bg: 8 19 42;
-  --surface: 16 31 61;
-  --foreground: 238 243 251;
-  --muted-color: 155 177 212;
-  --border: 155 177 212;
-  --accent: 240 180 41;
-  --accent-strong: 217 154 28;
-  --accent-text: 240 180 41;
+html.dark {
+  color-scheme: dark;
 }
 
 @layer base {
@@ -34,32 +20,21 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-background text-foreground antialiased;
+    @apply bg-steel-100 text-navy-950 antialiased transition-colors duration-300 dark:bg-obsidian-950 dark:text-steel-100;
     font-family: var(--font-body);
     overflow-x: hidden;
   }
   ::selection {
-    background: rgb(var(--accent));
-    color: #08132a;
+    background: #c68b24;
+    color: #081329;
   }
   h1, h2, h3, h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.035em;
+    letter-spacing: -0.025em;
   }
   input, textarea, select, button {
     font: inherit;
   }
-}
-
-.light {
-  --bg: 246 245 242;
-  --surface: 255 255 255;
-  --foreground: 8 19 42;
-  --muted-color: 69 83 107;
-  --border: 217 222 233;
-  --accent: 184 134 11;
-  --accent-strong: 143 95 13;
-  --accent-text: 143 95 13;
 }
 
 @layer components {
@@ -67,19 +42,37 @@
     @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12;
   }
   .section-y {
-    @apply py-20 sm:py-24 lg:py-32;
+    @apply py-16 sm:py-20 lg:py-24;
   }
   .eyebrow {
-    @apply inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.24em] text-accent-text;
+    @apply inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-brass-700 dark:text-brass-300;
   }
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-accent px-7 py-3.5 text-sm font-bold text-[#08132a] shadow-glow transition-all duration-300 hover:-translate-y-0.5 hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-brass-400 px-6 py-3 text-sm font-bold text-navy-950 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-brass-300 hover:shadow-glow focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass-500;
+  }
+  .btn-navy {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-navy-950 px-6 py-3 text-sm font-bold text-steel-50 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-navy-800 dark:bg-steel-100 dark:text-navy-950 dark:hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-900 dark:focus-visible:outline-brass-400;
   }
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-border px-7 py-3.5 text-sm font-bold text-foreground transition-all duration-300 hover:border-accent hover:bg-accent/10;
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-steel-300/35 px-6 py-3 text-sm font-bold text-steel-50 transition-all duration-200 hover:-translate-y-0.5 hover:border-brass-400 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white;
+  }
+  .btn-outline-dark {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-steel-400 bg-steel-50 px-6 py-3 text-sm font-bold text-navy-950 transition-all duration-200 hover:-translate-y-0.5 hover:border-navy-900 hover:bg-white dark:border-navy-700 dark:bg-obsidian-900 dark:text-steel-100 dark:hover:border-brass-400 dark:hover:bg-navy-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-900 dark:focus-visible:outline-brass-400;
   }
   .card-surface {
-    @apply rounded-3xl border border-border bg-surface shadow-[0_10px_40px_-28px_rgba(8,19,42,0.45)];
+    @apply rounded-xl border border-steel-300/90 bg-steel-50 shadow-[0_6px_24px_-12px_rgba(8,19,41,0.12)] dark:border-navy-800 dark:bg-obsidian-900 dark:shadow-[0_14px_36px_-18px_rgba(0,0,0,0.65)];
+  }
+  .steel-grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(12, 29, 59, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(12, 29, 59, 0.045) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  html.dark .steel-grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(148, 163, 184, 0.065) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.065) 1px, transparent 1px);
+    background-size: 40px 40px;
   }
   .text-balance {
     text-wrap: balance;
@@ -87,8 +80,10 @@
 }
 
 ::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-track { background: rgb(var(--bg)); }
-::-webkit-scrollbar-thumb { background: rgb(var(--muted)); border-radius: 999px; border: 2px solid rgb(var(--bg)); }
+::-webkit-scrollbar-track { background: #d5dce5; }
+::-webkit-scrollbar-thumb { background: #0c1d3b; border-radius: 999px; border: 2px solid #d5dce5; }
+html.dark ::-webkit-scrollbar-track { background: #0a1222; }
+html.dark ::-webkit-scrollbar-thumb { background: #375c96; border: 2px solid #0a1222; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

@@ -3,7 +3,6 @@
 import { useMemo, useState } from "react";
 import type { Category, Product } from "@/lib/types";
 import { ProductCard } from "./product-card";
-import Reveal from "./reveal";
 
 export function FeaturedProducts({
   products,
@@ -30,46 +29,48 @@ export function FeaturedProducts({
   return (
     <div>
       {availableCategories.length > 1 ? (
-        <Reveal className="mt-10 flex flex-wrap gap-2" delay={0.05}>
+        <div className="mt-8 flex w-fit max-w-full flex-wrap gap-1.5 rounded-xl border border-steel-300 bg-steel-100 p-1.5 dark:border-navy-800 dark:bg-obsidian-900">
           <button
             type="button"
             onClick={() => setActive("all")}
-            className={`rounded-full px-5 py-2.5 text-xs font-bold uppercase tracking-[0.1em] transition-all ${
+            className={`whitespace-nowrap shrink-0 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors ${
               active === "all"
-                ? "bg-background text-foreground shadow-lg"
-                : "border border-border text-muted hover:border-border hover:text-foreground"
+                ? "bg-navy-950 text-steel-50 dark:bg-brass-400 dark:text-navy-950 dark:font-bold"
+                : "text-navy-950/75 hover:bg-steel-200 hover:text-navy-950 dark:text-steel-300 dark:hover:bg-navy-800 dark:hover:text-white"
             }`}
           >
-            All products
+            All Featured
           </button>
           {availableCategories.map((category) => (
             <button
               key={category.id}
               type="button"
               onClick={() => setActive(category.id)}
-              className={`rounded-full px-5 py-2.5 text-xs font-bold uppercase tracking-[0.1em] transition-all ${
+              className={`whitespace-nowrap shrink-0 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors ${
                 active === category.id
-                  ? "bg-gold-500 text-navy-950 shadow-glow"
-                  : "border border-border text-muted hover:border-border hover:text-foreground"
+                  ? "bg-brass-400 font-bold text-navy-950"
+                  : "text-navy-950/75 hover:bg-steel-200 hover:text-navy-950 dark:text-steel-300 dark:hover:bg-navy-800 dark:hover:text-white"
               }`}
             >
               {category.name}
             </button>
           ))}
-        </Reveal>
+        </div>
       ) : null}
 
       {visible.length ? (
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {visible.map((product, index) => (
-            <Reveal key={product.id} delay={(index % 4) * 0.07}>
-              <ProductCard product={product} categoryName={categoryMap.get(product.categoryId)} />
-            </Reveal>
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {visible.map((product) => (
+            <ProductCard
+              key={product.id}
+              product={product}
+              categoryName={categoryMap.get(product.categoryId)}
+            />
           ))}
         </div>
       ) : (
-        <div className="mt-10 rounded-3xl border border-dashed border-border bg-surface/60 p-12 text-center text-sm text-muted">
-          No products in this category yet. Please contact us for a custom build.
+        <div className="mt-8 rounded-xl border border-dashed border-steel-400 bg-steel-50 p-12 text-center text-sm text-steel-700 dark:border-navy-700 dark:bg-obsidian-900 dark:text-steel-300">
+          No featured products in this category. Browse the full catalogue or contact us for custom builds.
         </div>
       )}
     </div>

@@ -16,8 +16,9 @@ import { ProductGallery } from "@/components/site/product-gallery";
 import { ProductCard } from "@/components/site/product-card";
 import { ContactForm } from "@/components/site/contact-form";
 import { SectionHeading } from "@/components/site/section-heading";
-import Reveal from "@/components/site/reveal";
+import { AddToCartButton } from "@/components/site/add-to-cart-button";
 import { telHref, whatsappHref } from "@/components/site/utils";
+import { buildProductJsonLd } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -60,168 +61,189 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
   const images = [product.image, ...product.gallery].filter(Boolean);
   const specifications = Object.entries(product.specifications ?? {});
+  const paragraphs = product.description
+    .split(/\n{2,}/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+
+  const productJson = buildProductJsonLd({
+    product,
+    categoryName: category?.name,
+    settings: db.settings,
+  });
 
   return (
     <SiteShell settings={db.settings}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJson) }}
+      />
+
       <div className="container-x py-8 sm:py-10">
-        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-muted">
-          <Link href="/" className="hover:text-accent-text">Home</Link>
+        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-navy-950/60 dark:text-white/60">
+          <Link href="/" className="hover:text-ember-600 dark:hover:text-ember-400">Home</Link>
           <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-          <Link href="/shop" className="hover:text-accent-text">Shop</Link>
+          <Link href="/shop" className="hover:text-ember-600 dark:hover:text-ember-400">Catalogue</Link>
           {category ? (
             <>
               <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-              <Link href={`/shop?category=${encodeURIComponent(category.slug)}`} className="hover:text-accent-text">
+              <Link href={`/shop?category=${encodeURIComponent(category.slug)}`} className="hover:text-ember-600 dark:hover:text-ember-400">
                 {category.name}
               </Link>
             </>
           ) : null}
           <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-          <span className="text-foreground">{product.name}</span>
+          <span className="text-navy-950 dark:text-white">{product.name}</span>
         </nav>
 
-        <div className="mt-8 grid gap-12 lg:grid-cols-2 lg:gap-16">
-          <Reveal>
-            <ProductGallery images={images} name={product.name} />
-          </Reveal>
+        <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:items-start lg:gap-14">
+          <ProductGallery images={images} name={product.name} />
 
-          <Reveal delay={0.1}>
-            <div>
-              {product.badge ? (
-                <span className="inline-flex rounded-full bg-gold-500/10 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-accent-text">
-                  {product.badge}
+          <div>
+            <div className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-navy-950/60 dark:text-white/60">
+              {category ? <span>{category.name}</span> : null}
+              {category && product.badge ? <span aria-hidden="true">·</span> : null}
+              {product.badge ? <span className="text-ember-600 dark:text-ember-400">{product.badge}</span> : null}
+            </div>
+
+            <h1 className="mt-3 font-display text-3xl font-bold leading-[1.12] text-navy-950 dark:text-white text-balance sm:text-4xl">
+              {product.name}
+            </h1>
+
+            <p className="mt-4 text-base leading-relaxed text-navy-950/70 dark:text-navy-200/80">
+              {product.shortDescription}
+            </p>
+
+            <div className="mt-6 card-surface rounded-2xl p-6 shadow-sm">
+              <div className="flex items-baseline justify-between gap-4 border-b border-navy-950/10 dark:border-white/10 pb-4">
+                <span className="text-xs font-bold uppercase tracking-[0.14em] text-navy-950/50 dark:text-white/50">
+                  Pricing &amp; Availability
                 </span>
-              ) : null}
-              {category ? (
-                <p className="mt-4 text-xs font-bold uppercase tracking-[0.18em] text-muted">
-                  {category.name}
-                </p>
-              ) : null}
-              <h1 className="mt-2 font-display text-3xl font-bold leading-[1.1] text-balance text-foreground sm:text-4xl lg:text-5xl">
-                {product.name}
-              </h1>
-              {product.modelNumber ? (
-                <p className="mt-3 inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-3 py-1.5 font-mono text-xs font-semibold text-muted">
-                  Model {product.modelNumber}
-                </p>
-              ) : null}
-              {product.referenceNumber ? (
-                <p className="mt-2 inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-3 py-1.5 font-mono text-xs font-semibold text-muted">
-                  Reference {product.referenceNumber}
-                </p>
-              ) : null}
-              <p className="mt-5 text-base leading-relaxed text-muted">{product.shortDescription}</p>
+                <span className="font-display text-lg font-bold tabular-nums text-navy-950 dark:text-white">
+                  {product.price ? `PKR ${product.price.toLocaleString()}` : "Custom Quote on Request"}
+                </span>
+              </div>
 
-              <div className="mt-8 flex flex-wrap gap-3">
-                <a href="#quote" className="btn-primary">
+              <div className="mt-6 flex flex-wrap gap-3">
+                <AddToCartButton
+                  variant="detail"
+                  openDrawerOnAdd
+                  product={{
+                    slug: product.slug,
+                    name: product.name,
+                    categoryName: category?.name,
+                    image: product.image,
+                    shortDescription: product.shortDescription,
+                    price: product.price,
+                    specifications: product.specifications,
+                  }}
+                />
+                <a href="#quote" className="btn-primary flex-1 sm:flex-none">
                   Request a Quote
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  <ArrowUpRight className="h-4 w-4 text-ember-400" aria-hidden="true" />
                 </a>
-                <a href={telHref(db.settings.phones[0] ?? "03071724246")} className="btn-ghost !border-border !text-foreground hover:!border-border">
-                  <Phone className="h-4 w-4" aria-hidden="true" />
-                  Call us
+                <a
+                  href={telHref(db.settings.phones[0] ?? "03071724246")}
+                  className="btn-secondary"
+                >
+                  <Phone className="h-4 w-4 text-ember-600 dark:text-ember-400" aria-hidden="true" />
+                  Call Workshop
                 </a>
                 <a
                   href={whatsappHref(db.settings.whatsapp)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-border px-6 py-3.5 text-sm font-bold text-foreground transition-all hover:border-border hover:bg-surface"
+                  className="btn-secondary"
                 >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  <MessageCircle className="h-4 w-4 text-ember-600 dark:text-ember-400" aria-hidden="true" />
                   WhatsApp
                 </a>
               </div>
-
-              {product.features.length ? (
-                <div className="mt-10">
-                  <h2 className="font-display text-lg font-bold text-foreground">Key features</h2>
-                  <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-                    {product.features.map((feature) => (
-                      <li key={feature} className="flex items-start gap-2.5 text-sm text-muted">
-                        <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-gold-500/10 text-accent-text">
-                          <Check className="h-3 w-3" aria-hidden="true" />
-                        </span>
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ) : null}
-
-              {specifications.length ? (
-                <div className="mt-10 overflow-hidden rounded-2xl border border-border">
-                  <h2 className="border-b border-border bg-surface/60 px-5 py-4 font-display text-sm font-bold uppercase tracking-[0.12em] text-foreground">
-                    Specifications
-                  </h2>
-                  <dl className="divide-y divide-border">
-                    {specifications.map(([key, value]) => (
-                      <div key={key} className="flex flex-col gap-1 px-5 py-3.5 sm:flex-row sm:justify-between">
-                        <dt className="text-sm font-semibold text-muted">{key}</dt>
-                        <dd className="text-sm font-bold text-foreground">{value}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </div>
-              ) : null}
             </div>
-          </Reveal>
+
+            {product.features.length ? (
+              <div className="mt-8">
+                <h2 className="font-display text-base font-bold text-navy-950 dark:text-white">Key Features</h2>
+                <ul className="mt-3.5 grid gap-2.5 sm:grid-cols-2">
+                  {product.features.map((feature) => (
+                    <li key={feature} className="flex items-start gap-2.5 text-sm leading-snug text-navy-950/75 dark:text-navy-200/80">
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-ember-500" aria-hidden="true" />
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+
+            {specifications.length ? (
+              <div className="mt-8 overflow-hidden card-surface rounded-2xl shadow-sm">
+                <h2 className="border-b border-navy-950/10 dark:border-white/10 bg-navy-950/5 dark:bg-white/5 px-5 py-3.5 font-display text-xs font-bold uppercase tracking-[0.14em] text-navy-950 dark:text-white">
+                  Specifications
+                </h2>
+                <dl className="divide-y divide-navy-950/10 dark:divide-white/10">
+                  {specifications.map(([key, value]) => (
+                    <div key={key} className="flex flex-col gap-1 px-5 py-3 sm:flex-row sm:justify-between">
+                      <dt className="text-sm font-medium text-navy-950/60 dark:text-white/60">{key}</dt>
+                      <dd className="text-sm font-semibold tabular-nums text-navy-950 dark:text-white sm:text-right">{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            ) : null}
+          </div>
         </div>
 
-        <Reveal>
-          <div className="mt-14 max-w-4xl rounded-3xl border border-border bg-surface p-7 sm:p-10">
-            <span className="eyebrow">Product overview</span>
-            <h2 className="mt-3 font-display text-2xl font-bold text-foreground">Description</h2>
-            <p className="mt-4 text-base leading-relaxed text-muted">{product.description}</p>
-            <div className="mt-7 flex items-start gap-3 rounded-2xl bg-surface p-5">
-              <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-accent-text" aria-hidden="true" />
-              <p className="text-sm leading-relaxed text-muted">
-                Manufactured in our own workshop in Gujranwala to customer specifications.
-                Contact us for sizing, locking options and current pricing.
-              </p>
-            </div>
+        <div className="mt-12 card-surface rounded-3xl p-6 shadow-sm sm:p-10">
+          <p className="eyebrow !text-ember-600 dark:!text-ember-400">
+            Product Overview
+          </p>
+          <h2 className="mt-2 font-display text-2xl font-bold text-navy-950 dark:text-white">Description</h2>
+          <div className="mt-4 max-w-4xl space-y-4 text-base leading-relaxed text-navy-950/70 dark:text-navy-200/80">
+            {paragraphs.map((para, idx) => (
+              <p key={idx}>{para}</p>
+            ))}
           </div>
-        </Reveal>
+          <div className="mt-6 flex items-start gap-3 rounded-2xl border border-navy-950/10 dark:border-white/10 bg-navy-950/5 dark:bg-white/5 p-5">
+            <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-ember-600 dark:text-ember-400" aria-hidden="true" />
+            <p className="text-sm leading-relaxed text-navy-950/80 dark:text-navy-200/90">
+              Built and supplied by AM Safe &amp; Works, Gujranwala. Custom dimensions, steel
+              gauges, and locking configurations can be tailored to your requirements.
+            </p>
+          </div>
+        </div>
       </div>
 
       {/* Quote form */}
-      <section id="quote" className="section-y bg-surface/60">
+      <section id="quote" className="section-y bg-steel-50 dark:bg-obsidian-950">
         <div className="container-x grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
           <SectionHeading
-            eyebrow="Get a quote"
-            title={
-              <>
-                Interested in the <span className="text-accent-text">{product.name}?</span>
-              </>
-            }
-            description="Tell us your requirements and we will get back to you with options and pricing."
+            eyebrow="Request a Quote"
+            title={`Enquire about ${product.name}`}
+            description="Share quantity, dimensions, or delivery city and our team will confirm options and pricing."
           />
           <ContactForm
             productId={product.id}
             productName={product.name}
-            heading="Request a Quote"
-            subheading="Name, phone and a short message are all we need to start."
+            heading="Direct Factory Enquiry"
+            subheading="Name, phone number, and your requirement are all we need."
           />
         </div>
       </section>
 
       {/* Related products */}
       {related.length ? (
-        <section className="section-y">
+        <section className="section-y border-t border-navy-950/10 dark:border-white/10">
           <div className="container-x">
             <div className="flex flex-wrap items-end justify-between gap-5">
               <SectionHeading
-                eyebrow="More from the range"
-                title={
-                  <>
-                    You may also <span className="text-accent-text">need.</span>
-                  </>
-                }
+                eyebrow="Related Equipment"
+                title="More in this range."
               />
-              <Link href="/shop" className="inline-flex items-center gap-2 text-sm font-bold text-foreground hover:text-accent-text">
-                View all <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              <Link href="/shop" className="inline-flex items-center gap-1.5 text-sm font-bold text-navy-950 dark:text-white hover:text-ember-600 dark:hover:text-ember-400">
+                View full catalogue <ArrowUpRight className="h-4 w-4 text-ember-500" aria-hidden="true" />
               </Link>
             </div>
-            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {related.map((item) => (
                 <ProductCard
                   key={item.id}
@@ -230,8 +252,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 />
               ))}
             </div>
-            <Link href="/shop" className="mt-10 inline-flex items-center gap-2 text-sm font-bold text-muted hover:text-accent-text">
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Back to the shop
+            <Link href="/shop" className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-navy-950/70 dark:text-navy-200/70 hover:text-navy-950 dark:hover:text-white">
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Back to catalogue
             </Link>
           </div>
         </section>

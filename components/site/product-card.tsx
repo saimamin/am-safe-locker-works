@@ -1,6 +1,11 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { Product } from "@/lib/types";
+import { ProductImage } from "./product-image";
+import { AddToCartButton } from "./add-to-cart-button";
+import { TiltScrollCard3D } from "./motion-primitives";
 
 export function ProductCard({
   product,
@@ -12,53 +17,71 @@ export function ProductCard({
   className?: string;
 }) {
   return (
-    <Link
-      href={`/products/${product.slug}`}
-      className={`group card-surface flex h-full flex-col overflow-hidden p-3 transition-all duration-500 hover:-translate-y-1.5 hover:shadow-lift ${className}`}
-    >
-      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-surface">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={product.image || "/assets/product-safe.svg"}
-          alt={product.name}
-          loading="lazy"
-          width={1200}
-          height={900}
-          className="h-full w-full object-contain p-4 transition-transform duration-700 ease-out group-hover:scale-110"
-        />
-        {product.badge ? (
-          <span className="absolute left-3 top-3 rounded-full bg-background px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-foreground">
-            {product.badge}
-          </span>
-        ) : null}
-        <span className="absolute bottom-3 right-3 grid h-9 w-9 place-items-center rounded-full bg-background text-foreground transition-all duration-300 group-hover:rotate-45 group-hover:bg-gold-500">
-          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-        </span>
-      </div>
+    <TiltScrollCard3D className={className} intensity={6}>
+      <div className="group flex h-full flex-col overflow-hidden rounded-xl border border-steel-300 bg-steel-50 shadow-[0_6px_24px_-12px_rgba(8,19,41,0.14)] transition-colors duration-200 hover:border-brass-500/70 hover:bg-white hover:shadow-lift dark:border-navy-800 dark:bg-obsidian-900 dark:shadow-[0_14px_34px_-16px_rgba(0,0,0,0.68)] dark:hover:border-brass-400/60 dark:hover:bg-navy-900">
+        <Link
+          href={`/products/${product.slug}`}
+          style={{ transform: "translateZ(18px)" }}
+          className="relative aspect-[4/3] w-full overflow-hidden border-b border-steel-200 bg-white p-4 dark:border-navy-800 dark:bg-steel-50"
+        >
+          <ProductImage
+            src={product.image}
+            alt={product.name}
+            width={800}
+            height={600}
+            className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.06]"
+          />
+        </Link>
 
-      <div className="flex flex-1 flex-col px-2 pb-2 pt-5">
-        {categoryName ? (
-          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-accent-text">{categoryName}</p>
-        ) : null}
-        {product.modelNumber ? (
-          <p className="mt-1.5 font-mono text-[11px] font-semibold text-muted">Model {product.modelNumber}</p>
-        ) : null}
-        {product.referenceNumber ? (
-          <p className="mt-1.5 font-mono text-[11px] font-semibold text-muted">Reference {product.referenceNumber}</p>
-        ) : null}
-        <h2 className="mt-2 font-display text-lg font-bold leading-snug text-foreground transition-colors group-hover:text-accent-text">
-          {product.name}
-        </h2>
-        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">
-          {product.shortDescription}
-        </p>
-        <div className="mt-auto flex items-center justify-between gap-3 pt-5">
-          <span className="font-display text-sm font-bold text-foreground">
-            {product.price ? `PKR ${product.price.toLocaleString()}` : "Get Quote"}
-          </span>
-          <span className="text-xs font-semibold text-muted">View details</span>
+        <div
+          style={{ transform: "translateZ(10px)" }}
+          className="flex flex-1 flex-col p-4 sm:p-5"
+        >
+          <div className="flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-[0.12em] text-steel-600 dark:text-steel-300">
+            <span className="truncate">{categoryName || "Security Equipment"}</span>
+            {product.badge ? (
+              <span className="shrink-0 text-brass-700 dark:text-brass-300">{product.badge}</span>
+            ) : null}
+          </div>
+
+          <Link href={`/products/${product.slug}`} className="mt-2 block">
+            <h3 className="line-clamp-2 font-display text-[15px] font-bold leading-snug text-navy-950 transition-colors group-hover:text-brass-700 dark:text-steel-50 dark:group-hover:text-brass-300">
+              {product.name}
+            </h3>
+          </Link>
+
+          <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-steel-700 dark:text-steel-300">
+            {product.shortDescription}
+          </p>
+
+          <div className="mt-auto flex items-center justify-between gap-2 border-t border-steel-200 pt-3.5 text-xs dark:border-navy-800">
+            <span className="font-display font-bold tabular-nums text-navy-950 dark:text-steel-50">
+              {product.price ? `PKR ${product.price.toLocaleString()}` : "Quote on Request"}
+            </span>
+            <div className="flex items-center gap-2">
+              <AddToCartButton
+                product={{
+                  slug: product.slug,
+                  name: product.name,
+                  categoryName,
+                  image: product.image,
+                  shortDescription: product.shortDescription,
+                  price: product.price,
+                  specifications: product.specifications,
+                }}
+              />
+              <Link
+                href={`/products/${product.slug}`}
+                aria-label={`View specs for ${product.name}`}
+                className="inline-flex items-center gap-0.5 font-bold text-brass-700 transition-colors hover:text-navy-950 dark:text-brass-300 dark:hover:text-white"
+              >
+                Specs
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
-    </Link>
+    </TiltScrollCard3D>
   );
 }

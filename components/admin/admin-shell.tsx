@@ -61,8 +61,8 @@ function SidebarContent({ pathname, onNavigate, onLogout, loggingOut }: { pathna
           <img src="/assets/logo.svg" alt="" className="h-full w-full object-contain" />
         </div>
         <div className="min-w-0">
-          <p className="truncate font-display text-sm font-bold leading-tight tracking-tight">AM Safe</p>
-          <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.2em] text-ember-400">Admin console</p>
+          <p className="truncate font-display text-sm font-bold leading-tight tracking-tight">AM Safe &amp; Works</p>
+          <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.2em] text-brass-400">Admin console</p>
         </div>
       </div>
 

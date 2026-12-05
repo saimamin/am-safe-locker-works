@@ -44,7 +44,7 @@ export const defaultCategories: Category[] = [
 ];
 
 export const defaultSettings: SiteSettings = {
-  brandName: "AM Safe & Locker Works",
+  brandName: "AM Safe & Works",
   tagline: "Secure | Reliable | Trusted",
   heroEyebrow: "Gujranwala · Since inception · ISO 9001:2008",
   heroTitle: "Security you can",
@@ -53,7 +53,7 @@ export const defaultSettings: SiteSettings = {
     "Manufacturer of bank security equipment — cash safes, strong room doors, locker cabinets, fireproof safes and office steel furniture. Built in our own workshop in Gujranwala, Pakistan.",
   aboutTitle: "Built for protection. Backed by craftsmanship.",
   aboutBody:
-    "AM SAFE & LOCKER WORKS is a Gujranwala-based manufacturer of high-quality security storage solutions, specializing in bank locker cabinets, locker boxes and cash safes. With our own manufacturing workshop and machinery, we deliver reliable, durable and practical security products designed for banks, businesses and commercial customers.",
+    "AM SAFE & WORKS is a Gujranwala-based manufacturer of high-quality security storage solutions, specializing in bank locker cabinets, locker boxes and cash safes. With our own manufacturing workshop and machinery, we deliver reliable, durable and practical security products designed for banks, businesses and commercial customers.",
   phones: ["0307-1724246", "0348-4969400", "0300-8094209", "0311-1692800"],
   email: "amsafelockerworks@gmail.com",
   address: "45 N/A Township, Hafizabad Road, Opposite Rose Garden Marriage Hall, Near Alam Chowk Bypass, Gujranwala, Pakistan.",

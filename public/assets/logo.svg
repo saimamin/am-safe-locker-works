@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 120" role="img" aria-label="AM Safe and Locker Works">
-  <g fill="#101f3d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 120" role="img" aria-label="AM Safe and Works">
+  <g fill="#09172e">
     <path d="M18 88 52 18h18l42 70H91l-8-14H47l-8 14H18Zm37-26h24l-12-21-12 21Z"/>
     <path d="M118 88l30-70h20l30 70h-19l-6-15h-30l-6 15h-19Zm29-28h18l-9-24-9 24Z"/>
   </g>
-  <circle cx="30" cy="90" r="13" fill="none" stroke="#ff5b1f" stroke-width="4"/>
-  <g stroke="#ff5b1f" stroke-width="3.5"><path d="M30 72v7M30 101v7M12 90h7M41 90h7M17 77l5 5M38 98l5 5M43 77l-5 5M22 98l-5 5"/></g>
-  <text x="164" y="55" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-style="italic" font-weight="700" fill="#101f3d">AM SAFE</text>
-  <text x="164" y="81" font-family="Georgia, 'Times New Roman', serif" font-size="19" font-style="italic" font-weight="700" fill="#101f3d">&amp; LOCKER WORKS</text>
-  <path d="M164 92h140" stroke="#ff5b1f" stroke-width="3"/>
+  <circle cx="30" cy="90" r="13" fill="#e5e8ed" stroke="#c89128" stroke-width="4"/>
+  <g stroke="#c89128" stroke-width="3.5"><path d="M30 72v7M30 101v7M12 90h7M41 90h7M17 77l5 5M38 98l5 5M43 77l-5 5M22 98l-5 5"/></g>
+  <text x="164" y="55" font-family="system-ui, -apple-system, sans-serif" font-size="25" font-weight="800" letter-spacing="0.5" fill="#09172e">AM SAFE</text>
+  <text x="164" y="81" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" letter-spacing="1.2" fill="#475569">&amp; WORKS</text>
+  <path d="M164 92h132" stroke="#c89128" stroke-width="3.5" stroke-linecap="round"/>
 </svg>

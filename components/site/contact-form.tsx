@@ -15,8 +15,9 @@ type FormState = {
 const emptyForm: FormState = { name: "", phone: "", email: "", message: "" };
 
 const fieldClass =
-  "w-full rounded-xl border border-border bg-surface px-4 py-3.5 text-sm text-foreground outline-none transition focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 placeholder:text-muted";
-const labelClass = "mb-2 block text-xs font-bold uppercase tracking-[0.14em] text-muted";
+  "w-full rounded-xl border border-steel-300 bg-white px-4 py-3.5 text-sm text-navy-950 outline-none transition placeholder:text-steel-400 focus:border-brass-500 focus:ring-2 focus:ring-brass-400/25 dark:border-navy-700 dark:bg-navy-950 dark:text-steel-100 dark:placeholder:text-steel-400";
+const labelClass =
+  "mb-2 block text-xs font-bold uppercase tracking-[0.14em] text-navy-950/75 dark:text-steel-300";
 
 export function ContactForm({
   productId,
@@ -61,17 +62,19 @@ export function ContactForm({
   if (status === "success") {
     return (
       <div className="card-surface flex min-h-[420px] flex-col items-center justify-center p-10 text-center">
-        <span className="grid h-16 w-16 place-items-center rounded-full bg-gold-500 text-navy-950 shadow-glow">
+        <span className="grid h-16 w-16 place-items-center rounded-full bg-brass-400 text-navy-950 shadow-glow">
           <Check className="h-8 w-8" aria-hidden="true" />
         </span>
-        <h3 className="mt-6 font-display text-2xl font-bold text-foreground">Inquiry received</h3>
-        <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted">
+        <h3 className="mt-6 font-display text-2xl font-bold text-navy-950 dark:text-steel-50">
+          Inquiry received
+        </h3>
+        <p className="mt-3 max-w-sm text-sm leading-relaxed text-steel-700 dark:text-steel-300">
           Thank you. Our team will contact you to discuss your requirements and share a quote.
         </p>
         <button
           type="button"
           onClick={() => setStatus("idle")}
-          className="mt-7 rounded-full border border-border/20 px-6 py-3 text-sm font-bold text-foreground transition-colors hover:border-border hover:bg-surface"
+          className="btn-outline-dark mt-7"
         >
           Send another inquiry
         </button>
@@ -84,18 +87,22 @@ export function ContactForm({
       {heading || subheading ? (
         <div className="mb-7">
           {heading ? (
-            <h3 className="font-display text-2xl font-bold text-foreground">{heading}</h3>
+            <h3 className="font-display text-2xl font-bold text-navy-950 dark:text-steel-50">{heading}</h3>
           ) : null}
           {subheading ? (
-            <p className="mt-2 text-sm leading-relaxed text-muted">{subheading}</p>
+            <p className="mt-2 text-sm leading-relaxed text-steel-700 dark:text-steel-300">{subheading}</p>
           ) : null}
         </div>
       ) : null}
 
       {productName ? (
-        <div className="mb-6 flex items-center justify-between gap-4 rounded-xl border border-gold-500/25 bg-gold-500/5 px-4 py-3">
-          <span className="text-xs font-bold uppercase tracking-[0.12em] text-accent-text">Product inquiry</span>
-          <span className="text-right text-sm font-bold text-foreground">{productName}</span>
+        <div className="mb-6 flex items-center justify-between gap-4 rounded-xl border border-brass-400/50 bg-brass-300/20 px-4 py-3 dark:bg-brass-500/10">
+          <span className="text-xs font-bold uppercase tracking-[0.12em] text-brass-700 dark:text-brass-300">
+            Product inquiry
+          </span>
+          <span className="text-right text-sm font-bold text-navy-950 dark:text-steel-50">
+            {productName}
+          </span>
         </div>
       ) : null}
 
@@ -159,7 +166,7 @@ export function ContactForm({
       </div>
 
       {status === "error" ? (
-        <p role="alert" className="mt-5 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">
+        <p role="alert" className="mt-5 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700 dark:bg-red-950/50 dark:text-red-300">
           {error}
         </p>
       ) : null}
@@ -167,7 +174,7 @@ export function ContactForm({
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="btn-primary mt-7 w-full disabled:cursor-wait disabled:opacity-70"
+        className="btn-navy mt-7 w-full disabled:cursor-wait disabled:opacity-70"
       >
         {status === "submitting" ? (
           <>
@@ -176,13 +183,13 @@ export function ContactForm({
           </>
         ) : (
           <>
-            <Send className="h-4 w-4" aria-hidden="true" />
+            <Send className="h-4 w-4 text-brass-400 dark:text-navy-950" aria-hidden="true" />
             {productId ? "Request a Quote" : "Send Inquiry"}
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            <ArrowUpRight className="h-4 w-4 text-brass-400 dark:text-navy-950" aria-hidden="true" />
           </>
         )}
       </button>
-      <p className="mt-4 text-center text-xs text-muted">
+      <p className="mt-4 text-center text-xs text-steel-600 dark:text-steel-400">
         No obligation — we will confirm details and pricing with you directly.
       </p>
     </form>

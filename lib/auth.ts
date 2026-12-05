@@ -41,7 +41,7 @@ async function loadConfig(): Promise<AuthConfig> {
   await storage.writeText(AUTH_KEY, JSON.stringify(config, null, 2));
   await storage.writeText(
     ACCESS_KEY,
-    `AM Safe & Locker Works — admin access\n\nPassword: ${password}\n\nChange it any time from Admin → Settings.\nThis file is private. Do not commit or share it.\n`,
+    `AM Safe & Works — admin access\n\nPassword: ${password}\n\nChange it any time from Admin → Settings.\nThis file is private. Do not commit or share it.\n`,
   );
   console.log(`[admin] Initial password generated. See ${ACCESS_KEY}`);
   return config;
@@ -85,7 +85,7 @@ export async function setPassword(newPassword: string): Promise<void> {
   await storage.writeText(AUTH_KEY, JSON.stringify(updated, null, 2));
   configPromise = Promise.resolve(updated);
   try {
-    await storage.writeText(ACCESS_KEY, "AM Safe & Locker Works — admin access\n\nPassword was changed by the administrator.\nNew login credentials are the ones you set in Admin → Settings.\n");
+    await storage.writeText(ACCESS_KEY, "AM Safe & Works — admin access\n\nPassword was changed by the administrator.\nNew login credentials are the ones you set in Admin → Settings.\n");
   } catch {
     // non-critical
   }

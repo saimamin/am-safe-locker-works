@@ -1,43 +1,112 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
-import { HeroScene3DDynamic } from "./three/hero-scene-3d-dynamic";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { ProductImage } from "./product-image";
+import { ParallaxStage3D, TiltScrollCard3D } from "./motion-primitives";
+
+const showcaseItems = [
+  {
+    title: "Safe Deposit Bank Lockers",
+    category: "Heavy Duty Bank Lockers",
+    href: "/products/safe-deposit-bank-lockers",
+    image: "/products/10-FOR-WEB-02.jpg",
+  },
+  {
+    title: "Strong Room Door with Folding Grill",
+    category: "Strong Room & Fire Doors",
+    href: "/products/heavy-duty-strong-room-door-with-folding-grill",
+    image: "/products/am-safe-heavy-duty-strong-room-door-with-folding-grill-1.jpg",
+  },
+  {
+    title: "Heavy Duty Cash Vault (Biometric)",
+    category: "Electronic & Biometric Safes",
+    href: "/products/heavy-duty-cash-vault-with-smart-fingerprint-lock",
+    image: "/products/22-FOR-WEB-03.jpg",
+  },
+];
 
 export function HeroVisual() {
-  const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  });
-  const stageY = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [0, -14]);
-  const bgY = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [0, 18]);
+  const [primary, ...secondary] = showcaseItems;
 
   return (
-    <div ref={ref} className="relative mx-auto aspect-[4/5] w-full max-w-sm sm:aspect-[4/5]">
-      <motion.div style={{ y: bgY }} className="absolute inset-0 overflow-hidden rounded-[2rem] border border-border/10 bg-gradient-to-br from-white/10 to-white/[0.02] shadow-[0_40px_100px_-40px_rgba(0,0,0,0.9)]">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/assets/collage.jpg" alt="" aria-hidden="true" className="h-full w-full object-cover opacity-70" />
-        <div className="absolute inset-0 bg-gradient-to-br from-surface/80 via-navy-950/40 to-navy-950/10" aria-hidden="true" />
-      </motion.div>
+    <ParallaxStage3D>
+      <div className="rounded-2xl border border-navy-800/80 bg-navy-950 p-3 shadow-lift dark:border-navy-700 dark:bg-obsidian-900 dark:shadow-lift-dark">
+        <div className="grid gap-3 sm:grid-cols-[1.22fr_0.98fr] lg:items-stretch">
+          <TiltScrollCard3D intensity={5} scrollTilt={false}>
+            <Link
+              href={primary.href}
+              className="group flex h-full flex-col overflow-hidden rounded-xl border border-steel-300/30 bg-white transition-colors duration-200 hover:border-brass-400"
+            >
+              <div
+                style={{ transform: "translateZ(20px)" }}
+                className="relative flex flex-1 items-center justify-center bg-white p-5 sm:min-h-[340px]"
+              >
+                <ProductImage
+                  src={primary.image}
+                  alt={primary.title}
+                  loading="eager"
+                  className="max-h-[290px] w-full object-contain transition-transform duration-300 group-hover:scale-[1.05]"
+                />
+              </div>
+              <div
+                style={{ transform: "translateZ(10px)" }}
+                className="flex items-center justify-between gap-3 border-t border-steel-200 bg-steel-100 px-4 py-3 dark:border-navy-800 dark:bg-navy-950"
+              >
+                <div className="min-w-0">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-steel-600 dark:text-steel-300">
+                    {primary.category}
+                  </p>
+                  <p className="truncate font-display text-sm font-bold text-navy-950 dark:text-steel-50">
+                    {primary.title}
+                  </p>
+                </div>
+                <ArrowUpRight
+                  className="h-4 w-4 shrink-0 text-brass-600 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 dark:text-brass-400"
+                  aria-hidden="true"
+                />
+              </div>
+            </Link>
+          </TiltScrollCard3D>
 
-      <motion.div style={{ y: stageY }} className="absolute inset-0">
-        <div className="relative h-full w-full px-6">
-          <HeroScene3DDynamic />
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-1">
+            {secondary.map((item) => (
+              <TiltScrollCard3D key={item.href} intensity={5} scrollTilt={false}>
+                <Link
+                  href={item.href}
+                  className="group flex h-full flex-col overflow-hidden rounded-xl border border-steel-300/30 bg-white transition-colors duration-200 hover:border-brass-400"
+                >
+                  <div
+                    style={{ transform: "translateZ(16px)" }}
+                    className="flex flex-1 items-center justify-center bg-white p-3.5 sm:min-h-[136px]"
+                  >
+                    <ProductImage
+                      src={item.image}
+                      alt={item.title}
+                      loading="eager"
+                      className="max-h-[118px] w-full object-contain transition-transform duration-300 group-hover:scale-[1.05]"
+                    />
+                  </div>
+                  <div
+                    style={{ transform: "translateZ(10px)" }}
+                    className="flex items-center justify-between gap-2 border-t border-steel-200 bg-steel-100 px-3.5 py-2.5 dark:border-navy-800 dark:bg-navy-950"
+                  >
+                    <div className="min-w-0">
+                      <p className="truncate text-[10px] font-bold uppercase tracking-[0.12em] text-steel-600 dark:text-steel-300">
+                        {item.category}
+                      </p>
+                      <p className="truncate font-display text-xs font-bold text-navy-950 dark:text-steel-50">
+                        {item.title}
+                      </p>
+                    </div>
+                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-brass-600 dark:text-brass-400" aria-hidden="true" />
+                  </div>
+                </Link>
+              </TiltScrollCard3D>
+            ))}
+          </div>
         </div>
-      </motion.div>
-
-      <div className="pointer-events-none absolute left-4 top-4 z-20 rounded-2xl border border-border/15 bg-surface/90 px-4 py-3 shadow-xl backdrop-blur sm:left-6">
-        <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-accent-text">Certification</p>
-        <p className="mt-1 text-sm font-bold text-foreground">ISO 9001:2008</p>
       </div>
-      <div className="pointer-events-none absolute bottom-4 right-4 z-20 rounded-2xl border border-border/15 bg-surface/90 px-4 py-3 shadow-xl backdrop-blur sm:bottom-6 sm:right-6">
-        <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-accent-text">Workshop</p>
-        <p className="mt-1 text-sm font-bold text-foreground">Gujranwala</p>
-      </div>
-
-      <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-gold-500/70 to-transparent" aria-hidden="true" />
-    </div>
+    </ParallaxStage3D>
   );
 }

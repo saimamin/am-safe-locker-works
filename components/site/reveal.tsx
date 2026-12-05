@@ -8,21 +8,30 @@ type RevealProps = {
   className?: string;
   delay?: number;
   y?: number;
+  tilt?: number;
 };
 
-export function Reveal({ children, className = "", delay = 0, y = 28 }: RevealProps) {
+export function Reveal({
+  children,
+  className = "",
+  delay = 0,
+  y = 24,
+  tilt = 7,
+}: RevealProps) {
   const reduce = useReducedMotion();
 
   return (
-    <motion.div
-      className={className}
-      initial={reduce ? false : { opacity: 0, y }}
-      whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.75, delay, ease: [0.22, 1, 0.36, 1] as const }}
-    >
-      {children}
-    </motion.div>
+    <div style={{ perspective: 950 }} className={className}>
+      <motion.div
+        initial={reduce ? false : { opacity: 0, y, rotateX: tilt }}
+        whileInView={reduce ? undefined : { opacity: 1, y: 0, rotateX: 0 }}
+        viewport={{ once: true, amount: 0.12 }}
+        transition={{ duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] as const }}
+        style={{ transformStyle: "preserve-3d" }}
+      >
+        {children}
+      </motion.div>
+    </div>
   );
 }
 

@@ -24,17 +24,19 @@ export function Counter({
       motionValue.set(value);
       return;
     }
-    const controls = animate(motionValue, value, { duration: 1.5, ease: "easeOut" });
+    const controls = animate(motionValue, value, { duration: 1.4, ease: "easeOut" });
     return () => controls.stop();
   }, [inView, reduce, motionValue, value]);
 
   return (
     <div ref={ref} className="text-center">
-      <div className="font-display text-5xl font-bold text-foreground sm:text-6xl">
+      <div className="font-display text-4xl font-bold tabular-nums text-navy-950 dark:text-white sm:text-5xl">
         {reduce ? value : <motion.span>{rounded}</motion.span>}
-        <span className="text-accent-text">{suffix}</span>
+        <span className="text-brass-600 dark:text-brass-400">{suffix}</span>
       </div>
-      <p className="mt-3 text-xs font-bold uppercase tracking-[0.18em] text-muted">{label}</p>
+      <p className="mt-2 text-xs font-bold uppercase tracking-[0.16em] text-steel-600 dark:text-steel-300">
+        {label}
+      </p>
     </div>
   );
 }

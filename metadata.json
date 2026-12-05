@@ -1,0 +1,6 @@
+{
+  "name": "AM Safe & Works",
+  "description": "Industrial bank security equipment, cash safes, strong room doors, and locker cabinets built in Gujranwala, Pakistan.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
