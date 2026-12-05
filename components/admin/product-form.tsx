@@ -64,7 +64,7 @@ function toDraft(product: Product | null, categories: Category[]): Draft {
     name: product.name,
     slug: product.slug,
     categoryId: product.categoryId,
-    modelNumber: product.modelNumber,
+    modelNumber: product.modelNumber ?? "",
     referenceNumber: product.referenceNumber ?? "",
     shortDescription: product.shortDescription,
     description: product.description,

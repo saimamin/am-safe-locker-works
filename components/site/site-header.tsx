@@ -38,7 +38,7 @@ export function SiteHeader({ brandName }: { brandName: string }) {
   }, []);
 
   const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
+    pathname ? (href === "/" ? pathname === "/" : pathname.startsWith(href)) : false;
 
   return (
     <header className="sticky top-0 z-50 pt-3 pb-2 pointer-events-none">
@@ -124,16 +124,14 @@ export function SiteHeader({ brandName }: { brandName: string }) {
               </span>
             </button>
 
-            {/* Desktop Care AI Chatbot Button inside header */}
+            {/* Desktop Emotional Support Companion Button inside header */}
             <button
               type="button"
               onClick={() => window.dispatchEvent(new CustomEvent("am-safe-toggle-ai"))}
-              aria-label="Toggle AI Customer Care Agent"
+              aria-label="Toggle Emotional Support Companion"
               className="hidden lg:inline-flex items-center gap-1.5 rounded-full border border-brass-400/50 bg-navy-950 px-3 py-1.5 text-xs font-bold text-steel-100 shadow-sm transition hover:border-brass-400 hover:bg-navy-900"
             >
               <div className="relative flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-amber-400 via-orange-500 to-amber-600 shadow-sm">
-                <div className="absolute -top-1 left-0.5 h-2 w-1.5 rotate-[-15deg] rounded-tl-sm bg-inherit" />
-                <div className="absolute -top-1 right-0.5 h-2 w-1.5 rotate-[15deg] rounded-tr-sm bg-inherit" />
                 <div className="flex items-center gap-0.5 z-10">
                   <div className="h-1.5 w-1.5 rounded-full bg-navy-950 flex items-center justify-center">
                     <div className="h-0.5 w-0.5 rounded-full bg-white" />
@@ -142,9 +140,9 @@ export function SiteHeader({ brandName }: { brandName: string }) {
                     <div className="h-0.5 w-0.5 rounded-full bg-white" />
                   </div>
                 </div>
-                <div className="absolute bottom-1 h-0.5 w-0.5 rounded-full bg-navy-950 z-10" />
+                <div className="absolute bottom-1.5 h-0.5 w-2 rounded-b-full bg-navy-950 z-10" />
               </div>
-              <span className="text-[11px] font-bold text-brass-300">Care AI</span>
+              <span className="text-[11px] font-bold text-brass-300">Support</span>
             </button>
 
             <button

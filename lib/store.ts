@@ -1,4 +1,4 @@
-import { referenceCategories, referenceProducts } from "./reference-catalog";
+import { catalogCategories as referenceCategories, catalogProducts as referenceProducts } from "./reference-catalog";
 import { storage, StorageUnavailableError } from "./storage";
 import type { Category, Database, Inquiry, Product, ProductInput, SiteSettings } from "./types";
 

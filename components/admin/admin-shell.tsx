@@ -53,7 +53,7 @@ const titles: Record<string, { title: string; kicker: string }> = {
   "/admin/password": { title: "Change Password", kicker: "Account security" },
 };
 
-function SidebarContent({ pathname, onNavigate, onLogout, loggingOut }: { pathname: string; onNavigate?: () => void; onLogout: () => void; loggingOut: boolean }) {
+function SidebarContent({ pathname, onNavigate, onLogout, loggingOut }: { pathname: string | null; onNavigate?: () => void; onLogout: () => void; loggingOut: boolean }) {
   return (
     <div className="flex h-full flex-col bg-gradient-to-b from-navy-900 via-navy-900 to-navy-950 text-white">
       <div className="flex items-center gap-3 border-b border-white/10 px-6 py-6">
@@ -73,7 +73,7 @@ function SidebarContent({ pathname, onNavigate, onLogout, loggingOut }: { pathna
             <div className="space-y-1">
               {group.items.map((item) => {
                 const Icon = item.icon;
-                const active = item.href === "/admin" ? pathname === "/admin" : pathname.startsWith(item.href);
+                const active = pathname ? (item.href === "/admin" ? pathname === "/admin" : pathname.startsWith(item.href)) : false;
                 const external = item.href === "/";
                 const className = `group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-all duration-200 ${
                   active ? "bg-ember-500 text-white shadow-glow" : "text-white/65 hover:bg-white/8 hover:text-white"
@@ -130,7 +130,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
   const toast = useToast();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
-  const current = titles[pathname] || { title: "Admin", kicker: "Console" };
+  const current = (pathname ? titles[pathname] : null) || { title: "Admin", kicker: "Console" };
 
   useEffect(() => setMobileOpen(false), [pathname]);
 

@@ -793,24 +793,23 @@ export function AiAssistPill() {
         ) : null}
       </AnimatePresence>
 
-      {/* Mobile Floating Compressed Cute Fox Chatbot Icon */}
+      {/* Mobile Floating Emotional Support Companion Icon */}
       <div
         ref={pillRef}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        className="pointer-events-auto fixed bottom-5 right-5 z-40 lg:hidden"
+        className="pointer-events-auto fixed bottom-5 right-5 z-40 lg:hidden flex flex-col items-end gap-1.5"
       >
+        <div className="rounded-xl bg-navy-950/90 dark:bg-obsidian-900 px-2.5 py-1 text-[10px] font-extrabold text-brass-300 shadow-lg border border-brass-500/40 backdrop-blur-md animate-pulse">
+          {loading ? "Thinking..." : "Here to help!"}
+        </div>
         <div
           onClick={() => setMode((curr) => (curr === "closed" ? "text" : "closed"))}
           className={`group relative flex h-14 w-14 cursor-pointer items-center justify-center rounded-full bg-gradient-to-br ${gradients[gradientIndex]} shadow-2xl transition-transform hover:scale-110 active:scale-95 border-2 border-white/25`}
-          title="Open AM Safe AI Customer Care"
+          title="Emotional Support Companion"
         >
-          {/* Fox Ears */}
-          <div className="absolute -top-1.5 left-1 h-4 w-3.5 rotate-[-15deg] rounded-tl-md bg-inherit shadow-md" />
-          <div className="absolute -top-1.5 right-1 h-4 w-3.5 rotate-[15deg] rounded-tr-md bg-inherit shadow-md" />
-
           {/* Eyes tracking mouse/gyro */}
-          <div className="flex items-center gap-1.5 z-10">
+          <div className="flex items-center gap-2 z-10">
             <div className="h-3 w-3 rounded-full bg-navy-950 flex items-center justify-center p-0.5">
               <div
                 className="h-1.5 w-1.5 rounded-full bg-white transition-transform duration-75"
@@ -828,13 +827,13 @@ export function AiAssistPill() {
               />
             </div>
           </div>
-          {/* Cute Nose */}
-          <div className="absolute bottom-3 h-1 w-1.5 rounded-full bg-navy-950 z-10" />
+          {/* Cute Smile / Mouth */}
+          <div className="absolute bottom-3.5 h-1 w-3 rounded-b-full bg-navy-950 z-10" />
 
-          {/* Pulse Indicator */}
+          {/* Support Heart Badge */}
           <span className="absolute -top-1 -right-1 flex h-4 w-4">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brass-400 opacity-75" />
-            <span className="relative inline-flex h-4 w-4 rounded-full bg-brass-500 text-[9px] font-bold text-navy-950 items-center justify-center">AI</span>
+            <span className="relative inline-flex h-4 w-4 rounded-full bg-brass-500 text-[9px] font-extrabold text-navy-950 items-center justify-center">♥</span>
           </span>
         </div>
       </div>
