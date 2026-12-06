@@ -4,11 +4,14 @@ import dynamic from "next/dynamic";
 
 function SceneFallback() {
   return (
-    <div className="grid h-full w-full place-items-center" aria-hidden="true">
-      <div className="flex flex-col items-center gap-3">
-        <div className="h-12 w-12 animate-pulse rounded-2xl border border-border bg-surface/40" />
-        <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-muted">Loading 3D scene…</span>
-      </div>
+    <div
+      className="flex h-[460px] w-full flex-col items-center justify-center rounded-2xl border border-navy-800 bg-navy-950 text-center"
+      aria-hidden="true"
+    >
+      <div className="h-12 w-12 animate-pulse rounded-xl border border-brass-400/40 bg-navy-900" />
+      <span className="mt-3 text-[11px] font-bold uppercase tracking-[0.18em] text-brass-300">
+        Initializing 3D Vault Stage…
+      </span>
     </div>
   );
 }

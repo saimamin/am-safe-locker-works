@@ -28,7 +28,7 @@ export default async function AdminDashboardPage() {
     { label: "Total products", value: db.products.length, icon: Package, tone: "text-ember-600 bg-ember-500/10", href: "/admin/products" },
     { label: "Featured", value: db.products.filter((p) => p.featured).length, icon: Sparkles, tone: "text-amber-600 bg-amber-100", href: "/admin/products" },
     { label: "Active", value: db.products.filter((p) => p.active).length, icon: CircleCheck, tone: "text-emerald-600 bg-emerald-100", href: "/admin/products" },
-    { label: "Inquiries", value: db.inquiries.length, icon: MessageSquareText, tone: "text-sky-600 bg-sky-100", href: "/admin/inquiries" },
+    { label: "Inquiries", value: db.inquiries.length, icon: MessageSquareText, tone: "text-steel-700 bg-steel-200", href: "/admin/inquiries" },
   ];
 
   const productNames = new Map(db.products.map((product) => [product.id, product.name]));

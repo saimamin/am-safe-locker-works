@@ -88,7 +88,7 @@ export function Badge({ children, tone = "neutral" }: { children: ReactNode; ton
     neutral: "bg-navy-100 text-navy-700",
     ember: "bg-ember-500/12 text-ember-700",
     green: "bg-emerald-100 text-emerald-700",
-    blue: "bg-sky-100 text-sky-700",
+    blue: "bg-steel-200 text-steel-800",
   };
   return <span className={`inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-bold leading-none ${tones[tone]}`}>{children}</span>;
 }

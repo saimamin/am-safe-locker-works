@@ -135,8 +135,8 @@ export function SettingsForm({ initialSettings }: { initialSettings: SiteSetting
         }
       />
 
-      <div className="mb-5 flex items-start gap-3 rounded-2xl border border-sky-200 bg-sky-50 px-5 py-4 text-sm text-sky-900">
-        <Eye size={18} className="mt-0.5 shrink-0 text-sky-600" />
+      <div className="mb-5 flex items-start gap-3 rounded-2xl border border-steel-300 bg-steel-100 px-5 py-4 text-sm text-navy-950">
+        <Eye size={18} className="mt-0.5 shrink-0 text-steel-700" />
         <p><strong className="font-bold">Live preview:</strong> saved changes appear on the public site immediately. Open the website in another tab to review the result.</p>
       </div>
 
