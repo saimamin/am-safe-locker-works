@@ -21,7 +21,7 @@ export function ProductCard({
         <img
           src={product.image || "/assets/product-safe.svg"}
           alt={product.name}
-          loading="lazy"
+          loading="eager"
           width={1200}
           height={900}
           className="h-full w-full object-contain p-4 transition-transform duration-700 ease-out group-hover:scale-110"
