@@ -92,7 +92,7 @@ const leadership = [
 
 const faqs: FaqItem[] = [
   {
-    question: "What does AM Safe & Works manufacture and provide?",
+    question: "What does AM Safe & Locker Works manufacture and provide?",
     answer:
       "We manufacture Safe Deposit Bank Locker Cabinets, Strong Room Vault Doors, Cash Safes, Biometric & Digital Safes, Fireproof Document Cabinets, Jewellery Vaults, Office Steel Furniture, and Industrial Racking — alongside lock servicing and heavy vault shifting.",
   },
@@ -107,7 +107,7 @@ const faqs: FaqItem[] = [
       "Yes. Our dedicated lock shop fabricates, fits, and services precision mechanical, dual-control, combination, and electronic locking assemblies.",
   },
   {
-    question: "What certifications and credentials does AM Safe & Works hold?",
+    question: "What certifications and credentials does AM Safe & Locker Works hold?",
     answer:
       "We operate as an ISO 9001:2008 Certified manufacturer, GCCI Member (A-63887), and registered taxpayer (NTN J858258-0) in Gujranwala, Pakistan.",
   },
@@ -343,7 +343,7 @@ export default async function HomePage() {
         <section className="section-y gsap-depth-group">
           <div className="container-x">
             <SectionHeading
-              eyebrow="Why AM Safe & Works"
+              eyebrow="Why AM Safe & Locker Works"
               title={
                 <>
                   The difference is in <span className="text-accent-text">how we build.</span>

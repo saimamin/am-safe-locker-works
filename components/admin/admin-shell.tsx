@@ -58,10 +58,10 @@ function SidebarContent({ pathname, onNavigate, onLogout, loggingOut }: { pathna
     <div className="flex h-full flex-col bg-gradient-to-b from-navy-900 via-navy-900 to-navy-950 text-white">
       <div className="flex items-center gap-3 border-b border-white/10 px-6 py-6">
         <div className="flex h-11 w-14 shrink-0 items-center justify-center rounded-xl bg-white p-1.5 shadow-lg">
-          <img src="/assets/logo.png" alt="AM Safe & Works" className="h-full w-full object-contain" />
+          <img src="/assets/logo.png" alt="AM Safe & Locker Works" className="h-full w-full object-contain" />
         </div>
         <div className="min-w-0">
-          <p className="truncate font-display text-sm font-bold leading-tight tracking-tight">AM Safe &amp; Works</p>
+          <p className="truncate font-display text-sm font-bold leading-tight tracking-tight">AM Safe &amp; Locker Works</p>
           <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.2em] text-gold-400">Admin console</p>
         </div>
       </div>

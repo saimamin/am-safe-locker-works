@@ -44,7 +44,7 @@ export const defaultCategories: Category[] = [
 ];
 
 export const defaultSettings: SiteSettings = {
-  brandName: "AM Safe & Works",
+  brandName: "AM Safe & Locker Works",
   tagline: "Secure | Reliable | Trusted",
   heroEyebrow: "Gujranwala · Direct Factory · ISO 9001:2008",
   heroTitle: "Bank Vaults, Safes &",
@@ -53,7 +53,7 @@ export const defaultSettings: SiteSettings = {
     "Direct Gujranwala factory manufacturing for commercial banks, jewellers, offices, and warehouses — bank locker cabinets, strong room doors, fireproof safes, steel furniture, and heavy racking under one roof.",
   aboutTitle: "Built for protection. Backed by craftsmanship.",
   aboutBody:
-    "AM Safe & Works is a Gujranwala-based manufacturer of high-security equipment led by CEO Ahmad Raza and Managing Director Muhammad Mahmood, specializing in bank locker cabinets, strong room doors, cash safes, fireproof vaults, and steel racking.",
+    "AM Safe & Locker Works is a Gujranwala-based manufacturer of high-security equipment led by CEO Ahmad Raza and Managing Director Muhammad Mahmood, specializing in bank locker cabinets, strong room doors, cash safes, fireproof vaults, and steel racking.",
   phones: ["0307-1724246", "0348-4969400", "0300-8094209", "0311-1692800"],
   email: "amsafelockerworks@gmail.com",
   address: "45 N/A Township, Hafizabad Road, Opposite Rose Garden Marriage Hall, Near Alam Chowk Bypass, Gujranwala, Pakistan.",

@@ -9,8 +9,8 @@ const display = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-displa
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
   title: {
-    default: "AM Safe & Works — Bank Security Equipment Manufacturer",
-    template: "%s | AM Safe & Works",
+    default: "AM Safe & Locker Works — Bank Security Equipment Manufacturer",
+    template: "%s | AM Safe & Locker Works",
   },
   description:
     "Manufacturer of bank locker cabinets, cash safes, strong room doors, fireproof safes and office steel furniture. Secure, reliable, trusted — made in Gujranwala, Pakistan.",
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     "Pakistan",
   ],
   openGraph: {
-    title: "AM Safe & Works",
+    title: "AM Safe & Locker Works",
     description:
       "Secure | Reliable | Trusted. Bank security equipment manufactured in Gujranwala, Pakistan.",
     type: "website",
