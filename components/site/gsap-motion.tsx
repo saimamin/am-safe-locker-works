@@ -20,15 +20,13 @@ export function GsapHomeChoreography({ children }: { children: ReactNode }) {
     gsap.registerPlugin(ScrollTrigger);
 
     const ctx = gsap.context(() => {
-      // Hero initial subtle 3D settle without hiding content on slow devices
+      // Hero initial clean vertical settle
       const heroItems = gsap.utils.toArray<HTMLElement>(".gsap-hero-item", root);
       if (heroItems.length) {
         gsap.from(heroItems, {
-          y: 18,
-          rotateX: -4,
-          transformPerspective: 1100,
-          duration: 0.55,
-          stagger: 0.07,
+          y: 16,
+          duration: 0.5,
+          stagger: 0.06,
           ease: "power3.out",
           clearProps: "transform",
         });

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { matchesCategoryFilter } from "@/lib/homepage-catalog";
 import { store } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
@@ -11,9 +12,15 @@ export async function GET(request: Request) {
   const all = await store.listProducts();
   const products = all
     .filter((p) => p.active)
-    .filter((p) => !category || p.categoryId === category || p.slug === category)
+    .filter((p) => !category || matchesCategoryFilter(p.categoryId, category) || p.slug === category)
     .filter((p) => !featured || p.featured)
-    .filter((p) => !q || `${p.name} ${p.shortDescription} ${p.description}`.toLowerCase().includes(q))
+    .filter(
+      (p) =>
+        !q ||
+        `${p.name} ${p.shortDescription} ${p.description} ${p.modelNumber ?? ""}`
+          .toLowerCase()
+          .includes(q),
+    )
     .sort((a, b) => a.sortOrder - b.sortOrder);
   return NextResponse.json({ products });
 }

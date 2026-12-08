@@ -49,7 +49,7 @@ export function LoginForm({ hint }: { hint?: string }) {
         <div className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-ember-500/20 blur-3xl" aria-hidden />
         <div className="relative">
           <div className="inline-flex items-center gap-3 rounded-2xl bg-white p-2.5">
-            <img src="/assets/logo.svg" alt="AM Safe & Locker Works" className="h-9 w-28 object-contain" />
+            <img src="/assets/logo.png" alt="AM Safe & Works" className="h-9 w-28 object-contain" />
           </div>
           <p className="mt-9 font-display text-2xl font-bold leading-tight tracking-tight">Control every part of your site from one place.</p>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-white/60">
@@ -65,7 +65,7 @@ export function LoginForm({ hint }: { hint?: string }) {
       <div className="px-6 py-10 sm:px-10 sm:py-12">
         <div className="mb-8 flex items-center gap-2.5 md:hidden">
           <div className="rounded-xl bg-white p-2 shadow-sm">
-            <img src="/assets/logo.svg" alt="AM Safe & Locker Works" className="h-8 w-24 object-contain" />
+            <img src="/assets/logo.png" alt="AM Safe & Works" className="h-8 w-24 object-contain" />
           </div>
         </div>
         <p className="eyebrow">Restricted access</p>

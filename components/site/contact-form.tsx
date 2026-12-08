@@ -177,13 +177,13 @@ export function ContactForm({
         ) : (
           <>
             <Send className="h-4 w-4" aria-hidden="true" />
-            {productId ? "Request a Quote" : "Send Inquiry"}
+            {productId ? "Inquire About This Model" : "Send Inquiry"}
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </>
         )}
       </button>
       <p className="mt-4 text-center text-xs text-muted">
-        No obligation — we will confirm details and pricing with you directly.
+        Direct workshop response from our Gujranwala engineering team.
       </p>
     </form>
   );

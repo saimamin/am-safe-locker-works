@@ -113,19 +113,19 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               <p className="mt-5 text-base leading-relaxed text-muted">{product.shortDescription}</p>
 
               <div className="mt-8 flex flex-wrap gap-3">
-                <a href="#quote" className="btn-primary">
-                  Request a Quote
+                <a href="#inquiry" className="btn-primary">
+                  Inquire About Model
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </a>
-                <a href={telHref(db.settings.phones[0] ?? "03071724246")} className="btn-ghost !border-border !text-foreground hover:!border-border">
+                <a href={telHref(db.settings.phones[0] ?? "03071724246")} className="btn-ghost">
                   <Phone className="h-4 w-4" aria-hidden="true" />
-                  Call us
+                  Call Workshop
                 </a>
                 <a
                   href={whatsappHref(db.settings.whatsapp)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-border px-6 py-3.5 text-sm font-bold text-foreground transition-all hover:border-border hover:bg-surface"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-border px-6 py-3.5 text-sm font-bold text-foreground transition-all hover:border-accent hover:bg-surface"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   WhatsApp
@@ -172,33 +172,33 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             <span className="eyebrow">Product overview</span>
             <h2 className="mt-3 font-display text-2xl font-bold text-foreground">Description</h2>
             <p className="mt-4 text-base leading-relaxed text-muted">{product.description}</p>
-            <div className="mt-7 flex items-start gap-3 rounded-2xl bg-surface p-5">
+            <div className="mt-7 flex items-start gap-3 rounded-2xl bg-background p-5">
               <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-accent-text" aria-hidden="true" />
               <p className="text-sm leading-relaxed text-muted">
                 Manufactured in our own workshop in Gujranwala to customer specifications.
-                Contact us for sizing, locking options and current pricing.
+                Contact our engineers for custom sizing and locking options.
               </p>
             </div>
           </div>
         </Reveal>
       </div>
 
-      {/* Quote form */}
-      <section id="quote" className="section-y bg-surface/60">
+      {/* Inquiry form */}
+      <section id="inquiry" className="section-y bg-surface/60">
         <div className="container-x grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
           <SectionHeading
-            eyebrow="Get a quote"
+            eyebrow="Direct specification"
             title={
               <>
                 Interested in the <span className="text-accent-text">{product.name}?</span>
               </>
             }
-            description="Tell us your requirements and we will get back to you with options and pricing."
+            description="Share your dimensions, delivery city, and lock preferences with our workshop team."
           />
           <ContactForm
             productId={product.id}
             productName={product.name}
-            heading="Request a Quote"
+            heading="Send Specification Inquiry"
             subheading="Name, phone and a short message are all we need to start."
           />
         </div>

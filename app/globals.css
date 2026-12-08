@@ -3,27 +3,40 @@
 @tailwind utilities;
 
 :root {
-  --font-body: "Manrope", system-ui, sans-serif;
-  --font-display: "Sora", "Manrope", system-ui, sans-serif;
-  --bg: 246 245 242;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  /* Light mode: Steel Grey surface tint + Deep Navy text + Brass accent */
+  --bg: 244 245 247;
   --surface: 255 255 255;
-  --foreground: 8 19 42;
-  --muted-color: 69 83 107;
-  --border: 217 222 233;
-  --accent: 184 134 11;
+  --foreground: 15 35 71;
+  --muted-color: 75 85 99;
+  --border: 209 213 219;
+  --accent: 200 148 34;
   --accent-strong: 143 95 13;
   --accent-text: 143 95 13;
 }
 
 .dark {
-  --bg: 8 19 42;
-  --surface: 16 31 61;
-  --foreground: 238 243 251;
-  --muted-color: 155 177 212;
-  --border: 155 177 212;
-  --accent: 240 180 41;
-  --accent-strong: 217 154 28;
-  --accent-text: 240 180 41;
+  /* Full Pitch Black theme with Steel Grey neutrals, Deep Navy accents & Brass Gold */
+  --bg: 0 0 0;
+  --surface: 14 14 16;
+  --foreground: 244 244 246;
+  --muted-color: 156 163 175;
+  --border: 46 50 58;
+  --accent: 238 185 62;
+  --accent-strong: 200 148 34;
+  --accent-text: 246 205 95;
+}
+
+.light {
+  --bg: 244 245 247;
+  --surface: 255 255 255;
+  --foreground: 15 35 71;
+  --muted-color: 75 85 99;
+  --border: 209 213 219;
+  --accent: 200 148 34;
+  --accent-strong: 143 95 13;
+  --accent-text: 143 95 13;
 }
 
 @layer base {
@@ -32,54 +45,47 @@
   }
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
   }
   body {
     @apply bg-background text-foreground antialiased;
     font-family: var(--font-body);
-    overflow-x: hidden;
+    overflow-x: clip;
   }
   ::selection {
     background: rgb(var(--accent));
-    color: #08132a;
+    color: #000000;
   }
   h1, h2, h3, h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.035em;
+    letter-spacing: -0.02em;
   }
   input, textarea, select, button {
     font: inherit;
   }
 }
 
-.light {
-  --bg: 246 245 242;
-  --surface: 255 255 255;
-  --foreground: 8 19 42;
-  --muted-color: 69 83 107;
-  --border: 217 222 233;
-  --accent: 184 134 11;
-  --accent-strong: 143 95 13;
-  --accent-text: 143 95 13;
-}
-
 @layer components {
   .container-x {
-    @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12;
+    @apply mx-auto w-full max-w-[1320px] px-4 sm:px-8 lg:px-12;
   }
   .section-y {
-    @apply py-20 sm:py-24 lg:py-32;
+    @apply py-16 sm:py-24 lg:py-28;
   }
   .eyebrow {
-    @apply inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.24em] text-accent-text;
+    @apply inline-flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-accent-text sm:tracking-[0.2em];
   }
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-accent px-7 py-3.5 text-sm font-bold text-[#08132a] shadow-glow transition-all duration-300 hover:-translate-y-0.5 hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-accent px-6 py-3.5 text-sm font-bold text-[#071124] shadow-glow transition-all duration-300 hover:-translate-y-0.5 hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
+  }
+  .btn-navy {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-navy-900 px-6 py-3.5 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-navy-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
   }
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-border px-7 py-3.5 text-sm font-bold text-foreground transition-all duration-300 hover:border-accent hover:bg-accent/10;
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-border bg-surface/60 px-6 py-3.5 text-sm font-bold text-foreground transition-all duration-300 hover:border-accent hover:bg-accent/10;
   }
   .card-surface {
-    @apply rounded-3xl border border-border bg-surface shadow-[0_10px_40px_-28px_rgba(8,19,42,0.45)];
+    @apply rounded-3xl border border-border bg-surface shadow-[0_10px_36px_-26px_rgba(0,0,0,0.45)];
   }
   .text-balance {
     text-wrap: balance;
@@ -88,7 +94,7 @@
 
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: rgb(var(--bg)); }
-::-webkit-scrollbar-thumb { background: rgb(var(--muted)); border-radius: 999px; border: 2px solid rgb(var(--bg)); }
+::-webkit-scrollbar-thumb { background: rgb(var(--muted-color)); border-radius: 999px; border: 2px solid rgb(var(--bg)); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

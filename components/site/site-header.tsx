@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
+import { SupportCompanion } from "./support-companion";
 import { ThemeToggle } from "./theme-toggle";
 
 const navLinks = [
@@ -33,82 +34,125 @@ export function SiteHeader({ brandName }: { brandName: string }) {
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   return (
-    <header
-      className={`sticky top-0 z-50 border-b transition-all duration-300 ${
-        scrolled
-          ? "border-border bg-background/95 shadow-[0_10px_30px_-24px_rgba(8,19,42,0.7)]"
-          : "border-transparent bg-background/80"
-      } backdrop-blur-xl`}
-    >
-      <div className="container-x flex h-[72px] items-center justify-between gap-6 lg:h-[84px]">
-        <Link href="/" className="group flex shrink-0 items-center gap-3" aria-label={`${brandName} — home`}>
-          <span className="rounded-xl bg-surface px-2.5 py-1.5 shadow-sm ring-1 ring-navy-100 transition-transform duration-300 group-hover:-translate-y-0.5">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/assets/logo.svg" alt={brandName} className="h-8 w-auto sm:h-9" />
-          </span>
-        </Link>
-
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Main navigation">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={`relative rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
-                isActive(link.href)
-                  ? "text-foreground"
-                  : "text-muted hover:text-foreground"
-              }`}
-            >
-              {link.label}
-              {isActive(link.href) ? (
-                <span className="absolute inset-x-4 -bottom-0.5 h-0.5 rounded-full bg-gold-500" />
-              ) : null}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="flex items-center gap-2">
-          <ThemeToggle />
-          <Link href="/contact" className="btn-primary !px-5 !py-2.5 !text-xs sm:!px-6 sm:!text-sm">
-            Get a Quote
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-          <button
-            type="button"
-            onClick={() => setMenuOpen((value) => !value)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:border-border md:hidden"
-            aria-expanded={menuOpen}
-            aria-controls="mobile-navigation"
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-          >
-            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
-        </div>
-      </div>
-
-      {menuOpen ? (
-        <nav
-          id="mobile-navigation"
-          className="border-t border-border bg-background md:hidden"
-          aria-label="Mobile navigation"
+    <header className="pointer-events-none sticky top-0 z-50 bg-gradient-to-b from-background/90 via-background/45 to-transparent px-3 pb-2 pt-2.5 sm:px-6 sm:pb-3 sm:pt-3.5 lg:px-8">
+      <div className="mx-auto w-full max-w-[1260px]">
+        <div
+          data-testid="site-header-bar"
+          className={`pointer-events-auto relative flex h-[58px] items-center justify-between gap-2 rounded-full border px-2.5 backdrop-blur-2xl transition-all duration-300 sm:h-[72px] sm:gap-3 sm:px-4 lg:h-[76px] lg:px-5 ${
+            scrolled
+              ? "border-border/90 bg-surface/95 shadow-[0_20px_48px_-18px_rgba(15,35,71,0.28),0_4px_12px_rgba(15,35,71,0.06)] ring-1 ring-inset ring-white/80 dark:border-gold-500/35 dark:bg-[#090a0d]/95 dark:shadow-[0_24px_56px_-16px_rgba(0,0,0,0.95)] dark:ring-white/[0.08]"
+              : "border-border/75 bg-surface/85 shadow-[0_12px_34px_-16px_rgba(15,35,71,0.18),0_2px_6px_rgba(15,35,71,0.04)] ring-1 ring-inset ring-white/70 dark:border-steel-700/75 dark:bg-[#0b0c10]/85 dark:shadow-[0_18px_42px_-16px_rgba(0,0,0,0.88)] dark:ring-white/[0.06]"
+          }`}
         >
-          <div className="container-x flex flex-col py-4">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setMenuOpen(false)}
-                className={`flex items-center justify-between border-b border-border/70 py-3 font-display text-lg font-semibold ${
-                  isActive(link.href) ? "text-accent-text" : "text-foreground"
-                }`}
-              >
-                {link.label}
-                <ArrowUpRight className="h-4 w-4 opacity-50" aria-hidden="true" />
-              </Link>
-            ))}
+          {/* Subtle top machined-brass specular highlight along pill rim */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-10 top-0 h-px rounded-full bg-gradient-to-r from-transparent via-gold-400/75 to-transparent sm:inset-x-14"
+          />
+
+          <Link
+            href="/"
+            className="group flex min-w-0 shrink items-center gap-2.5 pr-1 sm:gap-3"
+            aria-label={`${brandName} — home`}
+          >
+            <span className="flex h-10 w-12 shrink-0 items-center justify-center rounded-full border border-border/80 bg-white px-2 py-1 shadow-sm ring-1 ring-black/[0.04] transition-transform duration-300 group-hover:-translate-y-0.5 sm:h-11 sm:w-14">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/assets/logo.png"
+                alt={brandName}
+                className="h-full w-auto object-contain"
+              />
+            </span>
+            <span className="truncate font-display text-[13px] font-bold tracking-tight text-foreground sm:text-sm lg:text-base">
+              {brandName}
+            </span>
+          </Link>
+
+          <nav
+            className="hidden items-center gap-1 rounded-full border border-border/70 bg-background/70 p-1 shadow-[inset_0_1px_2px_rgba(15,35,71,0.06)] dark:border-white/[0.08] dark:bg-white/[0.03] md:flex"
+            aria-label="Main navigation"
+          >
+            {navLinks.map((link) => {
+              const active = isActive(link.href);
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`relative whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-semibold transition-all duration-200 lg:px-4 ${
+                    active
+                      ? "bg-surface text-foreground shadow-[0_2px_8px_-2px_rgba(15,35,71,0.16)] dark:bg-navy-900 dark:text-white"
+                      : "text-muted hover:bg-surface/60 hover:text-foreground dark:hover:bg-white/[0.05]"
+                  }`}
+                >
+                  {link.label}
+                  {active ? (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-4 bottom-0.5 h-[2px] rounded-full bg-gold-500"
+                    />
+                  ) : null}
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
+            <SupportCompanion variant="header" />
+            <ThemeToggle />
+            <Link
+              href="/shop"
+              className="btn-navy hidden !px-5 !py-2.5 !text-sm shadow-sm lg:inline-flex"
+            >
+              Browse Range
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <button
+              type="button"
+              onClick={() => setMenuOpen((value) => !value)}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background/80 text-foreground transition-colors hover:border-accent md:hidden"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-navigation"
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+            >
+              {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
           </div>
-        </nav>
-      ) : null}
+        </div>
+
+        {menuOpen ? (
+          <nav
+            id="mobile-navigation"
+            className="pointer-events-auto mt-2.5 overflow-hidden rounded-[26px] border border-border/90 bg-surface/95 p-3 shadow-[0_24px_54px_-16px_rgba(15,35,71,0.34)] ring-1 ring-inset ring-white/70 backdrop-blur-2xl dark:border-steel-700/80 dark:bg-[#0b0c10]/95 dark:shadow-[0_24px_60px_-12px_rgba(0,0,0,0.95)] dark:ring-white/[0.07] md:hidden"
+            aria-label="Mobile navigation"
+          >
+            <div className="flex flex-col gap-1.5">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMenuOpen(false)}
+                  className={`flex items-center justify-between rounded-full px-5 py-3 font-display text-base font-semibold transition-colors ${
+                    isActive(link.href)
+                      ? "bg-background text-accent-text dark:bg-navy-900/70"
+                      : "text-foreground hover:bg-background/70"
+                  }`}
+                >
+                  {link.label}
+                  <ArrowUpRight className="h-4 w-4 opacity-50" aria-hidden="true" />
+                </Link>
+              ))}
+              <Link
+                href="/shop"
+                onClick={() => setMenuOpen(false)}
+                className="btn-navy mt-1.5 w-full justify-center !rounded-full !py-3"
+              >
+                Browse Full Range
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </nav>
+        ) : null}
+      </div>
     </header>
   );
 }

@@ -17,12 +17,24 @@ const FALLBACK_CATEGORY_IMAGE: Record<string, string> = {
   "bank-range": "/products/10-FOR-WEB-02.jpg",
   "steel-locker-fire-proof": "/products/30-FOR-WEB-01.jpg",
   "electronic-lockers": "/products/27-FOR-WEB-01.jpg",
-  doors: "/products/am-safe-heavy-duty-strong-room-door-with-folding-grill-1.jpg",
+  doors: "/products/hussainsafe-product-heavy-duty-strong-room-door-with-folding-grill-1.jpg",
   "floor-drop-safe": "/products/35-FOR-WEB.jpg",
-  "jewellery-lockers": "/products/am-safe-jewellery-safe-1.jpg",
-  "office-range": "/products/am-safe-fireproof-file-cabinet-for-office-2.jpg",
-  "safe-locks": "/products/am-safe-biometric-fingerprint-lock-system.jpg",
+  "jewellery-lockers": "/products/hussainsafe-product-jewellery-safe-1.jpg",
+  "office-range": "/products/hussainsafe-product-fireproof-file-cabinet-for-office-2.jpg",
+  "safe-locks": "/products/hussainsafe-product-biometric-fingerprint-lock-system.jpg",
   "steel-shelf-rack": "/products/19-FOR-WEB-01.jpg",
+};
+
+export const MAIN_CATEGORY_TITLES: Record<string, string> = {
+  "bank-range": "Bank Lockers",
+  "steel-locker-fire-proof": "Fireproof Safes",
+  "electronic-lockers": "Biometric & Digital Safes",
+  doors: "Strong Room Doors",
+  "floor-drop-safe": "Cash Safes",
+  "jewellery-lockers": "Jewellery Safes",
+  "office-range": "Office Steel Furniture",
+  "safe-locks": "Safe Locks",
+  "steel-shelf-rack": "Steel Racks",
 };
 
 export interface ConsolidatedCategory {
@@ -83,7 +95,7 @@ export const WHAT_WE_PROVIDE_PILLARS: ProvidePillar[] = [
       "Fireproof 2/3/4-drawer file cabinets & staff lockers",
       "Boltless pallet shelving, mobile compactors & retail racks",
     ],
-    image: "/products/am-safe-jewellery-safe-1.jpg",
+    image: "/products/hussainsafe-product-jewellery-safe-1.jpg",
     href: "/shop?category=jewellery-lockers",
     ctaLabel: "Commercial & Racks",
   },
@@ -98,9 +110,9 @@ export const WHAT_WE_PROVIDE_PILLARS: ProvidePillar[] = [
       "Custom steel gauge, dimensions & powder-coat builds",
       "Nationwide delivery, safe repair & heavy vault shifting",
     ],
-    image: "/products/am-safe-biometric-fingerprint-lock-system.jpg",
-    href: "/services",
-    ctaLabel: "Workshop Services",
+    image: "/products/hussainsafe-product-biometric-fingerprint-lock-system.jpg",
+    href: "/about",
+    ctaLabel: "Workshop & Capability",
   },
 ];
 
@@ -128,7 +140,16 @@ export function isLegacySeedCategory(categoryId: string): boolean {
 }
 
 export function resolveCanonicalCategoryId(categoryId: string): string {
-  return LEGACY_CATEGORY_MAP[categoryId] ?? categoryId;
+  const cleaned = categoryId.replace(/^ref-/, "").toLowerCase();
+  return LEGACY_CATEGORY_MAP[cleaned] ?? LEGACY_CATEGORY_MAP[categoryId] ?? cleaned;
+}
+
+export function matchesCategoryFilter(
+  productCategoryId: string,
+  filterValue: string,
+): boolean {
+  if (!filterValue || filterValue === "all") return true;
+  return resolveCanonicalCategoryId(productCategoryId) === resolveCanonicalCategoryId(filterValue);
 }
 
 export function consolidateHomepageCategories(
@@ -139,8 +160,8 @@ export function consolidateHomepageCategories(
   const countByCanonicalId = new Map<string, number>();
 
   for (const product of activeProducts) {
-    const targetId = resolveCanonicalCategoryId(product.categoryId);
-    countByCanonicalId.set(targetId, (countByCanonicalId.get(targetId) ?? 0) + 1);
+    const key = resolveCanonicalCategoryId(product.categoryId);
+    countByCanonicalId.set(key, (countByCanonicalId.get(key) ?? 0) + 1);
   }
 
   const canonicalCategories = categories.filter((c) => !isLegacySeedCategory(c.id));
@@ -148,20 +169,25 @@ export function consolidateHomepageCategories(
   const result: ConsolidatedCategory[] = [];
 
   for (const cat of canonicalCategories) {
-    if (seen.has(cat.id)) continue;
-    seen.add(cat.id);
+    const key = resolveCanonicalCategoryId(cat.id);
+    if (seen.has(key)) continue;
+    seen.add(key);
 
     const resolvedImage =
       cat.image && !cat.image.endsWith(".svg")
         ? cat.image
-        : FALLBACK_CATEGORY_IMAGE[cat.id] ?? "/products/30-FOR-WEB-01.jpg";
+        : FALLBACK_CATEGORY_IMAGE[key] ??
+          FALLBACK_CATEGORY_IMAGE[cat.slug] ??
+          "/products/30-FOR-WEB-01.jpg";
 
     result.push({
       category: {
         ...cat,
+        id: key,
+        name: MAIN_CATEGORY_TITLES[key] ?? cat.name,
         image: resolvedImage,
       },
-      count: countByCanonicalId.get(cat.id) ?? 0,
+      count: countByCanonicalId.get(key) ?? 0,
     });
   }
 
@@ -176,17 +202,19 @@ export function selectHomepageFeaturedProducts(
   const consolidatedCats = consolidateHomepageCategories(categories, activeProducts).map(
     (item) => item.category,
   );
-  const catById = new Map(consolidatedCats.map((c) => [c.id, c]));
+  const catByKey = new Map(consolidatedCats.map((c) => [c.id, c]));
 
   // Prefer real-photo featured products first so SVG seed stubs never crowd out photography.
   const featuredReal = activeProducts.filter(
     (p) => p.featured && !p.image.endsWith(".svg"),
   );
 
-  const normalizedFeatured = featuredReal.map((p) => {
-    const canonicalCatId = resolveCanonicalCategoryId(p.categoryId);
-    return catById.has(canonicalCatId) ? { ...p, categoryId: canonicalCatId } : p;
-  });
+  const normalizeProductCategory = (p: Product): Product => {
+    const key = resolveCanonicalCategoryId(p.categoryId);
+    return catByKey.has(key) ? { ...p, categoryId: key } : p;
+  };
+
+  const normalizedFeatured = featuredReal.map(normalizeProductCategory);
 
   if (normalizedFeatured.length >= 6) {
     return {
@@ -195,14 +223,29 @@ export function selectHomepageFeaturedProducts(
     };
   }
 
+  // Pick a diverse spread of up to 8 real-photo products across consolidated categories.
   const pickedIds = new Set(normalizedFeatured.map((p) => p.id));
-  const fallbackReal = activeProducts
-    .filter((p) => !pickedIds.has(p.id) && !p.image.endsWith(".svg"))
-    .slice(0, 8 - normalizedFeatured.length)
-    .map((p) => {
-      const canonicalCatId = resolveCanonicalCategoryId(p.categoryId);
-      return catById.has(canonicalCatId) ? { ...p, categoryId: canonicalCatId } : p;
-    });
+  const seenCats = new Set(normalizedFeatured.map((p) => p.categoryId));
+  const fallbackReal: Product[] = [];
+
+  for (const raw of activeProducts) {
+    if (pickedIds.has(raw.id) || raw.image.endsWith(".svg")) continue;
+    const p = normalizeProductCategory(raw);
+    if (!seenCats.has(p.categoryId)) {
+      seenCats.add(p.categoryId);
+      pickedIds.add(p.id);
+      fallbackReal.push(p);
+      if (normalizedFeatured.length + fallbackReal.length >= 8) break;
+    }
+  }
+
+  for (const raw of activeProducts) {
+    if (normalizedFeatured.length + fallbackReal.length >= 8) break;
+    if (pickedIds.has(raw.id) || raw.image.endsWith(".svg")) continue;
+    const p = normalizeProductCategory(raw);
+    pickedIds.add(p.id);
+    fallbackReal.push(p);
+  }
 
   return {
     products: [...normalizedFeatured, ...fallbackReal],

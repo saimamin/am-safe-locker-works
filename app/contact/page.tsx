@@ -44,8 +44,7 @@ export default async function ContactPage() {
               Let&apos;s talk about <span className="text-accent-text">your security.</span>
             </h1>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-              Call us, send a message, or fill in the form. We will discuss your requirements and
-              share a quote — no obligation.
+              Call us, send a message on WhatsApp, or submit your equipment requirements below.
             </p>
           </Reveal>
         </div>

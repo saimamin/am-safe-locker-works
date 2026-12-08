@@ -3,6 +3,7 @@ import { describe, it } from "node:test";
 import {
   computeVaultKinematics,
   consolidateHomepageCategories,
+  matchesCategoryFilter,
   resolveCanonicalCategoryId,
   selectHomepageFeaturedProducts,
   WHAT_WE_PROVIDE_PILLARS,
@@ -25,14 +26,14 @@ const mockCategories: Category[] = [
     image: "/assets/product-safe.svg",
   },
   {
-    id: "bank-range",
+    id: "ref-bank-range",
     name: "Heavy Duty Bank Lockers",
     slug: "bank-range",
     description: "Vault banks",
-    image: "/products/10-FOR-WEB-02.jpg",
+    image: "/assets/product-locker.svg",
   },
   {
-    id: "floor-drop-safe",
+    id: "ref-floor-drop-safe",
     name: "Cash & Floor Drop Safes",
     slug: "floor-drop-safe",
     description: "Cash safes",
@@ -44,7 +45,8 @@ const makeProduct = (overrides: Partial<Product>): Product => ({
   id: "p1",
   name: "Test Safe",
   slug: "test-safe",
-  categoryId: "bank-range",
+  categoryId: "ref-bank-range",
+  modelNumber: "",
   image: "/products/10-FOR-WEB-02.jpg",
   gallery: ["/products/10-FOR-WEB-02.jpg"],
   shortDescription: "Short",
@@ -62,25 +64,35 @@ const makeProduct = (overrides: Partial<Product>): Product => ({
 });
 
 describe("homepage-catalog consolidation", () => {
-  it("maps legacy seed categories to canonical categories", () => {
+  it("maps legacy seed categories and ref-prefixed IDs to canonical categories", () => {
     assert.equal(resolveCanonicalCategoryId("bank-lockers"), "bank-range");
+    assert.equal(resolveCanonicalCategoryId("ref-bank-range"), "bank-range");
     assert.equal(resolveCanonicalCategoryId("cash-safes"), "floor-drop-safe");
     assert.equal(resolveCanonicalCategoryId("doors"), "doors");
+  });
+
+  it("matches URL slug filters against legacy and ref-prefixed category IDs", () => {
+    assert.equal(matchesCategoryFilter("ref-bank-range", "bank-range"), true);
+    assert.equal(matchesCategoryFilter("bank-lockers", "bank-range"), true);
+    assert.equal(matchesCategoryFilter("ref-doors", "bank-range"), false);
   });
 
   it("removes legacy SVG duplicate categories and merges active counts", () => {
     const products: Product[] = [
       makeProduct({ id: "l1", categoryId: "bank-lockers", image: "/assets/product-safe.svg" }),
-      makeProduct({ id: "r1", categoryId: "bank-range" }),
-      makeProduct({ id: "r2", categoryId: "bank-range", active: false }),
+      makeProduct({ id: "r1", categoryId: "ref-bank-range" }),
+      makeProduct({ id: "r2", categoryId: "ref-bank-range", active: false }),
       makeProduct({ id: "c1", categoryId: "cash-safes", image: "/assets/product-safe.svg" }),
     ];
 
     const consolidated = consolidateHomepageCategories(mockCategories, products);
     assert.equal(consolidated.length, 2);
     assert.equal(consolidated[0].category.id, "bank-range");
+    assert.equal(consolidated[0].category.name, "Bank Lockers");
     assert.equal(consolidated[0].count, 2);
+    assert.equal(consolidated[0].category.image.endsWith(".svg"), false);
     assert.equal(consolidated[1].category.id, "floor-drop-safe");
+    assert.equal(consolidated[1].category.name, "Cash Safes");
     assert.equal(consolidated[1].count, 1);
   });
 
@@ -94,7 +106,7 @@ describe("homepage-catalog consolidation", () => {
       }),
       makeProduct({
         id: "real-featured",
-        categoryId: "bank-range",
+        categoryId: "ref-bank-range",
         image: "/products/10-FOR-WEB-02.jpg",
         featured: true,
       }),

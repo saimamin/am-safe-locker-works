@@ -28,30 +28,35 @@ export function ParallaxCollage() {
           style={{ y: imageY, scale: imageScale }}
           className="absolute -top-[10%] left-0 h-[120%] w-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-surface/90 via-navy-950/60 to-navy-950/20" aria-hidden="true" />
+        <div
+          className="absolute inset-0 bg-gradient-to-r from-[#000000]/92 via-[#071124]/78 to-[#000000]/40"
+          aria-hidden="true"
+        />
 
         <div className="container-x relative flex h-full items-center">
           <div className="max-w-2xl">
-            <span className="eyebrow !text-accent-text">
+            <span className="eyebrow !text-gold-300">
               <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />
-              Our manufacturing range
+              Gujranwala Manufacturing Floor
             </span>
-            <h2 className="mt-5 font-display text-4xl font-bold leading-[1.05] text-foreground text-balance sm:text-5xl lg:text-6xl">
+            <h2 className="mt-5 font-display text-3xl font-bold leading-[1.08] text-white text-balance sm:text-5xl">
               Made in our workshop.{" "}
-              <span className="text-accent-text">Built for yours.</span>
+              <span className="text-gold-400">Built for yours.</span>
             </h2>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-              From bank locker cabinets and cash safes to strong room doors, fireproof safes
-              and steel furniture — every product is manufactured to customer specifications
-              with our own machinery and in-house lock shop.
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-steel-200 sm:text-lg">
+              From bank locker cabinets and strong room doors to fireproof safes, jewellery vaults,
+              and steel racking — fabricated to your dimensions with our own machinery and lock shop.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/shop" className="btn-primary">
-                Browse all products
+                Browse Equipment
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
-              <Link href="/contact" className="btn-ghost">
-                Request a custom build
+              <Link
+                href="/contact"
+                className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/30 bg-black/50 px-6 py-3.5 text-sm font-bold text-white transition-all hover:border-gold-400 hover:bg-black/80"
+              >
+                Talk to Our Engineers
               </Link>
             </div>
           </div>

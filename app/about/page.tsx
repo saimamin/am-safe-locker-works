@@ -101,16 +101,80 @@ export default async function AboutPage() {
                 equipment and provide total protection solutions for our customers.
               </p>
               <p className="mt-4 text-sm leading-relaxed text-muted">
-                AM Safe &amp; Locker Works is a sole proprietorship owned by Mr. Ahmad Raza Mehmood,
-                operating from Gujranwala and serving banks, businesses and commercial customers.
+                The company is led by Chief Executive Officer <strong className="text-foreground">Ahmad Raza</strong> and
+                Managing Director <strong className="text-foreground">Muhammad Mahmood</strong>, operating from
+                Gujranwala and serving banks, jewellers, businesses, and commercial customers across Pakistan.
               </p>
             </Reveal>
           </div>
         </div>
       </section>
 
-      {/* Quality */}
+      {/* Leadership Cards */}
       <section className="section-y bg-surface/60">
+        <div className="container-x">
+          <SectionHeading
+            eyebrow="Executive Leadership"
+            title={
+              <>
+                Hands-on direction from <span className="text-accent-text">steel to installation.</span>
+              </>
+            }
+            description="Every unit fabricated inside our Gujranwala workshop carries direct executive oversight."
+            align="center"
+          />
+          <div className="mt-12 grid gap-6 md:grid-cols-2">
+            {[
+              {
+                name: "Ahmad Raza",
+                role: "Chief Executive Officer (CEO)",
+                initials: "AR",
+                summary:
+                  "Oversees manufacturing strategy, banking sector partnerships, and ISO 9001:2008 quality standards across safe and locker production lines.",
+              },
+              {
+                name: "Muhammad Mahmood",
+                role: "Managing Director",
+                initials: "MM",
+                summary:
+                  "Directs workshop engineering, custom vault fabrication, in-house lock smithing, and nationwide installation crews.",
+              },
+            ].map((leader) => (
+              <div
+                key={leader.name}
+                className="card-surface flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:p-8"
+              >
+                <div
+                  className="relative flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-accent/40 bg-gradient-to-br from-navy-900 via-steel-800 to-black text-white shadow-lg"
+                  aria-hidden="true"
+                >
+                  <svg viewBox="0 0 80 80" className="h-20 w-20 opacity-90">
+                    <circle cx="40" cy="28" r="13" fill="rgba(224,159,29,0.25)" stroke="#eeb93e" strokeWidth="2" />
+                    <path
+                      d="M16 70c2-14 12-22 24-22s22 8 24 22"
+                      fill="rgba(224,159,29,0.18)"
+                      stroke="#eeb93e"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                  <span className="absolute bottom-2 right-2 rounded-md bg-black/80 px-1.5 py-0.5 font-mono text-[10px] font-bold text-gold-300">
+                    {leader.initials}
+                  </span>
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-accent-text">{leader.role}</p>
+                  <h3 className="mt-1.5 font-display text-2xl font-bold text-foreground">{leader.name}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">{leader.summary}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Quality */}
+      <section className="section-y">
         <div className="container-x">
           <SectionHeading
             eyebrow="Quality & capability"
@@ -139,7 +203,7 @@ export default async function AboutPage() {
       </section>
 
       {/* Security and cost effectiveness */}
-      <section className="section-y relative overflow-hidden bg-background text-foreground">
+      <section className="section-y relative overflow-hidden bg-surface/60 text-foreground">
         <div className="container-x relative grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
             <SectionHeading
@@ -150,7 +214,7 @@ export default async function AboutPage() {
                   Real protection, <span className="text-accent-text">without the markup.</span>
                 </>
               }
-              description="We manufacture directly and service our own locking components, so customers get dependable security equipment at competitive cost."
+              description="We manufacture directly and service our own locking components, so customers get dependable security equipment at factory-direct value."
             />
             <Reveal delay={0.08}>
               <ul className="mt-9 space-y-4">
@@ -171,7 +235,7 @@ export default async function AboutPage() {
             </Reveal>
           </div>
           <Reveal delay={0.15}>
-            <div className="relative rounded-3xl border border-border/10 bg-surface/[0.04] p-8 backdrop-blur sm:p-10">
+            <div className="relative rounded-3xl border border-border bg-surface p-8 sm:p-10">
               <KeyRound className="h-10 w-10 text-accent-text" aria-hidden="true" />
               <p className="mt-7 font-display text-2xl font-bold leading-snug">
                 Precision locks, made and maintained in-house.
@@ -213,7 +277,7 @@ export default async function AboutPage() {
                   })}
                   <div className="flex items-center gap-4 px-5 py-4">
                     <UserRound className="h-5 w-5 shrink-0 text-accent-text" aria-hidden="true" />
-                    <dd className="text-sm font-bold text-foreground">Owner: Mr. Ahmad Raza Mehmood (sole proprietor)</dd>
+                    <dd className="text-sm font-bold text-foreground">CEO: Ahmad Raza · MD: Muhammad Mahmood</dd>
                   </div>
                   <div className="flex items-center gap-4 px-5 py-4">
                     <Building2 className="h-5 w-5 shrink-0 text-accent-text" aria-hidden="true" />
@@ -286,7 +350,7 @@ export default async function AboutPage() {
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <Link href="/contact" className="btn-primary">
-                Get a Quote <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                Contact Workshop <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link href="/shop" className="btn-ghost">View products</Link>
             </div>

@@ -44,9 +44,9 @@ export default async function ShopPage({
             <div className="mt-7 flex flex-wrap items-center gap-2 text-sm text-muted">
               <span>Made in Gujranwala</span>
               <ArrowRight className="h-3.5 w-3.5 text-accent-text" aria-hidden="true" />
-              <span>Custom options available</span>
+              <span>Custom dimensions &amp; locks</span>
               <ArrowRight className="h-3.5 w-3.5 text-accent-text" aria-hidden="true" />
-              <span>Quote on request</span>
+              <span>Direct factory supply</span>
             </div>
           </Reveal>
         </div>

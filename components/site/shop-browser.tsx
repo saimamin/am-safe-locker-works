@@ -3,6 +3,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 import type { Category, Product } from "@/lib/types";
+import {
+  consolidateHomepageCategories,
+  matchesCategoryFilter,
+} from "@/lib/homepage-catalog";
 import { ProductCard } from "./product-card";
 
 type SortKey = "featured" | "name-asc" | "name-desc";
@@ -25,6 +29,11 @@ export function ShopBrowser({
   const [products, setProducts] = useState<Product[]>(initialProducts);
   const [loading, setLoading] = useState(false);
   const firstFetch = useRef(true);
+
+  const canonicalCategories = useMemo(
+    () => consolidateHomepageCategories(categories, initialProducts).map((item) => item.category),
+    [categories, initialProducts],
+  );
 
   useEffect(() => {
     setCategory(initialCategory);
@@ -57,7 +66,7 @@ export function ShopBrowser({
         if (!controller.signal.aborted && Array.isArray(data.products)) setProducts(data.products);
       })
       .catch(() => {
-        /* Keep the last successful result if the network fails. */
+        /* Keep last successful result if network fails. */
       })
       .finally(() => {
         if (!controller.signal.aborted) setLoading(false);
@@ -66,18 +75,29 @@ export function ShopBrowser({
     return () => controller.abort();
   }, [category, debouncedQuery]);
 
-  const categoryMap = useMemo(
-    () => new Map(categories.map((item) => [item.id, item.name])),
-    [categories],
-  );
+  const categoryMap = useMemo(() => {
+    const m = new Map<string, string>();
+    for (const c of canonicalCategories) m.set(c.id, c.name);
+    for (const c of categories) if (!m.has(c.id)) m.set(c.id, c.name);
+    return m;
+  }, [canonicalCategories, categories]);
 
   const visible = useMemo(() => {
-    const sorted = [...products];
+    const normalizedQ = debouncedQuery.toLowerCase();
+    const filtered = products.filter((p) => {
+      if (!matchesCategoryFilter(p.categoryId, category)) return false;
+      if (normalizedQ) {
+        const hay = `${p.name} ${p.shortDescription} ${p.description} ${p.modelNumber ?? ""}`.toLowerCase();
+        if (!hay.includes(normalizedQ)) return false;
+      }
+      return true;
+    });
+    const sorted = [...filtered];
     if (sort === "name-asc") sorted.sort((a, b) => a.name.localeCompare(b.name));
     else if (sort === "name-desc") sorted.sort((a, b) => b.name.localeCompare(a.name));
     else sorted.sort((a, b) => a.sortOrder - b.sortOrder);
     return sorted;
-  }, [products, sort]);
+  }, [products, category, debouncedQuery, sort]);
 
   const clearFilters = () => {
     setCategory("all");
@@ -91,7 +111,10 @@ export function ShopBrowser({
       <div className="flex flex-col gap-5 rounded-3xl border border-border bg-surface p-5 sm:p-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="relative flex-1">
-            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" aria-hidden="true" />
+            <Search
+              className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
+              aria-hidden="true"
+            />
             <input
               type="search"
               value={query}
@@ -113,7 +136,10 @@ export function ShopBrowser({
           </div>
           <div className="flex items-center gap-3">
             <SlidersHorizontal className="h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
-            <label htmlFor="shop-sort" className="whitespace-nowrap text-xs font-bold uppercase tracking-[0.14em] text-muted">
+            <label
+              htmlFor="shop-sort"
+              className="whitespace-nowrap text-xs font-bold uppercase tracking-[0.14em] text-muted"
+            >
               Sort by
             </label>
             <select
@@ -135,26 +161,30 @@ export function ShopBrowser({
             onClick={() => setCategory("all")}
             className={`rounded-full px-4 py-2 text-xs font-bold uppercase tracking-[0.1em] transition-all ${
               category === "all"
-                ? "bg-background text-foreground"
-                : "border border-border text-muted hover:border-border hover:text-foreground"
+                ? "bg-navy-900 text-white dark:bg-accent dark:text-[#071124]"
+                : "border border-border text-muted hover:border-accent hover:text-foreground"
             }`}
           >
             All
           </button>
-          {categories.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => setCategory(item.slug)}
-              className={`rounded-full px-4 py-2 text-xs font-bold uppercase tracking-[0.1em] transition-all ${
-                category === item.id || category === item.slug
-                  ? "bg-gold-500 text-navy-950 shadow-glow"
-                  : "border border-border text-muted hover:border-border hover:text-foreground"
-              }`}
-            >
-              {item.name}
-            </button>
-          ))}
+          {canonicalCategories.map((item) => {
+            const selected =
+              category !== "all" && matchesCategoryFilter(item.id, category);
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setCategory(item.slug)}
+                className={`rounded-full px-4 py-2 text-xs font-bold uppercase tracking-[0.1em] transition-all ${
+                  selected
+                    ? "bg-gold-500 text-[#071124] shadow-glow"
+                    : "border border-border text-muted hover:border-accent hover:text-foreground"
+                }`}
+              >
+                {item.name}
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -166,7 +196,7 @@ export function ShopBrowser({
           <button
             type="button"
             onClick={clearFilters}
-            className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-accent-text hover:text-accent-text"
+            className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-accent-text hover:opacity-80"
           >
             <X className="h-3.5 w-3.5" aria-hidden="true" /> Clear filters
           </button>
@@ -192,7 +222,7 @@ export function ShopBrowser({
             <ProductCard
               key={product.id}
               product={product}
-              categoryName={categoryMap.get(product.categoryId)}
+              categoryName={categoryMap.get(product.categoryId) ?? categoryMap.get(product.categoryId.replace(/^ref-/, ""))}
             />
           ))}
         </div>

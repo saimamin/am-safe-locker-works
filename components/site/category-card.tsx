@@ -2,31 +2,53 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { Category } from "@/lib/types";
 
-export function CategoryCard({ category, index }: { category: Category; index: number }) {
+export function CategoryCard({
+  category,
+  count,
+  index,
+}: {
+  category: Category;
+  count?: number;
+  index: number;
+}) {
   return (
     <Link
       href={`/shop?category=${encodeURIComponent(category.slug)}`}
-      className="group relative flex min-h-[240px] flex-col justify-between overflow-hidden rounded-3xl bg-surface p-6 text-foreground transition-all duration-500 hover:-translate-y-2 hover:bg-background hover:shadow-lift sm:p-7"
+      className="gsap-depth-card group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-border bg-surface p-6 text-foreground transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-lift sm:p-7"
     >
-      <div className="pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full bg-gold-500/15 blur-2xl transition-opacity duration-500 group-hover:bg-gold-500/30" aria-hidden="true" />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-surface/80 via-surface/40 to-navy-950/10" aria-hidden="true" />
-      <div className="relative flex items-start justify-between">
-        <span className="relative grid h-12 w-12 place-items-center overflow-hidden rounded-2xl bg-surface/10 ring-1 ring-white/15 transition-colors duration-300 group-hover:bg-gold-500">
+      <div className="relative flex items-start justify-between gap-3">
+        <span className="relative grid h-20 w-20 shrink-0 place-items-center overflow-hidden rounded-2xl border border-border bg-white p-2 shadow-sm transition-transform duration-300 group-hover:scale-105">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={category.image || "/assets/collage.jpg"} alt="" aria-hidden="true" width={48} height={48} className="h-full w-full object-contain p-2" />
+          <img
+            src={category.image || "/assets/collage.jpg"}
+            alt={category.name}
+            width={80}
+            height={80}
+            className="h-full w-full object-contain"
+          />
         </span>
-        <span className="font-display text-3xl font-bold text-muted">
-          0{index + 1}
-        </span>
+        <div className="text-right">
+          <span className="font-display text-2xl font-bold text-muted/70">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+          {typeof count === "number" && count > 0 ? (
+            <p className="mt-0.5 text-[11px] font-bold uppercase tracking-[0.14em] text-accent-text">
+              {count} Models
+            </p>
+          ) : null}
+        </div>
       </div>
-      <div className="relative mt-10">
-        <h3 className="font-display text-xl font-bold leading-tight text-balance">{category.name}</h3>
-        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">
-          {category.description}
-        </p>
-        <span className="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-accent-text">
-          Explore range
-          <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" aria-hidden="true" />
+
+      <div className="relative mt-6 flex items-end justify-between gap-3 border-t border-border/70 pt-4">
+        <h3 className="font-display text-xl font-bold leading-snug text-balance text-foreground">
+          {category.name}
+        </h3>
+        <span className="inline-flex shrink-0 items-center gap-1 text-xs font-bold uppercase tracking-[0.14em] text-accent-text">
+          View
+          <ArrowUpRight
+            className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            aria-hidden="true"
+          />
         </span>
       </div>
     </Link>
