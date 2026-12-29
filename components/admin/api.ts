@@ -26,6 +26,9 @@ export async function apiRequest<T>(
   if (init.body && !isFormData && !headers.has("Content-Type")) {
     headers.set("Content-Type", "application/json");
   }
+  if (!headers.has("X-Requested-With")) {
+    headers.set("X-Requested-With", "XMLHttpRequest");
+  }
 
   const response = await fetch(url, { ...init, headers, cache: "no-store" });
   const text = await response.text();

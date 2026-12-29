@@ -102,7 +102,7 @@ export default async function AboutPage() {
               </p>
               <p className="mt-4 text-sm leading-relaxed text-muted">
                 The company is led by Chief Executive Officer <strong className="text-foreground">Ahmad Raza</strong> and
-                Managing Director <strong className="text-foreground">Muhammad Mahmood</strong>, operating from
+                Managing Director <strong className="text-foreground">M. Mehmood Ahmed</strong>, operating from
                 Gujranwala and serving banks, jewellers, businesses, and commercial customers across Pakistan.
               </p>
             </Reveal>
@@ -123,50 +123,81 @@ export default async function AboutPage() {
             description="Every unit fabricated inside our Gujranwala workshop carries direct executive oversight."
             align="center"
           />
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
-            {[
-              {
-                name: "Ahmad Raza",
-                role: "Chief Executive Officer (CEO)",
-                initials: "AR",
-                summary:
-                  "Oversees manufacturing strategy, banking sector partnerships, and ISO 9001:2008 quality standards across safe and locker production lines.",
-              },
-              {
-                name: "Muhammad Mahmood",
-                role: "Managing Director",
-                initials: "MM",
-                summary:
-                  "Directs workshop engineering, custom vault fabrication, in-house lock smithing, and nationwide installation crews.",
-              },
-            ].map((leader) => (
+          <div className="mt-12 grid gap-6 lg:grid-cols-2">
+            {(
+              [
+                {
+                  name: "Ahmad Raza",
+                  role: "Chief Executive Officer (CEO)",
+                  initials: "AR",
+                  image: "/assets/aistudio/540406486_1798402202418070_4acd5a2c.jpg",
+                  imagePosition: "object-[50%_14%]",
+                  summary:
+                    "Oversees manufacturing strategy, banking sector partnerships, and ISO 9001:2008 quality standards across safe and locker production lines.",
+                },
+                {
+                  name: "M. Mehmood Ahmed",
+                  role: "Managing Director",
+                  initials: "MA",
+                  image: "/assets/aistudio/376993962_1798288325999877_71eb56a8.jpg",
+                  imagePosition: "object-[50%_12%]",
+                  summary:
+                    "Directs workshop engineering, custom vault fabrication, in-house lock smithing, and nationwide installation crews.",
+                },
+              ] as {
+                name: string;
+                role: string;
+                initials: string;
+                image?: string;
+                imagePosition?: string;
+                summary: string;
+              }[]
+            ).map((leader) => (
               <div
                 key={leader.name}
-                className="card-surface flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:p-8"
+                className="card-surface flex flex-row items-center justify-between gap-4 p-5 sm:gap-6 sm:p-7"
               >
-                <div
-                  className="relative flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-accent/40 bg-gradient-to-br from-navy-900 via-steel-800 to-black text-white shadow-lg"
-                  aria-hidden="true"
-                >
-                  <svg viewBox="0 0 80 80" className="h-20 w-20 opacity-90">
-                    <circle cx="40" cy="28" r="13" fill="rgba(224,159,29,0.25)" stroke="#eeb93e" strokeWidth="2" />
-                    <path
-                      d="M16 70c2-14 12-22 24-22s22 8 24 22"
-                      fill="rgba(224,159,29,0.18)"
-                      stroke="#eeb93e"
-                      strokeWidth="2"
-                      strokeLinecap="round"
+                <div className="min-w-0 flex-1">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-accent-text sm:text-xs sm:tracking-[0.16em]">
+                    {leader.role}
+                  </p>
+                  <h3 className="mt-1.5 font-display text-xl font-bold text-foreground sm:text-2xl">
+                    {leader.name}
+                  </h3>
+                  <p className="mt-2 text-[13px] leading-relaxed text-muted sm:mt-2.5 sm:text-sm">
+                    {leader.summary}
+                  </p>
+                </div>
+                {leader.image ? (
+                  <div className="relative h-44 w-32 shrink-0 overflow-hidden rounded-2xl border border-accent/30 bg-[#f0f1f3] shadow-md ring-1 ring-black/5 dark:ring-white/10 sm:h-60 sm:w-44 lg:h-56 lg:w-44 xl:h-64 xl:w-48">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={leader.image}
+                      alt={`${leader.name} — ${leader.role}`}
+                      draggable={false}
+                      className={`h-full w-full object-cover ${leader.imagePosition ?? "object-top"}`}
                     />
-                  </svg>
-                  <span className="absolute bottom-2 right-2 rounded-md bg-black/80 px-1.5 py-0.5 font-mono text-[10px] font-bold text-gold-300">
-                    {leader.initials}
-                  </span>
-                </div>
-                <div className="min-w-0">
-                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-accent-text">{leader.role}</p>
-                  <h3 className="mt-1.5 font-display text-2xl font-bold text-foreground">{leader.name}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{leader.summary}</p>
-                </div>
+                  </div>
+                ) : (
+                  <div
+                    className="relative flex h-44 w-32 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-accent/40 bg-gradient-to-br from-navy-900 via-steel-800 to-black text-white shadow-md sm:h-60 sm:w-44 lg:h-56 lg:w-44 xl:h-64 xl:w-48"
+                    aria-hidden="true"
+                  >
+                    <svg viewBox="0 0 80 80" className="h-20 w-20 opacity-90">
+                      <circle cx="40" cy="28" r="13" fill="rgba(224,159,29,0.25)" stroke="#eeb93e" strokeWidth="2" />
+                      <path
+                        d="M16 70c2-14 12-22 24-22s22 8 24 22"
+                        fill="rgba(224,159,29,0.18)"
+                        stroke="#eeb93e"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                    <span className="absolute bottom-2 right-2 rounded-md bg-black/80 px-1.5 py-0.5 font-mono text-[10px] font-bold text-gold-300">
+                      {leader.initials}
+                    </span>
+                  </div>
+                )}
               </div>
             ))}
           </div>
@@ -277,7 +308,7 @@ export default async function AboutPage() {
                   })}
                   <div className="flex items-center gap-4 px-5 py-4">
                     <UserRound className="h-5 w-5 shrink-0 text-accent-text" aria-hidden="true" />
-                    <dd className="text-sm font-bold text-foreground">CEO: Ahmad Raza · MD: Muhammad Mahmood</dd>
+                    <dd className="text-sm font-bold text-foreground">CEO: Ahmad Raza · MD: M. Mehmood Ahmed</dd>
                   </div>
                   <div className="flex items-center gap-4 px-5 py-4">
                     <Building2 className="h-5 w-5 shrink-0 text-accent-text" aria-hidden="true" />

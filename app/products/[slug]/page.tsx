@@ -6,18 +6,16 @@ import {
   ArrowUpRight,
   Check,
   ChevronRight,
-  MessageCircle,
-  Phone,
   ShieldCheck,
 } from "lucide-react";
 import { store } from "@/lib/store";
 import { SiteShell } from "@/components/site/site-shell";
 import { ProductGallery } from "@/components/site/product-gallery";
 import { ProductCard } from "@/components/site/product-card";
+import { ProductOrderActions } from "@/components/site/product-order-actions";
 import { ContactForm } from "@/components/site/contact-form";
 import { SectionHeading } from "@/components/site/section-heading";
 import Reveal from "@/components/site/reveal";
-import { telHref, whatsappHref } from "@/components/site/utils";
 
 export const dynamic = "force-dynamic";
 
@@ -110,27 +108,22 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                   Reference {product.referenceNumber}
                 </p>
               ) : null}
-              <p className="mt-5 text-base leading-relaxed text-muted">{product.shortDescription}</p>
+              <p className="mt-5 font-display text-2xl font-bold text-foreground">
+                {product.price ? `PKR ${product.price.toLocaleString()}` : "Custom Build"}
+              </p>
+              <p className="mt-3 text-base leading-relaxed text-muted">{product.shortDescription}</p>
 
-              <div className="mt-8 flex flex-wrap gap-3">
-                <a href="#inquiry" className="btn-primary">
-                  Inquire About Model
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </a>
-                <a href={telHref(db.settings.phones[0] ?? "03071724246")} className="btn-ghost">
-                  <Phone className="h-4 w-4" aria-hidden="true" />
-                  Call Workshop
-                </a>
-                <a
-                  href={whatsappHref(db.settings.whatsapp)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-border px-6 py-3.5 text-sm font-bold text-foreground transition-all hover:border-accent hover:bg-surface"
-                >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                  WhatsApp
-                </a>
-              </div>
+              <ProductOrderActions
+                productName={product.name}
+                productSlug={product.slug}
+                productImage={product.image || "/products/studio-fireproof-safe.jpg"}
+                categoryName={category?.name}
+                modelNumber={product.modelNumber}
+                referenceNumber={product.referenceNumber}
+                price={product.price}
+                phone={db.settings.phones[0] ?? "03071724246"}
+                whatsappPhone="03071724246"
+              />
 
               {product.features.length ? (
                 <div className="mt-10">
@@ -221,7 +214,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 View all <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
-            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-10 grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-2">
               {related.map((item) => (
                 <ProductCard
                   key={item.id}

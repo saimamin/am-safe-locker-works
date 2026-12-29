@@ -14,15 +14,15 @@ export const LEGACY_CATEGORY_MAP: Record<string, string> = {
 };
 
 const FALLBACK_CATEGORY_IMAGE: Record<string, string> = {
-  "bank-range": "/products/10-FOR-WEB-02.jpg",
-  "steel-locker-fire-proof": "/products/30-FOR-WEB-01.jpg",
-  "electronic-lockers": "/products/27-FOR-WEB-01.jpg",
-  doors: "/products/hussainsafe-product-heavy-duty-strong-room-door-with-folding-grill-1.jpg",
-  "floor-drop-safe": "/products/35-FOR-WEB.jpg",
-  "jewellery-lockers": "/products/hussainsafe-product-jewellery-safe-1.jpg",
-  "office-range": "/products/hussainsafe-product-fireproof-file-cabinet-for-office-2.jpg",
-  "safe-locks": "/products/hussainsafe-product-biometric-fingerprint-lock-system.jpg",
-  "steel-shelf-rack": "/products/19-FOR-WEB-01.jpg",
+  "bank-range": "/products/studio-bank-locker.jpg",
+  "steel-locker-fire-proof": "/products/studio-fireproof-safe.jpg",
+  "electronic-lockers": "/products/studio-digital-safe.jpg",
+  doors: "/products/studio-vault-door.jpg",
+  "floor-drop-safe": "/products/studio-cash-safe.jpg",
+  "jewellery-lockers": "/products/studio-jewellery-safe.jpg",
+  "office-range": "/products/studio-office-cabinet.jpg",
+  "safe-locks": "/products/studio-digital-safe.jpg",
+  "steel-shelf-rack": "/products/studio-steel-rack.jpg",
 };
 
 export const MAIN_CATEGORY_TITLES: Record<string, string> = {
@@ -65,7 +65,7 @@ export const WHAT_WE_PROVIDE_PILLARS: ProvidePillar[] = [
       "Heavy Strong Room Vault Doors with folding steel grills",
       "Dual-custodian key control & emergency fire-exit doors",
     ],
-    image: "/products/10-FOR-WEB-02.jpg",
+    image: "/products/studio-bank-locker.jpg",
     href: "/shop?category=bank-range",
     ctaLabel: "Bank Vault Equipment",
   },
@@ -80,7 +80,7 @@ export const WHAT_WE_PROVIDE_PILLARS: ProvidePillar[] = [
       "Fingerprint biometric + digital keypad smart safes",
       "Insulated fireproof document safes, floor-drop & gun safes",
     ],
-    image: "/products/22-FOR-WEB-03.jpg",
+    image: "/products/studio-fireproof-safe.jpg",
     href: "/shop?category=electronic-lockers",
     ctaLabel: "Explore Safes",
   },
@@ -95,7 +95,7 @@ export const WHAT_WE_PROVIDE_PILLARS: ProvidePillar[] = [
       "Fireproof 2/3/4-drawer file cabinets & staff lockers",
       "Boltless pallet shelving, mobile compactors & retail racks",
     ],
-    image: "/products/hussainsafe-product-jewellery-safe-1.jpg",
+    image: "/products/studio-jewellery-safe.jpg",
     href: "/shop?category=jewellery-lockers",
     ctaLabel: "Commercial & Racks",
   },
@@ -110,7 +110,7 @@ export const WHAT_WE_PROVIDE_PILLARS: ProvidePillar[] = [
       "Custom steel gauge, dimensions & powder-coat builds",
       "Nationwide delivery, safe repair & heavy vault shifting",
     ],
-    image: "/products/hussainsafe-product-biometric-fingerprint-lock-system.jpg",
+    image: "/products/studio-digital-safe.jpg",
     href: "/about",
     ctaLabel: "Workshop & Capability",
   },
@@ -178,7 +178,7 @@ export function consolidateHomepageCategories(
         ? cat.image
         : FALLBACK_CATEGORY_IMAGE[key] ??
           FALLBACK_CATEGORY_IMAGE[cat.slug] ??
-          "/products/30-FOR-WEB-01.jpg";
+          "/products/studio-fireproof-safe.jpg";
 
     result.push({
       category: {

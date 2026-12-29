@@ -29,7 +29,11 @@ export function ParallaxCollage() {
           className="absolute -top-[10%] left-0 h-[120%] w-full object-cover"
         />
         <div
-          className="absolute inset-0 bg-gradient-to-r from-[#000000]/92 via-[#071124]/78 to-[#000000]/40"
+          className="absolute inset-0 bg-gradient-to-r from-[#030712]/96 via-[#071124]/84 to-[#030712]/28"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-t from-[#030712]/55 via-transparent to-[#030712]/30"
           aria-hidden="true"
         />
 

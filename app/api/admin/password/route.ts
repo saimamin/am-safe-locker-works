@@ -1,10 +1,13 @@
 import { NextResponse } from "next/server";
-import { isAdminRequest, setPassword, verifyPassword } from "@/lib/auth";
+import { isAdminRequest, isTrustedOrigin, setPassword, verifyPassword } from "@/lib/auth";
 import { apiError } from "@/lib/api-error";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
+  if (!isTrustedOrigin(request)) {
+    return NextResponse.json({ error: "Invalid request origin." }, { status: 403 });
+  }
   if (!(await isAdminRequest(request))) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   try {
     const { current, next } = (await request.json()) as { current?: string; next?: string };

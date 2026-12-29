@@ -11,35 +11,35 @@ export const defaultCategories: Category[] = [
     name: "Bank Locker Cabinets",
     slug: "bank-locker-cabinets",
     description: "High-security locker cabinets engineered for banks and financial institutions.",
-    image: "/assets/product-locker.svg",
+    image: "/products/studio-bank-locker.jpg",
   },
   {
     id: "cash-safes",
     name: "Cash Safes",
     slug: "cash-safes",
     description: "Robust cash safes with precision locking mechanisms and durable bodies.",
-    image: "/assets/product-safe.svg",
+    image: "/products/studio-cash-safe.jpg",
   },
   {
     id: "fireproof-safes",
     name: "Fireproof Safes",
     slug: "fireproof-safes",
     description: "Document and valuables protection against fire, heat and impact.",
-    image: "/assets/product-fireproof.svg",
+    image: "/products/studio-fireproof-safe.jpg",
   },
   {
     id: "strong-room-doors",
     name: "Strong Room Doors",
     slug: "strong-room-doors",
     description: "Heavy-duty vault doors and strong room security systems.",
-    image: "/assets/product-door.svg",
+    image: "/products/studio-vault-door.jpg",
   },
   {
     id: "steel-furniture",
     name: "Office Steel Furniture",
     slug: "office-steel-furniture",
     description: "Steel almirahs, racks and lockers built for everyday professional use.",
-    image: "/assets/product-furniture.svg",
+    image: "/products/studio-office-cabinet.jpg",
   },
 ];
 
@@ -53,7 +53,7 @@ export const defaultSettings: SiteSettings = {
     "Direct Gujranwala factory manufacturing for commercial banks, jewellers, offices, and warehouses — bank locker cabinets, strong room doors, fireproof safes, steel furniture, and heavy racking under one roof.",
   aboutTitle: "Built for protection. Backed by craftsmanship.",
   aboutBody:
-    "AM Safe & Locker Works is a Gujranwala-based manufacturer of high-security equipment led by CEO Ahmad Raza and Managing Director Muhammad Mahmood, specializing in bank locker cabinets, strong room doors, cash safes, fireproof vaults, and steel racking.",
+    "AM Safe & Locker Works is a Gujranwala-based manufacturer of high-security equipment led by CEO Ahmad Raza and Managing Director M. Mehmood Ahmed, specializing in bank locker cabinets, strong room doors, cash safes, fireproof vaults, and steel racking.",
   phones: ["0307-1724246", "0348-4969400", "0300-8094209", "0311-1692800"],
   email: "amsafelockerworks@gmail.com",
   address: "45 N/A Township, Hafizabad Road, Opposite Rose Garden Marriage Hall, Near Alam Chowk Bypass, Gujranwala, Pakistan.",
@@ -85,8 +85,8 @@ function seed(): Database {
     shortDescription,
     description,
     price,
-    image: "/assets/product-safe.svg",
-    gallery: ["/assets/product-safe.svg", "/assets/product-locker.svg", "/assets/product-door.svg"],
+    image: resolveStudioImage(name, categoryId),
+    gallery: [resolveStudioImage(name, categoryId)],
     features,
     specifications,
     badge,
@@ -237,6 +237,99 @@ function seed(): Database {
   };
 }
 
+function resolveStudioImage(name: string, categoryId: string): string {
+  const n = (name || "").toLowerCase();
+  const c = (categoryId || "").toLowerCase();
+
+  if (
+    c === "doors" ||
+    c === "ref-doors" ||
+    c === "strong-room-doors" ||
+    ["strong room", "vault door", "exit door", "panic bar", "folding grill", "with grill"].some((k) => n.includes(k))
+  ) {
+    return "/products/studio-vault-door.jpg";
+  }
+  if (n.includes("mobile rack") || n.includes("compactor") || n.includes("compact rack")) {
+    return "/products/studio-mobile-racking.jpg";
+  }
+  if (c.includes("rack") || c.includes("shelf") || n.includes("rack") || n.includes("shelving") || n.includes("pallet")) {
+    return "/products/studio-steel-rack.jpg";
+  }
+  if (c.includes("jewell") || n.includes("jewell") || n.includes("gold")) {
+    return n.includes("display") || n.includes("drawer") || n.includes("cabinet")
+      ? "/products/studio-jewellery-alt.jpg"
+      : "/products/studio-jewellery-safe.jpg";
+  }
+  if (
+    c.includes("electronic") ||
+    n.includes("biometric") ||
+    n.includes("fingerprint") ||
+    n.includes("digital") ||
+    n.includes("electronic") ||
+    n.includes("touch screen") ||
+    n.includes("keypad")
+  ) {
+    return "/products/studio-digital-safe.jpg";
+  }
+  if (c.includes("bank") && (n.includes("locker") || n.includes("cabinet") || n.includes("deposit") || c === "bank-lockers")) {
+    return "/products/studio-bank-locker.jpg";
+  }
+  if (c.includes("floor") || n.includes("drop safe") || n.includes("deposit") || n.includes("floor safe")) {
+    return "/products/studio-deposit-chest.jpg";
+  }
+  if (c.includes("fire") || n.includes("fireproof") || n.includes("fire proof") || n.includes("fire-resistant")) {
+    return "/products/studio-fireproof-safe.jpg";
+  }
+  if (c.includes("office") || c.includes("furniture") || n.includes("almirah") || n.includes("filing") || n.includes("desk") || n.includes("chair")) {
+    return n.includes("table") || n.includes("desk") || n.includes("set")
+      ? "/products/studio-office-set.jpg"
+      : "/products/studio-office-cabinet.jpg";
+  }
+  if (c.includes("cash") || n.includes("cash safe") || n.includes("cash") || n.includes("chest")) {
+    return "/products/studio-cash-safe.jpg";
+  }
+  return "/products/studio-fireproof-safe.jpg";
+}
+
+function isCleanStudioImage(path?: string): boolean {
+  return typeof path === "string" && path.startsWith("/products/studio-") && /\.(jpg|jpeg|webp|png)$/i.test(path);
+}
+
+function sanitizeDb(rawDb: Partial<Database>): Database {
+  const categories = (Array.isArray(rawDb.categories) && rawDb.categories.length ? rawDb.categories : defaultCategories).map(
+    (cat) => ({
+      ...cat,
+      image: isCleanStudioImage(cat.image) ? cat.image : resolveStudioImage(cat.name, cat.id),
+    }),
+  );
+
+  const products = (Array.isArray(rawDb.products) ? rawDb.products : []).map((product) => {
+    const fallback = resolveStudioImage(product.name, product.categoryId);
+    const image = isCleanStudioImage(product.image) ? product.image : fallback;
+    const rawGallery = Array.isArray(product.gallery) ? product.gallery.filter((g) => isCleanStudioImage(g)) : [];
+    const gallery = rawGallery.length ? rawGallery : [image];
+    return {
+      ...product,
+      image,
+      gallery,
+    };
+  });
+
+  const mergedSettings = { ...defaultSettings, ...(rawDb.settings || {}) };
+  if (typeof mergedSettings.aboutBody === "string") {
+    mergedSettings.aboutBody = mergedSettings.aboutBody
+      .replace(/Muhammad Mahmood/gi, "M. Mehmood Ahmed")
+      .replace(/Mohammad Mahmood/gi, "M. Mehmood Ahmed");
+  }
+
+  return {
+    products,
+    categories,
+    inquiries: Array.isArray(rawDb.inquiries) ? rawDb.inquiries : [],
+    settings: mergedSettings,
+  };
+}
+
 export async function readDb(): Promise<Database> {
   const raw = await storage.readText(DB_KEY);
   if (!raw) {
@@ -251,12 +344,7 @@ export async function readDb(): Promise<Database> {
   }
   try {
     const db = JSON.parse(raw) as Partial<Database>;
-    return {
-      products: Array.isArray(db.products) ? db.products : [],
-      categories: Array.isArray(db.categories) && db.categories.length ? db.categories : defaultCategories,
-      inquiries: Array.isArray(db.inquiries) ? db.inquiries : [],
-      settings: { ...defaultSettings, ...(db.settings || {}) },
-    };
+    return sanitizeDb(db);
   } catch {
     const fresh = seed();
     try {

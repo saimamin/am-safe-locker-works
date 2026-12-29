@@ -26,7 +26,6 @@ import { FeaturedProducts } from "@/components/site/featured-products";
 import { ParallaxCollage } from "@/components/site/parallax-collage";
 import { Counter } from "@/components/site/counter";
 import { Faq, type FaqItem } from "@/components/site/faq";
-import { HeroVisual } from "@/components/site/hero-visual";
 import { GsapHomeChoreography } from "@/components/site/gsap-motion";
 import Reveal from "@/components/site/reveal";
 
@@ -73,18 +72,29 @@ const process = [
   { step: "05", title: "Delivery & Setup", body: "Heavy transport, vault rigging, placement, and operator handover." },
 ];
 
-const leadership = [
+const leadership: {
+  name: string;
+  role: string;
+  initials: string;
+  image?: string;
+  imagePosition?: string;
+  summary: string;
+}[] = [
   {
     name: "Ahmad Raza",
     role: "Chief Executive Officer (CEO)",
     initials: "AR",
+    image: "/assets/aistudio/540406486_1798402202418070_4acd5a2c.jpg",
+    imagePosition: "object-[50%_14%]",
     summary:
       "Leads manufacturing strategy, banking sector partnerships, and ISO quality standards across all safe and locker production lines.",
   },
   {
-    name: "Muhammad Mahmood",
+    name: "M. Mehmood Ahmed",
     role: "Managing Director",
-    initials: "MM",
+    initials: "MA",
+    image: "/assets/aistudio/376993962_1798288325999877_71eb56a8.jpg",
+    imagePosition: "object-[50%_12%]",
     summary:
       "Directs workshop operations, custom engineering specifications, in-house lock smithing, and nationwide vault installation teams.",
   },
@@ -128,83 +138,91 @@ export default async function HomePage() {
   return (
     <SiteShell settings={settings}>
       <GsapHomeChoreography>
-        {/* Hero */}
-        <section className="relative overflow-hidden bg-background text-foreground">
+        {/* Hero with Full-Bleed Vault Background Photography */}
+        <section className="relative -mt-[78px] overflow-hidden bg-[#050912] pt-[96px] text-white sm:-mt-[96px] sm:pt-[118px] lg:-mt-[100px] lg:pt-[124px]">
+          {/* Background vault photograph */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/assets/hero-vault-bg.jpg"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[72%_center] sm:object-[68%_center]"
+          />
+          {/* Directional contrast scrim for crisp typography & unobstructed vault door */}
           <div
-            className="pointer-events-none absolute -left-48 -top-52 h-[34rem] w-[34rem] rounded-full bg-gold-500/12 blur-[110px]"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#040812]/95 via-[#071124]/82 to-[#071124]/30 max-lg:bg-[#040812]/72"
             aria-hidden="true"
           />
           <div
-            className="pointer-events-none absolute -bottom-56 -right-40 h-[36rem] w-[36rem] rounded-full bg-navy-900/20 blur-[110px]"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#040812]/88 via-transparent to-[#040812]/48"
             aria-hidden="true"
           />
 
-          <div className="container-x relative grid grid-cols-1 gap-10 py-12 sm:gap-12 sm:py-20 lg:grid-cols-[1.06fr_0.94fr] lg:items-center lg:gap-12 lg:py-24">
-            <div className="min-w-0">
+          <div className="container-x relative flex min-h-[540px] flex-col justify-between gap-10 pb-12 pt-8 sm:min-h-[600px] sm:pb-14 sm:pt-12 lg:min-h-[650px] lg:pb-16 lg:pt-16">
+            <div className="max-w-2xl">
               <div className="gsap-hero-item">
-                <span className="eyebrow !text-accent-text">
-                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-current" aria-hidden="true" />
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-gold-400">
                   Gujranwala · Direct Factory · ISO 9001:2008
-                </span>
+                </p>
               </div>
 
-              <h1 className="gsap-hero-item mt-5 font-display text-[2.1rem] font-bold leading-[1.08] text-balance sm:text-5xl lg:text-[3.75rem] xl:text-[4.25rem]">
+              <h1 className="gsap-hero-item mt-5 font-display text-[2.15rem] font-bold leading-[1.08] tracking-[-0.025em] text-white text-balance sm:text-5xl lg:text-[3.75rem]">
                 Bank Vaults, Safes &amp;{" "}
-                <span className="text-accent-text">Steel Security</span> Built to Order.
+                <span className="text-gold-400">Steel Security</span> Built to Order.
               </h1>
 
-              <p className="gsap-hero-item mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+              <p className="gsap-hero-item mt-5 max-w-xl text-base leading-relaxed text-steel-200 sm:text-lg">
                 Direct Gujranwala factory manufacturing for commercial banks, jewellers, offices, and
                 warehouses — bank locker cabinets, strong room doors, fireproof safes, steel furniture,
                 and heavy racking under one roof.
               </p>
-
-              <div className="gsap-hero-item mt-6 flex flex-wrap gap-2">
-                {[
-                  "Bank Lockers",
-                  "Strong Room Doors",
-                  "Biometric & Fire Safes",
-                  "Jewellery Vaults",
-                  "In-House Lock Shop",
-                ].map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-foreground"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
 
               <div className="gsap-hero-item mt-8 flex flex-wrap gap-3">
                 <Link href="/shop" className="btn-primary">
                   Explore Products
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
-                <Link href="/contact" className="btn-ghost">
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-bold text-white backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-gold-400 hover:bg-white/15"
+                >
                   Contact Workshop
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
+            </div>
 
-              <div className="gsap-hero-item mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-border pt-6 text-xs font-semibold uppercase tracking-[0.14em] text-muted">
-                <span className="flex items-center gap-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-gold-500" aria-hidden="true" />
-                  {settings.tagline}
-                </span>
-                <span className="flex items-center gap-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-gold-500" aria-hidden="true" />
-                  {activeProducts.length}+ Models Fabricated In-House
-                </span>
+            {/* Quiet bottom equipment line strip — leaves vault door completely unobstructed */}
+            <div className="gsap-hero-item border-t border-white/15 pt-5">
+              <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5 text-xs font-semibold tracking-[0.08em] text-steel-200">
+                  {[
+                    { label: "Bank Lockers", href: "/shop?category=bank-range" },
+                    { label: "Strong Room Doors", href: "/shop?category=doors" },
+                    { label: "Biometric & Fire Safes", href: "/shop?category=electronic-lockers" },
+                    { label: "Jewellery Vaults", href: "/shop?category=jewellery-lockers" },
+                    { label: "In-House Lock Shop", href: "/about" },
+                  ].map((item) => (
+                    <Link
+                      key={item.label}
+                      href={item.href}
+                      className="whitespace-nowrap text-white/85 transition-colors hover:text-gold-400"
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-semibold uppercase tracking-[0.14em] text-gold-400/95">
+                  <span>{settings.tagline}</span>
+                  <span aria-hidden="true" className="text-white/35">·</span>
+                  <span>{activeProducts.length}+ Models In-House</span>
+                </div>
               </div>
             </div>
-
-            <div className="gsap-hero-item relative min-w-0">
-              <HeroVisual />
-            </div>
           </div>
+
           <div
-            className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold-500/70 to-transparent"
+            className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold-500/75 to-transparent"
             aria-hidden="true"
           />
         </section>
@@ -241,12 +259,12 @@ export default async function HomePage() {
                   className="gsap-depth-card gsap-tilt-card card-surface group flex flex-col justify-between overflow-hidden p-6 transition-all duration-300 hover:border-accent/60 hover:shadow-lift sm:p-7"
                 >
                   <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
-                    <div className="h-32 w-full shrink-0 overflow-hidden rounded-2xl border border-border bg-white p-3 sm:h-32 sm:w-36">
+                    <div className="h-36 w-full shrink-0 overflow-hidden rounded-2xl bg-[#dfe4ea] sm:h-32 sm:w-36">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={pillar.image}
                         alt={pillar.title}
-                        className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                     </div>
                     <div className="min-w-0 flex-1">
@@ -304,7 +322,7 @@ export default async function HomePage() {
                 View all {activeProducts.length} models <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
-            <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-8 grid grid-cols-3 gap-2.5 sm:mt-12 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
               {consolidatedCategories.map(({ category, count }, index) => (
                 <CategoryCard
                   key={category.id}
@@ -383,39 +401,53 @@ export default async function HomePage() {
               description="Direct executive accountability from raw steel selection to bank vault installation."
               align="center"
             />
-            <div className="mt-12 grid gap-6 md:grid-cols-2">
+            <div className="mt-12 grid gap-6 lg:grid-cols-2">
               {leadership.map((leader) => (
                 <div
                   key={leader.name}
-                  className="gsap-depth-card card-surface flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:p-8"
+                  className="gsap-depth-card card-surface flex flex-row items-center justify-between gap-4 p-5 sm:gap-6 sm:p-7"
                 >
-                  <div
-                    className="relative flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-accent/40 bg-gradient-to-br from-navy-900 via-steel-800 to-black text-white shadow-lg sm:h-28 sm:w-28"
-                    aria-hidden="true"
-                  >
-                    <svg viewBox="0 0 80 80" className="h-20 w-20 opacity-90">
-                      <circle cx="40" cy="28" r="13" fill="rgba(224,159,29,0.25)" stroke="#eeb93e" strokeWidth="2" />
-                      <path
-                        d="M16 70c2-14 12-22 24-22s22 8 24 22"
-                        fill="rgba(224,159,29,0.18)"
-                        stroke="#eeb93e"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                      />
-                    </svg>
-                    <span className="absolute bottom-2 right-2 rounded-md bg-black/80 px-1.5 py-0.5 font-mono text-[10px] font-bold text-gold-300">
-                      {leader.initials}
-                    </span>
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-xs font-bold uppercase tracking-[0.16em] text-accent-text">
+                  <div className="min-w-0 flex-1">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-accent-text sm:text-xs sm:tracking-[0.16em]">
                       {leader.role}
                     </p>
-                    <h3 className="mt-1.5 font-display text-2xl font-bold text-foreground">
+                    <h3 className="mt-1.5 font-display text-xl font-bold text-foreground sm:text-2xl">
                       {leader.name}
                     </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-muted">{leader.summary}</p>
+                    <p className="mt-2 text-[13px] leading-relaxed text-muted sm:mt-2.5 sm:text-sm">
+                      {leader.summary}
+                    </p>
                   </div>
+                  {leader.image ? (
+                    <div className="relative h-44 w-32 shrink-0 overflow-hidden rounded-2xl border border-accent/30 bg-[#f0f1f3] shadow-md ring-1 ring-black/5 dark:ring-white/10 sm:h-60 sm:w-44 lg:h-56 lg:w-44 xl:h-64 xl:w-48">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={leader.image}
+                        alt={`${leader.name} — ${leader.role}`}
+                        draggable={false}
+                        className={`h-full w-full object-cover ${leader.imagePosition ?? "object-top"}`}
+                      />
+                    </div>
+                  ) : (
+                    <div
+                      className="relative flex h-44 w-32 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-accent/40 bg-gradient-to-br from-navy-900 via-steel-800 to-black text-white shadow-md sm:h-60 sm:w-44 lg:h-56 lg:w-44 xl:h-64 xl:w-48"
+                      aria-hidden="true"
+                    >
+                      <svg viewBox="0 0 80 80" className="h-20 w-20 opacity-90">
+                        <circle cx="40" cy="28" r="13" fill="rgba(224,159,29,0.25)" stroke="#eeb93e" strokeWidth="2" />
+                        <path
+                          d="M16 70c2-14 12-22 24-22s22 8 24 22"
+                          fill="rgba(224,159,29,0.18)"
+                          stroke="#eeb93e"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                        />
+                      </svg>
+                      <span className="absolute bottom-2 right-2 rounded-md bg-black/80 px-1.5 py-0.5 font-mono text-[10px] font-bold text-gold-300">
+                        {leader.initials}
+                      </span>
+                    </div>
+                  )}
                 </div>
               ))}
             </div>

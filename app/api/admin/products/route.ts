@@ -31,7 +31,7 @@ export async function POST(request: Request) {
       shortDescription: input.shortDescription || "",
       description: input.description || "",
       price: typeof input.price === "number" ? input.price : null,
-      image: input.image || "/assets/product-safe.svg",
+      image: input.image || "/products/studio-fireproof-safe.jpg",
       gallery: Array.isArray(input.gallery) ? input.gallery : [],
       features: Array.isArray(input.features) ? input.features : [],
       specifications: input.specifications && typeof input.specifications === "object" ? input.specifications : {},

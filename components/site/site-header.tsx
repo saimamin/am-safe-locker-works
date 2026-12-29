@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { SupportCompanion } from "./support-companion";
 import { ThemeToggle } from "./theme-toggle";
@@ -18,10 +19,29 @@ export function SiteHeader({ brandName }: { brandName: string }) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     setMenuOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [menuOpen]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -52,17 +72,21 @@ export function SiteHeader({ brandName }: { brandName: string }) {
 
           <Link
             href="/"
-            className="group flex min-w-0 shrink items-center gap-2.5 pr-1 sm:gap-3"
+            className="group flex min-w-0 shrink items-center gap-2.5 pl-1.5 pr-1 sm:gap-3 sm:pl-2"
             aria-label={`${brandName} — home`}
           >
-            <span className="flex h-10 w-12 shrink-0 items-center justify-center rounded-full border border-border/80 bg-white px-2 py-1 shadow-sm ring-1 ring-black/[0.04] transition-transform duration-300 group-hover:-translate-y-0.5 sm:h-11 sm:w-14">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/assets/logo.png"
-                alt={brandName}
-                className="h-full w-auto object-contain"
-              />
-            </span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/assets/logo.png"
+              alt={brandName}
+              className="block h-8 w-auto shrink-0 object-contain transition-transform duration-300 group-hover:-translate-y-0.5 dark:hidden sm:h-9 lg:h-10"
+            />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/assets/logo-light.png"
+              alt={brandName}
+              className="hidden h-8 w-auto shrink-0 object-contain transition-transform duration-300 group-hover:-translate-y-0.5 dark:block sm:h-9 lg:h-10"
+            />
             <span className="truncate font-display text-[13px] font-bold tracking-tight text-foreground sm:text-sm lg:text-base">
               {brandName}
             </span>
@@ -153,6 +177,17 @@ export function SiteHeader({ brandName }: { brandName: string }) {
           </nav>
         ) : null}
       </div>
+
+      {mounted && menuOpen
+        ? createPortal(
+            <div
+              aria-hidden="true"
+              onClick={() => setMenuOpen(false)}
+              className="fixed inset-0 z-40 bg-navy-950/40 backdrop-blur-md transition-opacity duration-200 dark:bg-black/65 md:hidden"
+            />,
+            document.body,
+          )
+        : null}
     </header>
   );
 }

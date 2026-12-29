@@ -3,7 +3,6 @@ import Link from "next/link";
 import {
   ArrowUpRight,
   Clock3,
-  Facebook,
   Mail,
   MapPin,
   MessageCircle,
@@ -85,28 +84,38 @@ export default async function ContactPage() {
             </Reveal>
 
             <Reveal delay={0.12}>
-              <div className="mt-4 grid gap-4 sm:grid-cols-2">
+              <div className="mt-4 grid gap-4">
                 <a
                   href={`mailto:${settings.email}`}
-                  className="card-surface flex flex-col gap-3 p-6 transition-all hover:-translate-y-1 hover:shadow-lift"
+                  className="card-surface group flex items-center justify-between gap-3 p-5 transition-all hover:-translate-y-0.5 hover:border-gold-500 hover:shadow-lift sm:p-6"
                 >
-                  <Mail className="h-5 w-5 text-accent-text" aria-hidden="true" />
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-[0.14em] text-muted">Email</p>
-                    <p className="mt-1 break-all text-sm font-bold text-foreground">{settings.email}</p>
+                  <div className="flex min-w-0 items-center gap-3.5">
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-background text-accent-text">
+                      <Mail className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-xs font-bold uppercase tracking-[0.14em] text-muted">Email</p>
+                      <p className="mt-0.5 truncate text-sm font-bold text-foreground">{settings.email}</p>
+                    </div>
                   </div>
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-accent-text transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
                 </a>
                 <a
                   href={whatsappHref(settings.whatsapp)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="card-surface flex flex-col gap-3 p-6 transition-all hover:-translate-y-1 hover:shadow-lift"
+                  className="card-surface group flex items-center justify-between gap-3 p-5 transition-all hover:-translate-y-0.5 hover:border-gold-500 hover:shadow-lift sm:p-6"
                 >
-                  <MessageCircle className="h-5 w-5 text-accent-text" aria-hidden="true" />
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-[0.14em] text-muted">WhatsApp</p>
-                    <p className="mt-1 text-sm font-bold text-foreground">Chat with us</p>
+                  <div className="flex min-w-0 items-center gap-3.5">
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-background text-accent-text">
+                      <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-xs font-bold uppercase tracking-[0.14em] text-muted">WhatsApp</p>
+                      <p className="mt-0.5 text-sm font-bold text-foreground">Chat directly (0307-1724246)</p>
+                    </div>
                   </div>
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-accent-text transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
                 </a>
               </div>
             </Reveal>
@@ -133,9 +142,12 @@ export default async function ContactPage() {
                   href={settings.facebook}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex shrink-0 items-center gap-2 text-sm font-bold text-foreground hover:text-accent-text"
+                  className="inline-flex shrink-0 items-center gap-2 rounded-full border border-border bg-background px-3.5 py-2 text-xs font-bold text-foreground transition-colors hover:border-accent hover:bg-navy-900 hover:text-white dark:hover:bg-gold-500 dark:hover:text-[#071124]"
                 >
-                  <Facebook className="h-4 w-4" aria-hidden="true" /> Facebook
+                  <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M13.5 21v-7.8h2.6l.4-3h-3V8.3c0-.9.3-1.5 1.5-1.5h1.6V4.1c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.1H7.5v3h2.7V21h3.3Z" />
+                  </svg>
+                  Facebook
                 </a>
               </div>
             </Reveal>

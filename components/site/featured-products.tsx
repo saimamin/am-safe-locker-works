@@ -37,11 +37,14 @@ export function FeaturedProducts({
   return (
     <div>
       {availableCategories.length > 1 ? (
-        <Reveal className="mt-8 flex flex-wrap gap-2" delay={0.05}>
+        <Reveal
+          className="mt-8 flex flex-nowrap gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:overflow-visible"
+          delay={0.05}
+        >
           <button
             type="button"
             onClick={() => setActive("all")}
-            className={`rounded-full px-4 py-2 text-xs font-bold uppercase tracking-[0.1em] transition-all ${
+            className={`shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-xs font-bold uppercase tracking-[0.1em] transition-all ${
               active === "all"
                 ? "bg-navy-900 text-white dark:bg-accent dark:text-[#071124]"
                 : "border border-border bg-surface text-muted hover:text-foreground"
@@ -54,7 +57,7 @@ export function FeaturedProducts({
               key={category.id}
               type="button"
               onClick={() => setActive(category.id)}
-              className={`rounded-full px-4 py-2 text-xs font-bold uppercase tracking-[0.1em] transition-all ${
+              className={`shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-xs font-bold uppercase tracking-[0.1em] transition-all ${
                 active === category.id
                   ? "bg-gold-500 text-[#071124] shadow-glow"
                   : "border border-border bg-surface text-muted hover:text-foreground"
@@ -67,7 +70,7 @@ export function FeaturedProducts({
       ) : null}
 
       {visible.length ? (
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="mt-10 grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-2">
           {visible.map((product) => (
             <ProductCard
               key={product.id}

@@ -4,10 +4,19 @@ import { storage, StorageUnavailableError, onVercel, usingBlob } from "./storage
 export const SESSION_COOKIE = "amsafe_session";
 const SESSION_DAYS = 7;
 const AUTH_KEY = "data/auth.json";
-const ACCESS_KEY = "data/admin-access.txt";
 
 type AuthConfig = { salt: string; hash: string; secret: string; generatedAt: string };
-let configPromise: Promise<AuthConfig> | null = null;
+
+let cachedConfig: AuthConfig | null = null;
+let setupLock: Promise<unknown> = Promise.resolve();
+let ephemeralSecret: string | null = null;
+
+export class AdminAlreadyConfiguredError extends Error {
+  constructor(message = "Admin password has already been configured.") {
+    super(message);
+    this.name = "AdminAlreadyConfiguredError";
+  }
+}
 
 function hashPassword(password: string, salt: string): string {
   return scryptSync(password, salt, 64).toString("hex");
@@ -20,79 +29,139 @@ function safeEqual(a: string, b: string): boolean {
 }
 
 function envPassword(): string | undefined {
-  return process.env.ADMIN_PASSWORD;
+  const value = process.env.ADMIN_PASSWORD;
+  return value && value.trim().length > 0 ? value : undefined;
 }
 
-async function loadConfig(): Promise<AuthConfig> {
+async function readSavedConfig(): Promise<AuthConfig | null> {
+  if (cachedConfig) return cachedConfig;
   const raw = await storage.readText(AUTH_KEY);
-  if (raw) {
-    try {
-      const parsed = JSON.parse(raw) as AuthConfig;
-      if (parsed.salt && parsed.hash && parsed.secret) return parsed;
-    } catch {
-      // regenerate below
+  if (!raw) return null;
+  try {
+    const parsed = JSON.parse(raw) as Partial<AuthConfig>;
+    if (
+      typeof parsed.salt === "string" &&
+      parsed.salt.length > 0 &&
+      typeof parsed.hash === "string" &&
+      parsed.hash.length > 0 &&
+      typeof parsed.secret === "string" &&
+      parsed.secret.length > 0
+    ) {
+      cachedConfig = {
+        salt: parsed.salt,
+        hash: parsed.hash,
+        secret: parsed.secret,
+        generatedAt: typeof parsed.generatedAt === "string" ? parsed.generatedAt : new Date().toISOString(),
+      };
+      return cachedConfig;
     }
+  } catch {
+    return null;
   }
-
-  const salt = randomBytes(16).toString("hex");
-  const secret = randomBytes(32).toString("hex");
-  const password = randomBytes(9).toString("base64url");
-  const config: AuthConfig = { salt, hash: hashPassword(password, salt), secret, generatedAt: new Date().toISOString() };
-  await storage.writeText(AUTH_KEY, JSON.stringify(config, null, 2));
-  await storage.writeText(
-    ACCESS_KEY,
-    `AM Safe & Locker Works — admin access\n\nPassword: ${password}\n\nChange it any time from Admin → Settings.\nThis file is private. Do not commit or share it.\n`,
-  );
-  console.log(`[admin] Initial password generated. See ${ACCESS_KEY}`);
-  return config;
-}
-
-function getConfig(): Promise<AuthConfig> {
-  if (!configPromise) {
-    configPromise = loadConfig().catch((error) => {
-      configPromise = null;
-      throw error;
-    });
-  }
-  return configPromise;
+  return null;
 }
 
 async function secret(): Promise<string> {
-  if (process.env.SESSION_SECRET) return process.env.SESSION_SECRET;
+  if (process.env.SESSION_SECRET && process.env.SESSION_SECRET.trim().length > 0) {
+    return process.env.SESSION_SECRET;
+  }
   const fromEnv = envPassword();
   if (fromEnv) return createHash("sha256").update(fromEnv).digest("hex");
-  return (await getConfig()).secret;
+  const saved = await readSavedConfig();
+  if (saved) return saved.secret;
+  if (!ephemeralSecret) ephemeralSecret = randomBytes(32).toString("hex");
+  return ephemeralSecret;
 }
 
 function sign(value: string, secretValue: string): string {
   return createHmac("sha256", secretValue).update(value).digest("base64url");
 }
 
+export async function isFirstRunSetupRequired(): Promise<boolean> {
+  if (envPassword()) return false;
+  const saved = await readSavedConfig();
+  return saved === null;
+}
+
+export function isEnvPasswordConfigured(): boolean {
+  return Boolean(envPassword());
+}
+
+export async function claimInitialPassword(newPassword: string): Promise<void> {
+  if (newPassword.length < 8) {
+    throw new Error("Admin password must be at least 8 characters long.");
+  }
+
+  const run = setupLock.then(async () => {
+    if (envPassword()) {
+      throw new AdminAlreadyConfiguredError(
+        "ADMIN_PASSWORD is already configured via environment variables.",
+      );
+    }
+    if (onVercel && !usingBlob) {
+      throw new StorageUnavailableError(
+        "Set ADMIN_PASSWORD in your hosting environment settings (or add BLOB_READ_WRITE_TOKEN) to complete setup.",
+      );
+    }
+    // Re-read from storage inside lock to guard against concurrent claims.
+    cachedConfig = null;
+    const existing = await readSavedConfig();
+    if (existing) {
+      throw new AdminAlreadyConfiguredError("Admin password has already been set up. Please sign in.");
+    }
+
+    const salt = randomBytes(16).toString("hex");
+    const signingSecret = randomBytes(32).toString("hex");
+    const config: AuthConfig = {
+      salt,
+      hash: hashPassword(newPassword, salt),
+      secret: signingSecret,
+      generatedAt: new Date().toISOString(),
+    };
+    await storage.writeText(AUTH_KEY, JSON.stringify(config, null, 2));
+    cachedConfig = config;
+  });
+
+  setupLock = run.catch(() => undefined);
+  return run;
+}
+
 export async function verifyPassword(password: string): Promise<boolean> {
   const fromEnv = envPassword();
   if (fromEnv) return safeEqual(password, fromEnv);
-  const config = await getConfig();
+  const config = await readSavedConfig();
+  if (!config) return false;
   return safeEqual(hashPassword(password, config.salt), config.hash);
 }
 
 export async function setPassword(newPassword: string): Promise<void> {
   if (envPassword()) {
-    throw new Error("The admin password is set by the ADMIN_PASSWORD environment variable. Change it in your hosting settings.");
+    throw new Error(
+      "The admin password is set by the ADMIN_PASSWORD environment variable. Change it in your hosting settings.",
+    );
   }
-  if (onVercel && !usingBlob) throw new StorageUnavailableError("Password changes require BLOB_READ_WRITE_TOKEN on Vercel.");
-  const config = await getConfig();
-  const updated = { ...config, hash: hashPassword(newPassword, config.salt) };
+  if (onVercel && !usingBlob) {
+    throw new StorageUnavailableError("Password changes require BLOB_READ_WRITE_TOKEN on Vercel.");
+  }
+  const config = await readSavedConfig();
+  if (!config) {
+    throw new Error("Admin password has not been set up yet.");
+  }
+  const updated: AuthConfig = {
+    ...config,
+    salt: randomBytes(16).toString("hex"),
+    hash: "",
+    generatedAt: new Date().toISOString(),
+  };
+  updated.hash = hashPassword(newPassword, updated.salt);
   await storage.writeText(AUTH_KEY, JSON.stringify(updated, null, 2));
-  configPromise = Promise.resolve(updated);
-  try {
-    await storage.writeText(ACCESS_KEY, "AM Safe & Locker Works — admin access\n\nPassword was changed by the administrator.\nNew login credentials are the ones you set in Admin → Settings.\n");
-  } catch {
-    // non-critical
-  }
+  cachedConfig = updated;
 }
 
 export async function createSession(): Promise<string> {
-  const payload = Buffer.from(JSON.stringify({ iat: Date.now(), exp: Date.now() + SESSION_DAYS * 86400000 })).toString("base64url");
+  const payload = Buffer.from(
+    JSON.stringify({ iat: Date.now(), exp: Date.now() + SESSION_DAYS * 86400000 }),
+  ).toString("base64url");
   return `${payload}.${sign(payload, await secret())}`;
 }
 
@@ -121,15 +190,44 @@ export function parseCookies(header: string | null): Record<string, string> {
   return result;
 }
 
+export function isTrustedOrigin(request: Request): boolean {
+  const origin = request.headers.get("origin");
+  if (!origin) return true;
+  try {
+    const originHost = new URL(origin).host.toLowerCase();
+    const expectedHost = (
+      request.headers.get("x-forwarded-host") ||
+      request.headers.get("host") ||
+      ""
+    )
+      .split(",")[0]
+      .trim()
+      .toLowerCase();
+    if (!expectedHost) return false;
+    return originHost === expectedHost;
+  } catch {
+    return false;
+  }
+}
+
 export async function isAdminRequest(request: Request): Promise<boolean> {
   return verifySession(parseCookies(request.headers.get("cookie"))[SESSION_COOKIE]);
 }
 
-export function sessionCookieOptions(maxAgeSeconds = SESSION_DAYS * 86400) {
+function isHttpsRequest(request?: Request): boolean {
+  if (!request) return process.env.NODE_ENV === "production";
+  const proto = request.headers.get("x-forwarded-proto");
+  if (proto) return proto.split(",")[0].trim().toLowerCase() === "https";
+  return request.url.startsWith("https:");
+}
+
+export function sessionCookieOptions(maxAgeSeconds = SESSION_DAYS * 86400, request?: Request) {
+  const secure = isHttpsRequest(request);
   return {
     httpOnly: true,
-    sameSite: "lax" as const,
-    secure: process.env.NODE_ENV === "production",
+    sameSite: secure ? ("none" as const) : ("lax" as const),
+    secure,
+    ...(secure ? { partitioned: true } : {}),
     path: "/",
     maxAge: maxAgeSeconds,
   };

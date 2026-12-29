@@ -14,41 +14,38 @@ export function CategoryCard({
   return (
     <Link
       href={`/shop?category=${encodeURIComponent(category.slug)}`}
-      className="gsap-depth-card group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-border bg-surface p-6 text-foreground transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-lift sm:p-7"
+      data-testid="catalog-category-card"
+      className="gsap-depth-card group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-surface text-foreground transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-lift sm:rounded-3xl"
     >
-      <div className="relative flex items-start justify-between gap-3">
-        <span className="relative grid h-20 w-20 shrink-0 place-items-center overflow-hidden rounded-2xl border border-border bg-white p-2 shadow-sm transition-transform duration-300 group-hover:scale-105">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={category.image || "/assets/collage.jpg"}
-            alt={category.name}
-            width={80}
-            height={80}
-            className="h-full w-full object-contain"
-          />
+      {/* Row 1: Full-bleed unified studio photograph */}
+      <div className="relative aspect-square w-full overflow-hidden bg-[#dfe4ea] sm:aspect-[4/3]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={category.image || "/products/studio-fireproof-safe.jpg"}
+          alt={category.name}
+          width={640}
+          height={480}
+          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+        />
+        <span className="absolute left-2 top-2 rounded-md bg-navy-900/80 px-1.5 py-0.5 font-display text-[9px] font-bold leading-none text-white backdrop-blur-sm sm:left-3.5 sm:top-3.5 sm:rounded-lg sm:px-2 sm:py-1 sm:text-[11px]">
+          {String(index + 1).padStart(2, "0")}
         </span>
-        <div className="text-right">
-          <span className="font-display text-2xl font-bold text-muted/70">
-            {String(index + 1).padStart(2, "0")}
-          </span>
+      </div>
+
+      {/* Row 2: Main Category Name */}
+      <div className="flex flex-1 flex-col justify-center px-2 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-5 sm:py-4">
+        <div className="min-w-0">
+          <h3 className="line-clamp-2 text-center font-display text-[11px] font-bold leading-tight text-foreground sm:text-left sm:text-lg sm:leading-snug">
+            {category.name}
+          </h3>
           {typeof count === "number" && count > 0 ? (
-            <p className="mt-0.5 text-[11px] font-bold uppercase tracking-[0.14em] text-accent-text">
+            <p className="mt-0.5 hidden text-[11px] font-bold uppercase tracking-[0.14em] text-accent-text sm:block">
               {count} Models
             </p>
           ) : null}
         </div>
-      </div>
-
-      <div className="relative mt-6 flex items-end justify-between gap-3 border-t border-border/70 pt-4">
-        <h3 className="font-display text-xl font-bold leading-snug text-balance text-foreground">
-          {category.name}
-        </h3>
-        <span className="inline-flex shrink-0 items-center gap-1 text-xs font-bold uppercase tracking-[0.14em] text-accent-text">
-          View
-          <ArrowUpRight
-            className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-            aria-hidden="true"
-          />
+        <span className="hidden h-9 w-9 shrink-0 place-items-center rounded-full border border-border bg-background text-accent-text transition-all duration-300 group-hover:border-accent group-hover:bg-gold-500 group-hover:text-[#071124] sm:grid">
+          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
         </span>
       </div>
     </Link>

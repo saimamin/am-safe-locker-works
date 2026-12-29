@@ -12,3 +12,14 @@ export function whatsappHref(value: string): string {
   const normalized = digits.startsWith("0") ? `92${digits.slice(1)}` : digits;
   return `https://wa.me/${normalized}`;
 }
+
+export function whatsappOrderHref(message: string, phone = "03071724246"): string {
+  const digits = phone.replace(/\D/g, "");
+  const normalized = digits.startsWith("0")
+    ? `92${digits.slice(1)}`
+    : digits.startsWith("92")
+      ? digits
+      : "923071724246";
+  return `https://wa.me/${normalized}?text=${encodeURIComponent(message)}`;
+}
+

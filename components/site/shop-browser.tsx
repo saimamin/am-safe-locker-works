@@ -204,20 +204,21 @@ export function ShopBrowser({
       </div>
 
       {loading ? (
-        <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {Array.from({ length: 8 }).map((_, index) => (
-            <div key={index} className="card-surface animate-pulse p-3">
-              <div className="aspect-[4/3] rounded-2xl bg-surface" />
-              <div className="space-y-3 px-2 py-5">
-                <div className="h-3 w-1/3 rounded bg-surface" />
-                <div className="h-4 w-4/5 rounded bg-surface" />
-                <div className="h-3 w-full rounded bg-surface" />
+        <div className="mt-6 grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-2">
+          {Array.from({ length: 6 }).map((_, index) => (
+            <div key={index} className="flex animate-pulse gap-4 rounded-3xl border border-border bg-surface p-4">
+              <div className="aspect-square w-[140px] shrink-0 rounded-2xl bg-background sm:w-[170px]" />
+              <div className="flex-1 space-y-3 py-2">
+                <div className="h-3 w-1/3 rounded bg-background" />
+                <div className="h-4 w-4/5 rounded bg-background" />
+                <div className="h-3 w-full rounded bg-background" />
+                <div className="h-3 w-2/3 rounded bg-background" />
               </div>
             </div>
           ))}
         </div>
       ) : visible.length ? (
-        <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="mt-6 grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-2">
           {visible.map((product) => (
             <ProductCard
               key={product.id}
