@@ -17,7 +17,7 @@ const FALLBACK_CATEGORY_IMAGE: Record<string, string> = {
   "bank-range": "/products/studio-bank-locker.jpg",
   "steel-locker-fire-proof": "/products/studio-fireproof-safe.jpg",
   "electronic-lockers": "/products/studio-digital-safe.jpg",
-  doors: "/products/studio-vault-door.jpg",
+  doors: "/assets/aistudio/IMG-20261229-WA0017_4a43df7b.jpg",
   "floor-drop-safe": "/products/studio-cash-safe.jpg",
   "jewellery-lockers": "/products/studio-jewellery-safe.jpg",
   "office-range": "/products/studio-office-cabinet.jpg",

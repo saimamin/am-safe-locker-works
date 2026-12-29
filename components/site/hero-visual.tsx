@@ -16,7 +16,7 @@ const SHOWCASE_LINES = [
     id: "vault-doors",
     label: "Strong Room Doors",
     title: "Strong Room Vault Doors",
-    image: "/products/studio-vault-door.jpg",
+    image: "/assets/aistudio/IMG-20261229-WA0017_4a43df7b.jpg",
     href: "/shop?category=doors",
   },
   {

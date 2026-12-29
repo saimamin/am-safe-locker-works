@@ -32,7 +32,7 @@ export const defaultCategories: Category[] = [
     name: "Strong Room Doors",
     slug: "strong-room-doors",
     description: "Heavy-duty vault doors and strong room security systems.",
-    image: "/products/studio-vault-door.jpg",
+    image: "/assets/aistudio/IMG-20261229-WA0017_4a43df7b.jpg",
   },
   {
     id: "steel-furniture",
@@ -242,10 +242,15 @@ function resolveStudioImage(name: string, categoryId: string): string {
   const c = (categoryId || "").toLowerCase();
 
   if (
+    c === "strong-room-doors" ||
+    ["strong room", "vault door", "folding grill", "with grill"].some((k) => n.includes(k))
+  ) {
+    return "/assets/aistudio/IMG-20261229-WA0017_4a43df7b.jpg";
+  }
+  if (
     c === "doors" ||
     c === "ref-doors" ||
-    c === "strong-room-doors" ||
-    ["strong room", "vault door", "exit door", "panic bar", "folding grill", "with grill"].some((k) => n.includes(k))
+    ["exit door", "panic bar"].some((k) => n.includes(k))
   ) {
     return "/products/studio-vault-door.jpg";
   }
@@ -292,7 +297,11 @@ function resolveStudioImage(name: string, categoryId: string): string {
 }
 
 function isCleanStudioImage(path?: string): boolean {
-  return typeof path === "string" && path.startsWith("/products/studio-") && /\.(jpg|jpeg|webp|png)$/i.test(path);
+  return (
+    typeof path === "string" &&
+    (path.startsWith("/products/studio-") || path.startsWith("/assets/aistudio/")) &&
+    /\.(jpg|jpeg|webp|png)$/i.test(path)
+  );
 }
 
 function sanitizeDb(rawDb: Partial<Database>): Database {

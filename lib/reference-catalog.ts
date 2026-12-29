@@ -3,7 +3,7 @@ import type { Category, Product } from "./types";
 // Factory product catalog for AM Safe & Locker Works using clean unbranded studio photography.
 
 export const referenceCategories: Category[] = [
-  { id: "ref-doors", name: "Doors", slug: "doors", description: "Factory-built doors manufactured in Gujranwala by AM Safe & Locker Works.", image: "/products/studio-vault-door.jpg" },
+  { id: "ref-doors", name: "Doors", slug: "doors", description: "Factory-built doors manufactured in Gujranwala by AM Safe & Locker Works.", image: "/assets/aistudio/IMG-20261229-WA0017_4a43df7b.jpg" },
   { id: "ref-electronic-lockers", name: "Electronic Lockers", slug: "electronic-lockers", description: "Factory-built electronic lockers manufactured in Gujranwala by AM Safe & Locker Works.", image: "/products/studio-digital-safe.jpg" },
   { id: "ref-steel-locker-fire-proof", name: "Fireproof Steel Lockers Range", slug: "steel-locker-fire-proof", description: "Factory-built fireproof steel lockers range manufactured in Gujranwala by AM Safe & Locker Works.", image: "/products/studio-fireproof-safe.jpg" },
   { id: "ref-floor-drop-safe", name: "Floor & Drop Safe", slug: "floor-drop-safe", description: "Factory-built floor & drop safe manufactured in Gujranwala by AM Safe & Locker Works.", image: "/products/studio-deposit-chest.jpg" },
@@ -287,7 +287,7 @@ export const referenceProducts: Product[] = [
   {
     id: "ref-heavy-duty-strong-room-door-with-grill", slug: "ref-heavy-duty-strong-room-door-with-grill", name: "Heavy Duty Strong Room Door with Grill",
     referenceNumber: "AMS-0017",
-    categoryId: "ref-doors", image: "/products/studio-vault-door.jpg", gallery: ["/products/studio-vault-door.jpg"],
+    categoryId: "ref-doors", image: "/assets/aistudio/IMG-20261229-WA0017_4a43df7b.jpg", gallery: ["/assets/aistudio/IMG-20261229-WA0017_4a43df7b.jpg"],
     modelNumber: "",
     shortDescription: "Heavy-gauge strong room & security door fabricated in our Gujranwala factory with precision locking and durable powder-coated finish.",
     description: "The Heavy Duty Strong Room Door with Grill is manufactured in-house by AM Safe & Locker Works in Gujranwala for reliable commercial and institutional security. Engineered within our Doors range using reinforced steel construction, dependable locking mechanisms, and an anti-corrosion powder-coated finish. Custom dimensions, internal compartment layouts, and dual-control or electronic locking options are available on request.",
@@ -825,7 +825,7 @@ export const referenceProducts: Product[] = [
   {
     id: "ref-heavy-duty-strong-room-door-with-folding-grill", slug: "ref-heavy-duty-strong-room-door-with-folding-grill", name: "Heavy Duty Strong Room Door With Folding Grill",
     referenceNumber: "AMS-0060",
-    categoryId: "ref-doors", image: "/products/studio-vault-door.jpg", gallery: ["/products/studio-vault-door.jpg"],
+    categoryId: "ref-doors", image: "/assets/aistudio/IMG-20261229-WA0017_4a43df7b.jpg", gallery: ["/assets/aistudio/IMG-20261229-WA0017_4a43df7b.jpg"],
     modelNumber: "",
     shortDescription: "Heavy-gauge strong room & security door fabricated in our Gujranwala factory with precision locking and durable powder-coated finish.",
     description: "The Heavy Duty Strong Room Door With Folding Grill is manufactured in-house by AM Safe & Locker Works in Gujranwala for reliable commercial and institutional security. Engineered within our Doors range using reinforced steel construction, dependable locking mechanisms, and an anti-corrosion powder-coated finish. Custom dimensions, internal compartment layouts, and dual-control or electronic locking options are available on request.",
@@ -885,7 +885,7 @@ export const referenceProducts: Product[] = [
   {
     id: "ref-fireproof-heavy-duty-strong-room-door-with-grill", slug: "ref-fireproof-heavy-duty-strong-room-door-with-grill", name: "Fireproof Heavy Duty Strong Room Door with Grill",
     referenceNumber: "AMS-0065",
-    categoryId: "ref-doors", image: "/products/studio-vault-door.jpg", gallery: ["/products/studio-vault-door.jpg"],
+    categoryId: "ref-doors", image: "/assets/aistudio/IMG-20261229-WA0017_4a43df7b.jpg", gallery: ["/assets/aistudio/IMG-20261229-WA0017_4a43df7b.jpg"],
     modelNumber: "",
     shortDescription: "Heavy-gauge strong room & security door fabricated in our Gujranwala factory with precision locking and durable powder-coated finish.",
     description: "The Fireproof Heavy Duty Strong Room Door with Grill is manufactured in-house by AM Safe & Locker Works in Gujranwala for reliable commercial and institutional security. Engineered within our Doors range using reinforced steel construction, dependable locking mechanisms, and an anti-corrosion powder-coated finish. Custom dimensions, internal compartment layouts, and dual-control or electronic locking options are available on request.",
