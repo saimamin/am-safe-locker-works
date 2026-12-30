@@ -102,7 +102,7 @@ export default async function AboutPage() {
               </p>
               <p className="mt-4 text-sm leading-relaxed text-muted">
                 The company is led by Chief Executive Officer <strong className="text-foreground">Ahmad Raza</strong> and
-                Managing Director <strong className="text-foreground">M. Mehmood Ahmed</strong>, operating from
+                Managing Director <strong className="text-foreground">M. Mehmood</strong>, operating from
                 Gujranwala and serving banks, jewellers, businesses, and commercial customers across Pakistan.
               </p>
             </Reveal>
@@ -136,9 +136,9 @@ export default async function AboutPage() {
                     "Oversees manufacturing strategy, banking sector partnerships, and ISO 9001:2008 quality standards across safe and locker production lines.",
                 },
                 {
-                  name: "M. Mehmood Ahmed",
+                  name: "M. Mehmood",
                   role: "Managing Director",
-                  initials: "MA",
+                  initials: "MM",
                   image: "/assets/aistudio/376993962_1798288325999877_71eb56a8.jpg",
                   imagePosition: "object-[50%_12%]",
                   summary:
@@ -308,7 +308,7 @@ export default async function AboutPage() {
                   })}
                   <div className="flex items-center gap-4 px-5 py-4">
                     <UserRound className="h-5 w-5 shrink-0 text-accent-text" aria-hidden="true" />
-                    <dd className="text-sm font-bold text-foreground">CEO: Ahmad Raza · MD: M. Mehmood Ahmed</dd>
+                    <dd className="text-sm font-bold text-foreground">CEO: Ahmad Raza · MD: M. Mehmood</dd>
                   </div>
                   <div className="flex items-center gap-4 px-5 py-4">
                     <Building2 className="h-5 w-5 shrink-0 text-accent-text" aria-hidden="true" />

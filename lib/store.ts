@@ -53,7 +53,7 @@ export const defaultSettings: SiteSettings = {
     "Direct Gujranwala factory manufacturing for commercial banks, jewellers, offices, and warehouses — bank locker cabinets, strong room doors, fireproof safes, steel furniture, and heavy racking under one roof.",
   aboutTitle: "Built for protection. Backed by craftsmanship.",
   aboutBody:
-    "AM Safe & Locker Works is a Gujranwala-based manufacturer of high-security equipment led by CEO Ahmad Raza and Managing Director M. Mehmood Ahmed, specializing in bank locker cabinets, strong room doors, cash safes, fireproof vaults, and steel racking.",
+    "AM Safe & Locker Works is a Gujranwala-based manufacturer of high-security equipment led by CEO Ahmad Raza and Managing Director M. Mehmood, specializing in bank locker cabinets, strong room doors, cash safes, fireproof vaults, and steel racking.",
   phones: ["0307-1724246", "0348-4969400", "0300-8094209", "0311-1692800"],
   email: "amsafelockerworks@gmail.com",
   address: "45 N/A Township, Hafizabad Road, Opposite Rose Garden Marriage Hall, Near Alam Chowk Bypass, Gujranwala, Pakistan.",
@@ -327,8 +327,9 @@ function sanitizeDb(rawDb: Partial<Database>): Database {
   const mergedSettings = { ...defaultSettings, ...(rawDb.settings || {}) };
   if (typeof mergedSettings.aboutBody === "string") {
     mergedSettings.aboutBody = mergedSettings.aboutBody
-      .replace(/Muhammad Mahmood/gi, "M. Mehmood Ahmed")
-      .replace(/Mohammad Mahmood/gi, "M. Mehmood Ahmed");
+      .replace(/M\.?\s*Mehmood Ahmed/gi, "M. Mehmood")
+      .replace(/Muhammad Mahmood/gi, "M. Mehmood")
+      .replace(/Mohammad Mahmood/gi, "M. Mehmood");
   }
 
   return {

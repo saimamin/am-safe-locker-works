@@ -90,9 +90,9 @@ const leadership: {
       "Leads manufacturing strategy, banking sector partnerships, and ISO quality standards across all safe and locker production lines.",
   },
   {
-    name: "M. Mehmood Ahmed",
+    name: "M. Mehmood",
     role: "Managing Director",
-    initials: "MA",
+    initials: "MM",
     image: "/assets/aistudio/376993962_1798288325999877_71eb56a8.jpg",
     imagePosition: "object-[50%_12%]",
     summary:

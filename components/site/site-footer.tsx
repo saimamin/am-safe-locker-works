@@ -61,7 +61,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
             </p>
             <div className="mt-3 space-y-0.5 text-xs font-semibold text-foreground">
               <p>CEO: Ahmad Raza</p>
-              <p>Managing Director: M. Mehmood Ahmed</p>
+              <p>Managing Director: M. Mehmood</p>
             </div>
             <a
               href={whatsappHref(settings.whatsapp)}
