@@ -186,7 +186,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
       </div>
 
       <div className="lg:pl-[264px]">
-        <header className="sticky top-0 z-30 border-b border-navy-100 bg-white/90 backdrop-blur-md">
+        <header className="sticky top-0 z-30 border-b border-navy-100 bg-white">
           <div className="mx-auto flex h-[72px] w-full max-w-[1400px] items-center gap-4 px-5 sm:px-8 lg:px-10">
             <button
               type="button"
